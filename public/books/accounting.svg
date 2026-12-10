@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A237E" />
+      <stop offset="50%" stop-color="#0D47A1" />
+      <stop offset="100%" stop-color="#002171" />
+    </linearGradient>
+    <linearGradient id="spine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.5)" />
+      <stop offset="40%" stop-color="rgba(0,0,0,0.15)" />
+      <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082" />
+      <stop offset="100%" stop-color="#FFB300" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect width="360" height="480" rx="12" fill="url(#bgAcc)" />
+  <circle cx="340" cy="90" r="150" fill="rgba(255,255,255,0.04)" />
+  <path d="M-20,230 Q180,170 380,230 L380,480 L-20,480 Z" fill="rgba(0,0,0,0.18)" />
+
+  <g transform="translate(20, 24)">
+    <circle cx="20" cy="20" r="18" fill="#FFFFFF" filter="url(#shadow)" />
+    <circle cx="20" cy="20" r="16" fill="none" stroke="#1A237E" stroke-width="1.5" />
+    <path d="M14,24 L14,16 Q20,12 26,16 L26,24 Q20,20 14,24 Z" fill="#1A237E" />
+    <circle cx="20" cy="14" r="2.5" fill="#FFB300" />
+    <text x="48" y="17" fill="#FFFFFF" font-family="'Hind Siliguri', sans-serif" font-size="11" font-weight="700">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড</text>
+    <text x="48" y="30" fill="rgba(255,255,255,0.8)" font-family="'Hind Siliguri', sans-serif" font-size="9" font-weight="500">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</text>
+  </g>
+
+  <g transform="translate(250, 20)">
+    <rect width="85" height="26" rx="13" fill="url(#gold)" filter="url(#shadow)" />
+    <text x="42.5" y="17" fill="#002171" font-family="'Hind Siliguri', sans-serif" font-size="11" font-weight="800" text-anchor="middle">NCTB পাঠ্যবই</text>
+  </g>
+
+  <!-- Central Graphic: Calculator & Growth Chart -->
+  <g transform="translate(180, 200)" text-anchor="middle">
+    <circle cx="0" cy="-10" r="75" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+    
+    <!-- Ledger Sheet / Bars -->
+    <rect x="-35" y="-35" width="70" height="50" rx="4" fill="#FFFFFF" filter="url(#shadow)" />
+    <rect x="-25" y="-10" width="10" height="20" fill="#1A237E" />
+    <rect x="-10" y="-20" width="10" height="30" fill="#283593" />
+    <rect x="5" y="-25" width="10" height="35" fill="#0D47A1" />
+    <rect x="20" y="-30" width="10" height="40" fill="#FFB300" />
+  </g>
+
+  <g transform="translate(180, 320)" text-anchor="middle">
+    <rect x="-145" y="-15" width="290" height="95" rx="14" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+    <text x="0" y="24" fill="#FFFFFF" font-family="'Hind Siliguri', sans-serif" font-size="28" font-weight="900" letter-spacing="1">হিসাববিজ্ঞান</text>
+    <text x="0" y="48" fill="url(#gold)" font-family="'Hind Siliguri', sans-serif" font-size="14" font-weight="700">Accounting</text>
+    <text x="0" y="67" fill="rgba(255,255,255,0.75)" font-family="'Hind Siliguri', sans-serif" font-size="11" font-weight="500">জাতীয় শিক্ষাক্রম অনুযায়ী প্রণীত</text>
+  </g>
+
+  <g transform="translate(0, 440)">
+    <rect width="360" height="40" fill="rgba(0,0,0,0.35)" />
+    <text x="180" y="24" fill="#FFFFFF" font-family="'Hind Siliguri', sans-serif" font-size="11" font-weight="600" text-anchor="middle">SHIKKHA NOVA • NCTB DIGITAL EDITION</text>
+  </g>
+
+  <rect x="0" y="0" width="18" height="480" rx="12" fill="url(#spine)" />
+  <line x1="18" y1="0" x2="18" y2="480" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+</svg>
