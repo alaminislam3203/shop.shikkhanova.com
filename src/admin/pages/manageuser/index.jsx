@@ -903,6 +903,11 @@ const ManageUsersPage = () => {
                       <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
                         {t("manageUsers.activity", "Activity")}
                       </span>
+                    </div>
+                    <p className="text-xs font-semibold text-gray-900 dark:text-white pl-5.5">
+                      {selectedUser.lastActive}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Contact Information */}
