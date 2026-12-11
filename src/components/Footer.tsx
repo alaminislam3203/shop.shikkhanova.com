@@ -142,7 +142,7 @@ const Footer = () => {
           <div className="flex gap-2 mt-1">
             <Link
               href={`mailto:${email}`}
-              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#0F2C59] hover:text-white hover:border-[#0F2C59] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-[#0F2C59] hover:text-white hover:border-[#0F2C59] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <MdOutlineEmail />
             </Link>
@@ -150,7 +150,7 @@ const Footer = () => {
               href="https://www.facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#0d6efd] hover:text-white hover:border-[#0d6efd] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-[#0d6efd] hover:text-white hover:border-[#0d6efd] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaFacebookF />
             </Link>
@@ -158,7 +158,7 @@ const Footer = () => {
               href="https://www.youtube.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#C8102E] hover:text-white hover:border-[#C8102E] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-[#C8102E] hover:text-white hover:border-[#C8102E] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaYoutube />
             </Link>
@@ -166,7 +166,7 @@ const Footer = () => {
               href="https://api.whatsapp.com/send/?phone=8801712592519&text&type=phone_number&app_absent=0"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-emerald-600 hover:text-white hover:border-emerald-600 shadow-sm transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-emerald-600 hover:text-white hover:border-emerald-600 shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaWhatsapp />
             </Link>
@@ -174,7 +174,7 @@ const Footer = () => {
               href="https://x.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#0F2C59] hover:text-white hover:border-[#0F2C59] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-[#0F2C59] hover:text-white hover:border-[#0F2C59] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaXTwitter />
             </Link>

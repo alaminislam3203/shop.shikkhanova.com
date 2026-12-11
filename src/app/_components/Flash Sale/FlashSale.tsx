@@ -54,14 +54,14 @@ const FlashSale = async () => {
   return (
     <section className=" max-w-7xl mx-auto px-5 md:pt-10 pt-5 ">
       <ScrollAnimation>
-        <div className="rounded-[20px] overflow-hidden bg-gradient-to-br from-white via-[#F4F6F9] to-brand-50/40 border border-slate-200 shadow-premium relative">
+        <div className="rounded-[20px] overflow-hidden bg-gradient-to-br from-white via-[#F4F6F9] to-brand-50/40 border border-slate-200 shadow-lg relative">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#0d6efd]/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
 
           <div className="relative z-10 sm:p-8 p-5 flex flex-col gap-5">
             <div className="flex justify-between items-center gap-4 flex-col sm:flex-row border-b border-slate-200/70 pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="bg-[#C8102E] text-white text-xs font-bold px-2.5 py-0.5 rounded-full animate-pulse shadow-sm">
+                  <span className="bg-[#C8102E] text-white text-xs font-bold px-2 py-0.5 rounded animate-pulse shadow-sm">
                     {dict.flashSale?.live || 'LIVE'}
                   </span>
                   <h2 className="sm:text-3xl text-2xl font-black text-[#0F2C59] tracking-tight">

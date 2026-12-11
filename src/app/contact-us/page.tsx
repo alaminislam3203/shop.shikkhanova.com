@@ -242,7 +242,7 @@ const ContactUs = () => {
                     onFocus={() => setFocusedField('name')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
                     placeholder={d?.namePlaceholder || 'আপনার নাম'}
                   />
                 </div>
@@ -261,7 +261,7 @@ const ContactUs = () => {
                     onFocus={() => setFocusedField('email')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
                     placeholder={d?.emailPlaceholder || 'এখানে আপনার জিমেইল লিখুন....'}
                   />
                 </div>
@@ -280,7 +280,7 @@ const ContactUs = () => {
                     onFocus={() => setFocusedField('subject')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
                     placeholder={d?.subjectPlaceholder || 'কোন বিষয়ে...?'}
                   />
                 </div>
@@ -349,7 +349,7 @@ const ContactUs = () => {
                     onBlur={() => setFocusedField(null)}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white resize-none"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white resize-none"
                     placeholder={d?.messagePlaceholder || 'আরও বিস্তারিত লিখুন...'}
                   />
                 </div>
@@ -358,7 +358,7 @@ const ContactUs = () => {
                 <button
                   type="submit"
                   disabled={formStatus.type === 'loading'}
-                  className="w-full bg-[#0F2C59] hover:bg-[#0A1E3C] text-white font-semibold py-4 rounded-xl shadow-brand transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-[#0F2C59] hover:bg-[#0A1E3C] text-white font-semibold py-4 rounded-lg shadow-brand transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {formStatus.type === 'loading' ? (
                     <>

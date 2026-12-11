@@ -58,7 +58,7 @@ const CartDrawer: React.FC = () => {
             <Link
               href="/view-cart"
               onClick={() => setOpen(false)}
-              className=" flex-1 text-[#0F2C59] border-[#0F2C59] border text-center py-2.5 rounded-xl font-semibold hover:text-white hover:bg-[#0F2C59] transition-all duration-200 ease-linear"
+              className=" flex-1 text-[#0F2C59] border-[#0F2C59] border text-center py-2 rounded-3xl font-semibold hover:text-white hover:bg-[#0F2C59] transition-all duration-200 ease-linear"
             >
               {d?.viewCart || "View cart"}
             </Link>
@@ -72,7 +72,7 @@ const CartDrawer: React.FC = () => {
                 }
               }}
               className={cn(
-                "flex-1 bg-[#C8102E] text-white border-[#C8102E] border text-center py-2.5 rounded-xl font-semibold cursor-pointer hover:bg-[#A50D26] hover:border-[#A50D26] shadow-sm transition-all duration-200 ease-linear"
+                "flex-1 bg-[#C8102E] text-white border-[#C8102E] border text-center py-2 rounded-3xl font-semibold cursor-pointer hover:bg-[#A50D26] hover:border-[#A50D26] shadow-sm transition-all duration-200 ease-linear"
               )}
             >
               {d?.checkout || "Checkout"}

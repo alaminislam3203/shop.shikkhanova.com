@@ -25,13 +25,13 @@ const FeatureSection = () => {
 
   return (
     <section className="mt-8 bg-white border-t border-b border-slate-200/80 shadow-xs">
-      <div className="max-w-7xl mx-auto px-5 py-6 grid grid-cols-[repeat(auto-fit,_minmax(90px,_1fr))] sm:grid-cols-[repeat(auto-fit,_minmax(160px,_1fr))] gap-4">
+      <div className="max-w-7xl mx-auto px-5 py-5 grid grid-cols-[repeat(auto-fit,_minmax(90px,_1fr))] sm:grid-cols-[repeat(auto-fit,_minmax(160px,_1fr))] gap-3">
         {items.map((item) => (
-          <div key={item.id} className="flex flex-col items-center gap-2 text-center group">
-            <span className="bg-brand-gradient text-white sm:text-3xl text-xl sm:p-3.5 p-2.5 rounded-2xl shadow-brand transition-transform duration-200 group-hover:-translate-y-0.5">
+          <div key={item.id} className="flex flex-col items-center gap-1 text-center group">
+            <span className="bg-brand-gradient text-white sm:text-4xl text-2xl sm:p-3 p-2 rounded-full shadow-brand transition-transform duration-200 group-hover:-translate-y-0.5">
               {item.icon}
             </span>
-            <h3 className="sm:text-sm text-xs font-semibold text-[#0F2C59]">{item.title}</h3>
+            <h3 className="sm:text-base text-sm font-semibold text-[#0F2C59]">{item.title}</h3>
           </div>
         ))}
       </div>

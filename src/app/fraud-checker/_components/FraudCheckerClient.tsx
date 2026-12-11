@@ -130,7 +130,7 @@ const FraudCheckerClient = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <label className="block text-sm font-medium text-slate-800">{fc?.mobileLabel}</label>
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-[#F4F6F9] focus-within:border-[#0d6efd] focus-within:bg-white transition-all">
+              <div className="flex items-center gap-3 px-3 py-3 rounded-full border border-slate-200 bg-[#F4F6F9] focus-within:border-[#0d6efd] focus-within:bg-white transition-all">
                 <FiPhone className="text-[#0F2C59] text-xl" />
                 <input
                   type="tel"
@@ -143,7 +143,7 @@ const FraudCheckerClient = () => {
             </div>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm sm:text-base font-semibold text-white bg-[#0F2C59] hover:bg-[#0A1E3C] shadow-brand transition-all duration-150"
+              className="w-full inline-flex items-center justify-center px-6 py-3 rounded-full text-sm sm:text-base font-semibold text-white bg-[#0F2C59] hover:bg-[#0A1E3C] shadow-brand transition-all duration-150"
             >
               {fc?.checkBtn}
             </button>

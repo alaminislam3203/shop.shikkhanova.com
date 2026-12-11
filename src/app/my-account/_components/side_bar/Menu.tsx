@@ -68,7 +68,7 @@ const Menu = () => {
           href={`/my-account/${item.link}`}
           key={item.id}
           className={cn(
-            "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer hover:bg-brand-50 hover:text-[#0F2C59]",
+            "flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer hover:bg-brand-50 hover:text-[#0F2C59]",
             path === item.link ? "bg-[#0F2C59] text-white shadow-brand font-semibold hover:bg-[#0F2C59] hover:text-white" : "text-slate-700"
           )}
         >

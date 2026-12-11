@@ -4,7 +4,7 @@ const theme: ThemeConfig = {
   token: {
     colorPrimary: "#0F2C59",
     colorLink: "#0d6efd",
-    borderRadius: 8,
+    borderRadius: 3,
     fontFamily: "var(--font-hindSiliguri)",
   },
   components: {

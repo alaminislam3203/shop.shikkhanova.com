@@ -212,7 +212,7 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
   return (
     <Link
       href={getProductSlug() ? `/products/${getProductSlug()}` : '#'}
-      className="group/product relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-premium hover:border-[#0F2C59]/25"
+      className="group/product relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
     >
       {/* Image */}
       <div className="relative overflow-hidden rounded-t-2xl bg-[#F4F6F9]">
@@ -277,7 +277,7 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
             onClick={handleBuyNow}
             onMouseEnter={() => setIsBuyHovered(true)}
             onMouseLeave={() => setIsBuyHovered(false)}
-            className={`inline-flex items-center justify-center rounded-lg border py-1.5 text-[10px] sm:text-xs font-semibold transition-all duration-200 uppercase ${
+            className={`inline-flex items-center justify-center rounded-xs border py-1.5 text-[10px] sm:text-xs font-medium transition-all duration-200 uppercase ${
               isBuyHovered
                 ? 'w-full bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-sm'
                 : 'px-3 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white'

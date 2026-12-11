@@ -16,9 +16,9 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 
 const Input = styled.input`
-  padding: 10px 12px;
+  padding: 10px;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: 5px;
   width: 100%;
   background-color: transparent;
   outline: none;
@@ -215,7 +215,7 @@ export default function RegisterPage() {
               </div>
 
               <button
-                className="bg-[#0F2C59] p-3 rounded-xl text-white w-full hover:bg-[#0A1E3C] disabled:opacity-50 font-semibold shadow-brand transition-all"
+                className="bg-[#0F2C59] p-2.5 rounded text-white w-full hover:bg-[#0A1E3C] disabled:opacity-50 font-semibold shadow-brand transition-all"
                 type="submit"
                 disabled={!canSubmit}
               >

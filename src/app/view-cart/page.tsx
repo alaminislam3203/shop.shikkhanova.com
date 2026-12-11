@@ -65,7 +65,7 @@ function ViewCartContent() {
           {/* Cart Items List */}
           <div className="lg:col-span-2 space-y-3">
             <ScrollAnimation delay={0.1}>
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div className="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div className="divide-y divide-slate-100">
                   {items.map((item) => (
                     <div key={item.id} className="p-3 sm:p-4 hover:bg-slate-50/70 transition-colors">
@@ -80,7 +80,7 @@ function ViewCartContent() {
           {/* Order Summary */}
           <div className="lg:col-span-1">
             <ScrollAnimation delay={0.2}>
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sticky top-24">
+              <div className="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 sticky top-24">
                 <h2 className="text-lg font-bold text-[#0F2C59] mb-4">{d?.orderSummary || "অর্ডার সামারি"}</h2>
 
                 <div className="space-y-3 mb-5">
@@ -100,7 +100,7 @@ function ViewCartContent() {
 
                 <Link
                   href="/checkout"
-                  className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#C8102E] text-white text-sm font-bold rounded-xl hover:bg-[#A50D26] transition-all shadow-nova hover:-translate-y-0.5"
+                  className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#C8102E] text-white text-sm font-bold rounded-lg hover:bg-[#A50D26] transition-all shadow-nova hover:-translate-y-0.5"
                 >
                   {d?.proceedCheckout || "চেকআউট করুন"}
                   <FiArrowRight className="w-4 h-4" />
