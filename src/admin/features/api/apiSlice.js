@@ -224,6 +224,8 @@ export const apiSlice = createApi({
     'reseller-payouts',
     'admin-resellers',
     'admin-payouts',
+    'Notifications',
+    'notifications',
   ],
 
   keepUnusedDataFor: 60,

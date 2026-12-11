@@ -13,6 +13,12 @@ export default function LiveStatisticsMap() {
   const { t } = useTranslation();
   const [coverageData, setCoverageData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [mapKey, setMapKey] = useState(null);
+
+  useEffect(() => {
+    setMapKey(Date.now() + Math.random());
+    return () => setMapKey(null);
+  }, []);
 
   // Fetch coverage data
   useEffect(() => {
@@ -70,8 +76,9 @@ export default function LiveStatisticsMap() {
           <span className="text-xs font-semibold text-gray-700 dark:text-gray-200">System Online</span>
         </div>
 
-        {!loading && (
+        {!loading && mapKey && (
           <MapContainer
+            key={mapKey}
             center={[23.8103, 90.4125]} // Default center (Dhaka)
             zoom={7}
             scrollWheelZoom={false}
