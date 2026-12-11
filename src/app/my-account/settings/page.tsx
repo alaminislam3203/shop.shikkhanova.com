@@ -39,7 +39,7 @@ interface UserProfile {
 
 export default function AccountSettingsPage() {
   const { userSession } = useAuth();
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const d = dict.dashboard;
   const s = dict.accountSettings;
 
@@ -378,6 +378,7 @@ export default function AccountSettingsPage() {
                     setEditData({
                       name: profile.name || "",
                       phone: profile.phone || "",
+                      district: profile.district || "",
                       address: profile.address || "",
                     });
                   }}
