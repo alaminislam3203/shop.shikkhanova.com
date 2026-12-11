@@ -1,5 +1,91 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  :root {
+    /* Black and white theme */
+    --primary: 0, 0%, 0%; /* #000000 */
+    --secondary: 0, 0%, 50%; /* #808080 */
+  }
+}
+
+/* GLOBAL BUTTON STYLES */
+.btn-submit,
+button[type="submit"],
+.submit-btn {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  transition: 300ms;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-submit:hover,
+button[type="submit"]:hover,
+.submit-btn:hover {
+  background-color: #333333;
+}
+
+.btn-cancel,
+.cancel-btn {
+  background-color: #333333;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  transition: 300ms;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-cancel:hover,
+.cancel-btn:hover {
+  background-color: #000000;
+}
+
+/* GLOBAL SCROLLBAR STYLES */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+@keyframes placeholder-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-placeholder-in {
+  animation: placeholder-slide-in 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -1,16 +1,54 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { CartProvider } from "@/context/CartContext";
-
-const inter = Inter({ subsets: ["latin"] });
+import BottomNav from '@/components/BottomNav';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import { AuthProvider } from '@/context/AuthContext';
+import { CartProvider } from '@/context/CartContext';
+import { LanguageProvider } from '@/context/LanguageContext';
+import { theme } from '@/theme/antd';
+import { hindSiliguriFonts } from '@/app/fonts';
+import { AntdRegistry } from '@ant-design/nextjs-registry';
+import { ConfigProvider } from 'antd';
+import type { Metadata } from 'next';
+import { Toaster } from 'react-hot-toast';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Shikkhanova Shop — Explore Our Products",
+  title: {
+    default: 'Merxo Hub - E-commerse',
+    template: '%s | MerxoHub',
+  },
   description:
-    "Shikkhanova Shop — Modern Next.js & TypeScript e-commerce storefront for electronics, accessories, and clothing.",
+    'FreeStyle - Premium T-shirt brand. Shop quality menswear and stylish apparel.',
+  keywords: [
+    't-shirt',
+    'menswear',
+    'apparel',
+    'FreeStyle',
+    'Merxo-Hub',
+    'fashion',
+    'clothing',
+  ],
+  authors: [{ name: 'Merxo-Hub' }],
+  creator: 'Merxo-Hub',
+  openGraph: {
+    title: 'Merxo Hub - E-commerse',
+    description:
+      'Merxo Hub - Premium T-shirt brand. Shop quality menswear and stylish apparel.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Merxo Hub - E-commerse',
+    description:
+      'Merxo Hub - Premium T-shirt brand. Shop quality menswear and stylish apparel.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 export default function RootLayout({
@@ -19,16 +57,33 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${inter.className} flex min-h-screen flex-col bg-gray-50 text-gray-900 antialiased`}
-      >
-        <CartProvider>
-          <Navbar />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </CartProvider>
-      </body>
-    </html>
+    <ConfigProvider theme={theme}>
+      <html lang="en">
+        <head>
+          <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+          />
+        </head>
+        <body
+          className={`${hindSiliguriFonts.variable} font-hindSiliguri antialiased bg-white text-black`}
+        >
+          <LanguageProvider>
+            <AuthProvider>
+              <Toaster />
+              <CartProvider>
+                <AntdRegistry>
+                  <Header />
+                  <div className="min-h-screen">{children}</div>
+                  <Footer />
+                  <BottomNav />
+                </AntdRegistry>
+              </CartProvider>
+            </AuthProvider>
+          </LanguageProvider>
+        </body>
+      </html>
+    </ConfigProvider>
   );
 }
+

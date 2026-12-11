@@ -1,34 +1,60 @@
-import ProductCatalog from "@/components/ProductCatalog";
+import Category from './_components/Category';
+import ForYou from './_components/ForYou';
+import HeroCarousel from './_components/HeroCarousel';
+import { Suspense } from 'react';
+import FlashSale from './_components/Flash Sale/FlashSale';
+import TopProduct from './_components/Top Products/TopProduct';
+import TrendingProducts from './_components/TrendingProducts';
+import ScrollAnimation from '../components/shared/ScrollAnimation';
+import FlashSaleBanner from '@/components/FlashSaleBanner';
 
-export default function HomePage() {
+const Skeleton = ({ height = 'h-48' }: { height?: string }) => (
+  <div className={`${height} bg-gray-100 animate-pulse rounded-2xl mx-5`} />
+);
+
+export default function Home() {
   return (
-    <main id="home" className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {/* Hero / Heading */}
-      <section className="my-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-12 text-center text-white shadow-sm sm:my-8">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Explore our products
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-blue-100 sm:text-base">
-          Find something you love — quality electronics, everyday accessories,
-          and comfortable clothing with instant discounts.
-        </p>
-      </section>
+    <main className="space-y-8 overflow-hidden">
+      <Suspense fallback={<Skeleton height="h-64" />}>
+        <HeroCarousel />
+      </Suspense>
 
-      {/* Product Catalog */}
-      <ProductCatalog />
+      <ScrollAnimation delay={0.05}>
+        <Suspense fallback={<Skeleton height="h-32" />}>
+          <Category />
+        </Suspense>
+      </ScrollAnimation>
 
-      {/* About Section */}
-      <section
-        id="about"
-        className="mt-16 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm sm:p-8"
-      >
-        <h2 className="text-2xl font-bold text-gray-900">Why shop with Shikkhanova Shop?</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base">
-          Shikkhanova Shop brings curated everyday essentials with transparent pricing,
-          real-time stock availability, and automatic tiered discounts on every
-          order.
-        </p>
-      </section>
+      <ScrollAnimation delay={0.07}>
+        <Suspense fallback={<Skeleton height="h-20" />}>
+          <FlashSaleBanner />
+        </Suspense>
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.08}>
+        <Suspense fallback={<Skeleton />}>
+          <TrendingProducts />
+        </Suspense>
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.1}>
+        <Suspense fallback={<Skeleton />}>
+          <TopProduct />
+        </Suspense>
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.12}>
+        <Suspense fallback={<Skeleton />}>
+          <FlashSale />
+        </Suspense>
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.15}>
+        <Suspense fallback={<Skeleton />}>
+          <ForYou />
+        </Suspense>
+      </ScrollAnimation>
     </main>
   );
 }
+
