@@ -14,7 +14,8 @@ import {
 } from "react-icons/fi";
 import { RiLoader4Line } from "react-icons/ri";
 import { useAuth } from "../../../context/AuthContext";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
+import { useSession } from "next-auth/react";
 import axios from "axios";
 import { getApiUrl, getApiHeaders, API_CONFIG } from "../../../lib/api-config";
 import Link from "next/link";
@@ -39,6 +40,7 @@ interface UserProfile {
 
 export default function AccountSettingsPage() {
   const { userSession } = useAuth();
+  const { data: nextAuthSession } = useSession();
   const { dict, lang } = useLanguage();
   const d = dict.dashboard;
   const s = dict.accountSettings;
@@ -49,6 +51,8 @@ export default function AccountSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const lastAutoSummaryRef = useRef<string>("");
   const [editData, setEditData] = useState({
     name: "",
     phone: "",
@@ -135,6 +139,7 @@ export default function AccountSettingsPage() {
       const cloudinaryUrl = uploadRes.data?.url;
 
       if (cloudinaryUrl) {
+        setAvatarFailed(false);
         setProfile((prev) => (prev ? { ...prev, avatar: cloudinaryUrl } : null));
 
         const response = await axios.patch(
@@ -191,7 +196,13 @@ export default function AccountSettingsPage() {
   }
 
   const avatarUrl = formatAvatarUrl(
-    profile.avatar || profile.image || profile.photo || profile.profileImage
+    profile.avatar ||
+      profile.image ||
+      profile.photo ||
+      profile.profileImage ||
+      (userSession?.user?.avatar as string | undefined) ||
+      (userSession?.user?.image as string | undefined) ||
+      nextAuthSession?.user?.image
   );
 
   return (
@@ -233,13 +244,15 @@ export default function AccountSettingsPage() {
                   onChange={handleImageChange}
                   disabled={isUploadingAvatar}
                 />
-                {avatarUrl ? (
+                {avatarUrl && !avatarFailed ? (
                   <Image
                     src={avatarUrl}
                     alt="User profile"
                     className="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-75"
                     width={40}
                     height={40}
+                    unoptimized
+                    onError={() => setAvatarFailed(true)}
                   />
                 ) : (
                   <FiUser size={20} className="transition-opacity duration-300 group-hover:opacity-75" />
@@ -336,9 +349,15 @@ export default function AccountSettingsPage() {
                     loc,
                     lang === "en" ? "en" : "bn",
                   );
-                  if (summary && !editData.address) {
-                    setEditData((prev) => ({ ...prev, address: summary }));
-                  }
+                  if (!summary) return;
+                  setEditData((prev) => {
+                    const current = prev.address.trim();
+                    if (!current || current === lastAutoSummaryRef.current) {
+                      lastAutoSummaryRef.current = summary;
+                      return { ...prev, address: summary };
+                    }
+                    return prev;
+                  });
                 }}
                 lang={lang === "en" ? "en" : "bn"}
               />

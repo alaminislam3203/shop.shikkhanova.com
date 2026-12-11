@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FiCheck, FiChevronDown, FiMapPin, FiSearch, FiX } from "react-icons/fi";
 import {
   listDivisions,
+  listAllDistricts,
   listDistrictsByDivision,
   listUpazilasByDistrict,
   listPostcodesByDistrict,
@@ -254,9 +255,13 @@ export default function BdLocationSelector({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [districtValue, divisions]);
 
+  const allDistricts = useMemo(() => listAllDistricts(), []);
   const districts = useMemo(
-    () => listDistrictsByDivision(loc.divisionId),
-    [loc.divisionId],
+    () =>
+      loc.divisionId
+        ? listDistrictsByDivision(loc.divisionId)
+        : allDistricts,
+    [loc.divisionId, allDistricts],
   );
   const upazilas = useMemo(
     () => listUpazilasByDistrict(loc.districtId),
@@ -289,9 +294,16 @@ export default function BdLocationSelector({
   };
 
   const handleDistrictChange = (districtId: string) => {
-    const dist = districts.find((d) => d.id === districtId);
+    const dist =
+      districts.find((d) => d.id === districtId) ||
+      allDistricts.find((d) => d.id === districtId);
+    const div = dist
+      ? divisions.find((d) => d.id === dist.division_id)
+      : undefined;
     updateLoc({
       ...loc,
+      divisionId: div?.id || loc.divisionId,
+      divisionName: div?.name || loc.divisionName,
       districtId,
       districtName: dist?.name || "",
       upazilaId: "",
@@ -387,7 +399,6 @@ export default function BdLocationSelector({
         placeholder={isBn ? "জেলা নির্বাচন করুন" : "Select District"}
         searchPlaceholder={searchPlaceholder}
         emptyText={emptyText}
-        disabled={!loc.divisionId}
         onChange={handleDistrictChange}
       />
 
@@ -396,7 +407,15 @@ export default function BdLocationSelector({
           label={isBn ? "উপজেলা / থানা" : "Upazila / Thana"}
           value={loc.upazilaId}
           options={upazilaOptions}
-          placeholder={isBn ? "উপজেলা নির্বাচন করুন" : "Select Upazila"}
+          placeholder={
+            loc.districtId
+              ? isBn
+                ? "উপজেলা নির্বাচন করুন"
+                : "Select Upazila"
+              : isBn
+                ? "আগে জেলা নির্বাচন করুন"
+                : "Select District first"
+          }
           searchPlaceholder={searchPlaceholder}
           emptyText={emptyText}
           disabled={!loc.districtId}
@@ -404,7 +423,28 @@ export default function BdLocationSelector({
         />
       )}
 
-      {showDhakaArea && dhakaAreas.length > 0 ? (
+      {showPostcode && (
+        <SearchableSelect
+          label={isBn ? "পোস্ট অফিস / কোড" : "Post Office / Code"}
+          value={loc.postcode}
+          options={postcodeOptions}
+          placeholder={
+            loc.districtId
+              ? isBn
+                ? "পোস্ট কোড নির্বাচন করুন"
+                : "Select Postcode"
+              : isBn
+                ? "আগে জেলা নির্বাচন করুন"
+                : "Select District first"
+          }
+          searchPlaceholder={searchPlaceholder}
+          emptyText={emptyText}
+          disabled={!loc.districtId}
+          onChange={(val) => updateLoc({ ...loc, postcode: val })}
+        />
+      )}
+
+      {showDhakaArea && dhakaAreas.length > 0 && (
         <SearchableSelect
           label={isBn ? "ঢাকা এলাকা" : "Dhaka Area"}
           value={loc.dhakaArea}
@@ -414,19 +454,6 @@ export default function BdLocationSelector({
           emptyText={emptyText}
           onChange={(val) => updateLoc({ ...loc, dhakaArea: val })}
         />
-      ) : (
-        showPostcode && (
-          <SearchableSelect
-            label={isBn ? "পোস্ট অফিস / কোড" : "Post Office / Code"}
-            value={loc.postcode}
-            options={postcodeOptions}
-            placeholder={isBn ? "পোস্ট কোড নির্বাচন করুন" : "Select Postcode"}
-            searchPlaceholder={searchPlaceholder}
-            emptyText={emptyText}
-            disabled={!loc.districtId}
-            onChange={(val) => updateLoc({ ...loc, postcode: val })}
-          />
-        )
       )}
     </div>
   );
