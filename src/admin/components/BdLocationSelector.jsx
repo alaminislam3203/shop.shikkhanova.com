@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Check, ChevronDown, MapPin, Search, X } from "lucide-react";
 import {
   listDivisions,
   listDistrictsByDivision,
@@ -10,6 +11,161 @@ import {
   EMPTY_BD_LOCATION,
 } from "@/lib/bd-locations";
 
+function SearchableSelect({
+  label,
+  value,
+  options,
+  placeholder,
+  searchPlaceholder,
+  emptyText,
+  disabled,
+  onChange,
+}) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const containerRef = useRef(null);
+  const inputRef = useRef(null);
+
+  const selectedOption = useMemo(
+    () => options.find((opt) => opt.value === value),
+    [options, value],
+  );
+
+  const filteredOptions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return options;
+    return options.filter((opt) => opt.searchText.toLowerCase().includes(q));
+  }, [options, query]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      setQuery("");
+      setTimeout(() => inputRef.current?.focus(), 20);
+    }
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1.5">
+        {label}
+      </label>
+
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => !disabled && setOpen((prev) => !prev)}
+        className={`w-full h-11 flex items-center justify-between gap-2 rounded-xl border px-3.5 text-sm text-left transition-all outline-none ${
+          disabled
+            ? "bg-gray-100 dark:bg-white/5 border-gray-200 dark:border-gray-800 text-gray-400 cursor-not-allowed"
+            : open
+              ? "bg-white dark:bg-[#1a1f26] border-indigo-500 ring-2 ring-indigo-500/20 text-gray-900 dark:text-white shadow-sm"
+              : "bg-gray-50 dark:bg-black/20 hover:bg-white dark:hover:bg-black/30 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white"
+        }`}
+      >
+        <span className="flex items-center gap-2 min-w-0">
+          <MapPin
+            className={`w-4 h-4 shrink-0 ${
+              selectedOption ? "text-indigo-500" : "text-gray-400"
+            }`}
+          />
+          <span
+            className={`truncate ${
+              selectedOption
+                ? "font-medium text-gray-900 dark:text-white"
+                : "text-gray-400"
+            }`}
+          >
+            {selectedOption ? selectedOption.label : placeholder}
+          </span>
+        </span>
+        <ChevronDown
+          className={`w-4 h-4 shrink-0 text-gray-400 transition-transform duration-200 ${
+            open ? "rotate-180 text-indigo-500" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div className="absolute left-0 right-0 mt-1.5 z-50 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a1f26] shadow-xl overflow-hidden">
+          <div className="p-2 border-b border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-black/20">
+            <div className="relative flex items-center">
+              <Search className="w-3.5 h-3.5 absolute left-2.5 text-gray-400 pointer-events-none" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setOpen(false);
+                }}
+                placeholder={searchPlaceholder}
+                className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#0f1318] pl-8 pr-7 py-1.5 text-xs text-gray-800 dark:text-gray-100 placeholder:text-gray-400 outline-none focus:border-indigo-500"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="absolute right-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <ul className="max-h-52 overflow-y-auto py-1 divide-y divide-gray-50 dark:divide-gray-800/50">
+            {filteredOptions.length === 0 ? (
+              <li className="px-3 py-4 text-center text-xs text-gray-400">
+                {emptyText}
+              </li>
+            ) : (
+              filteredOptions.map((opt) => {
+                const isSelected = opt.value === value;
+                return (
+                  <li key={opt.value}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange(opt.value);
+                        setOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-3.5 py-2 text-left text-xs transition-colors ${
+                        isSelected
+                          ? "bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-semibold"
+                          : "text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate">{opt.label}</div>
+                        {opt.subLabel && (
+                          <div className="text-[11px] text-gray-400 truncate">
+                            {opt.subLabel}
+                          </div>
+                        )}
+                      </div>
+                      {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
+                    </button>
+                  </li>
+                );
+              })
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function BdLocationSelector({
   districtValue = "",
   onDistrictChange,
@@ -18,8 +174,6 @@ export default function BdLocationSelector({
   showPostcode = true,
   showDhakaArea = true,
   className = "",
-  selectClassName = "w-full h-11 px-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-black/20 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all",
-  labelClassName = "block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1",
 }) {
   const { i18n } = useTranslation();
   const isBn = i18n.language === "bn";
@@ -108,121 +262,119 @@ export default function BdLocationSelector({
     });
   };
 
+  const searchPlaceholder = isBn ? "লিখে খুঁজুন..." : "Type to search...";
+  const emptyText = isBn ? "কোনো ফলাফল পাওয়া যায়নি" : "No results found";
+
+  const divisionOptions = useMemo(
+    () =>
+      divisions.map((div) => ({
+        value: div.id,
+        label: isBn ? `${div.bn_name} (${div.name})` : div.name,
+        searchText: `${div.name} ${div.bn_name}`,
+      })),
+    [divisions, isBn],
+  );
+
+  const districtOptions = useMemo(
+    () =>
+      districts.map((dist) => ({
+        value: dist.id,
+        label: isBn ? `${dist.bn_name} (${dist.name})` : dist.name,
+        searchText: `${dist.name} ${dist.bn_name}`,
+      })),
+    [districts, isBn],
+  );
+
+  const upazilaOptions = useMemo(
+    () =>
+      upazilas.map((u) => ({
+        value: u.id,
+        label: isBn ? `${u.bn_name} (${u.name})` : u.name,
+        searchText: `${u.name} ${u.bn_name}`,
+      })),
+    [upazilas, isBn],
+  );
+
+  const dhakaAreaOptions = useMemo(
+    () =>
+      dhakaAreas.map((area) => ({
+        value: area.name,
+        label: isBn ? `${area.bn_name} (${area.name})` : area.name,
+        subLabel: area.city_corporation,
+        searchText: `${area.name} ${area.bn_name} ${area.city_corporation}`,
+      })),
+    [dhakaAreas, isBn],
+  );
+
+  const postcodeOptions = useMemo(
+    () =>
+      postcodes.map((pc) => ({
+        value: `${pc.postOffice} (${pc.postCode})`,
+        label: `${pc.postOffice} - ${pc.postCode}`,
+        subLabel: pc.upazila,
+        searchText: `${pc.postOffice} ${pc.postCode} ${pc.upazila}`,
+      })),
+    [postcodes],
+  );
+
   return (
     <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${className}`}>
-      <div>
-        <label className={labelClassName}>
-          {isBn ? "বিভাগ" : "Division"}
-        </label>
-        <select
-          value={loc.divisionId}
-          onChange={(e) => handleDivisionChange(e.target.value)}
-          className={selectClassName}
-        >
-          <option value="">
-            {isBn ? "বিভাগ নির্বাচন করুন" : "Select Division"}
-          </option>
-          {divisions.map((div) => (
-            <option key={div.id} value={div.id}>
-              {isBn ? `${div.bn_name} (${div.name})` : div.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <SearchableSelect
+        label={isBn ? "বিভাগ" : "Division"}
+        value={loc.divisionId}
+        options={divisionOptions}
+        placeholder={isBn ? "বিভাগ নির্বাচন করুন" : "Select Division"}
+        searchPlaceholder={searchPlaceholder}
+        emptyText={emptyText}
+        onChange={handleDivisionChange}
+      />
 
-      <div>
-        <label className={labelClassName}>
-          {isBn ? "জেলা" : "District"}
-        </label>
-        <select
-          value={loc.districtId}
-          onChange={(e) => handleDistrictChange(e.target.value)}
-          disabled={!loc.divisionId}
-          className={`${selectClassName} disabled:opacity-50`}
-        >
-          <option value="">
-            {isBn ? "জেলা নির্বাচন করুন" : "Select District"}
-          </option>
-          {districts.map((dist) => (
-            <option key={dist.id} value={dist.id}>
-              {isBn ? `${dist.bn_name} (${dist.name})` : dist.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <SearchableSelect
+        label={isBn ? "জেলা" : "District"}
+        value={loc.districtId}
+        options={districtOptions}
+        placeholder={isBn ? "জেলা নির্বাচন করুন" : "Select District"}
+        searchPlaceholder={searchPlaceholder}
+        emptyText={emptyText}
+        disabled={!loc.divisionId}
+        onChange={handleDistrictChange}
+      />
 
       {showUpazila && (
-        <div>
-          <label className={labelClassName}>
-            {isBn ? "উপজেলা / থানা" : "Upazila / Thana"}
-          </label>
-          <select
-            value={loc.upazilaId}
-            onChange={(e) => handleUpazilaChange(e.target.value)}
-            disabled={!loc.districtId}
-            className={`${selectClassName} disabled:opacity-50`}
-          >
-            <option value="">
-              {isBn ? "উপজেলা নির্বাচন করুন" : "Select Upazila"}
-            </option>
-            {upazilas.map((u) => (
-              <option key={u.id} value={u.id}>
-                {isBn ? `${u.bn_name} (${u.name})` : u.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SearchableSelect
+          label={isBn ? "উপজেলা / থানা" : "Upazila / Thana"}
+          value={loc.upazilaId}
+          options={upazilaOptions}
+          placeholder={isBn ? "উপজেলা নির্বাচন করুন" : "Select Upazila"}
+          searchPlaceholder={searchPlaceholder}
+          emptyText={emptyText}
+          disabled={!loc.districtId}
+          onChange={handleUpazilaChange}
+        />
       )}
 
       {showDhakaArea && dhakaAreas.length > 0 ? (
-        <div>
-          <label className={labelClassName}>
-            {isBn ? "ঢাকা এলাকা" : "Dhaka Area"}
-          </label>
-          <select
-            value={loc.dhakaArea}
-            onChange={(e) =>
-              updateLoc({ ...loc, dhakaArea: e.target.value })
-            }
-            className={selectClassName}
-          >
-            <option value="">
-              {isBn ? "এলাকা নির্বাচন করুন" : "Select Area"}
-            </option>
-            {dhakaAreas.map((area, idx) => (
-              <option key={`${area.name}-${idx}`} value={area.name}>
-                {isBn ? `${area.bn_name} (${area.name})` : area.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SearchableSelect
+          label={isBn ? "ঢাকা এলাকা" : "Dhaka Area"}
+          value={loc.dhakaArea}
+          options={dhakaAreaOptions}
+          placeholder={isBn ? "এলাকা নির্বাচন করুন" : "Select Area"}
+          searchPlaceholder={searchPlaceholder}
+          emptyText={emptyText}
+          onChange={(val) => updateLoc({ ...loc, dhakaArea: val })}
+        />
       ) : (
         showPostcode && (
-          <div>
-            <label className={labelClassName}>
-              {isBn ? "পোস্ট অফিস / কোড" : "Post Office / Code"}
-            </label>
-            <select
-              value={loc.postcode}
-              onChange={(e) =>
-                updateLoc({ ...loc, postcode: e.target.value })
-              }
-              disabled={!loc.districtId}
-              className={`${selectClassName} disabled:opacity-50`}
-            >
-              <option value="">
-                {isBn ? "পোস্ট কোড নির্বাচন করুন" : "Select Postcode"}
-              </option>
-              {postcodes.map((pc, idx) => (
-                <option
-                  key={`${pc.postCode}-${pc.postOffice}-${idx}`}
-                  value={`${pc.postOffice} (${pc.postCode})`}
-                >
-                  {pc.postOffice} - {pc.postCode}
-                </option>
-              ))}
-            </select>
-          </div>
+          <SearchableSelect
+            label={isBn ? "পোস্ট অফিস / কোড" : "Post Office / Code"}
+            value={loc.postcode}
+            options={postcodeOptions}
+            placeholder={isBn ? "পোস্ট কোড নির্বাচন করুন" : "Select Postcode"}
+            searchPlaceholder={searchPlaceholder}
+            emptyText={emptyText}
+            disabled={!loc.districtId}
+            onChange={(val) => updateLoc({ ...loc, postcode: val })}
+          />
         )
       )}
     </div>
