@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { toast } from "react-hot-toast";
+import {
+  useGetSaleInvoicesQuery,
+  useDeleteSaleInvoiceMutation,
+} from "@/admin/features/invoice/saleInvoiceApiSlice";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,6 +54,7 @@ import ReusableTable from "@/admin/components/table/reusable-table";
 
 const RecurringInvoicesPage = () => {
   const navigate = useNavigate();
+  const authUser = useSelector((state) => state.auth.user);
 
   // State
   const [statusFilter, setStatusFilter] = useState("All");
@@ -55,93 +62,40 @@ const RecurringInvoicesPage = () => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [invoiceToDelete, setInvoiceToDelete] = useState(null);
 
-  // Hardcoded Mock Data
-  const mockRecurringInvoices = [
-    {
-      id: "INV00025",
-      customer: "Emily Clark",
-      createdAt: "2026-02-22",
-      cycle: "6 Months",
-      issueDate: "2026-02-25",
-      dueDate: "2026-03-04",
-      paid: 5000,
-      due: 10000,
-      totalAmount: 15000,
-      status: "Paid",
-    },
-    {
-      id: "INV00024",
-      customer: "John Carter",
-      createdAt: "2026-02-07",
-      cycle: "1 Year",
-      issueDate: "2026-02-10",
-      dueDate: "2026-02-20",
-      paid: 10750,
-      due: 25750,
-      totalAmount: 36500,
-      status: "Unpaid",
-    },
-    {
-      id: "INV00023",
-      customer: "Sophia White",
-      createdAt: "2026-01-30",
-      cycle: "9 Months",
-      issueDate: "2026-02-03",
-      dueDate: "2026-02-13",
-      paid: 20000,
-      due: 50125,
-      totalAmount: 70125,
-      status: "Cancelled",
-    },
-    {
-      id: "INV00022",
-      customer: "Michael Johnson",
-      createdAt: "2026-01-17",
-      cycle: "2 Years",
-      issueDate: "2026-01-20",
-      dueDate: "2026-01-30",
-      paid: 50000,
-      due: 75900,
-      totalAmount: 125900,
-      status: "Partially Paid",
-    },
-    {
-      id: "INV00021",
-      customer: "Olivia Harris",
-      createdAt: "2026-01-04",
-      cycle: "3 Months",
-      issueDate: "2026-01-07",
-      dueDate: "2026-01-17",
-      paid: 80000,
-      due: 99999,
-      totalAmount: 179999,
-      status: "Overdue",
-    },
-    {
-      id: "INV00020",
-      customer: "MST HASINA BEGUM",
-      createdAt: "2026-02-01",
-      cycle: "Monthly",
-      issueDate: "2026-02-01",
-      dueDate: "2026-02-10",
-      paid: 1000,
-      due: 0,
-      totalAmount: 1000,
-      status: "Paid",
-    },
-    {
-      id: "INV00019",
-      customer: "Aftab Farhan",
-      createdAt: "2026-01-31",
-      cycle: "Monthly",
-      issueDate: "2026-01-31",
-      dueDate: "2026-02-07",
-      paid: 0,
-      due: 5000,
-      totalAmount: 5000,
-      status: "Unpaid",
-    },
-  ];
+  const { data: apiInvoices = [], isLoading } = useGetSaleInvoicesQuery(
+    { companyId: authUser?.companyId },
+    { skip: !authUser?.companyId },
+  );
+  const [deleteSaleInvoice, { isLoading: isDeleting }] =
+    useDeleteSaleInvoiceMutation();
+
+  const recurringInvoices = useMemo(() => {
+    const list = Array.isArray(apiInvoices) ? apiInvoices : [];
+    return list
+      .filter((inv) => Boolean(inv.isRecurring))
+      .map((inv) => {
+        const total = Number(inv.totalAmount) || 0;
+        const statusLower = String(inv.status || "draft").toLowerCase();
+        const isPaid = statusLower === "paid";
+        return {
+          id: inv.id,
+          invoiceNumber: inv.invoiceNumber || inv.id,
+          customer:
+            inv.customer?.name ||
+            inv.customer?.email ||
+            "Unknown Customer",
+          createdAt: inv.createdAt,
+          cycle: inv.recurringInterval || "Monthly",
+          issueDate: inv.invoiceDate || inv.createdAt,
+          dueDate: inv.dueDate || null,
+          paid: isPaid ? total : 0,
+          due: isPaid ? 0 : total,
+          totalAmount: total,
+          status:
+            statusLower.charAt(0).toUpperCase() + statusLower.slice(1),
+        };
+      });
+  }, [apiInvoices]);
 
   // Calculate Stats with Trends
   const stats = useMemo(() => {
@@ -150,11 +104,11 @@ const RecurringInvoicesPage = () => {
     const lastMonthStart = startOfMonth(subMonths(now, 1));
     const lastMonthEnd = endOfMonth(subMonths(now, 1));
 
-    const thisMonthInvoices = mockRecurringInvoices.filter(
+    const thisMonthInvoices = recurringInvoices.filter(
       (inv) => inv.createdAt && new Date(inv.createdAt) >= currentMonthStart,
     );
 
-    const lastMonthInvoices = mockRecurringInvoices.filter(
+    const lastMonthInvoices = recurringInvoices.filter(
       (inv) =>
         inv.createdAt &&
         isWithinInterval(new Date(inv.createdAt), {
@@ -169,14 +123,14 @@ const RecurringInvoicesPage = () => {
     };
 
     // 1. Total Recurring Invoices
-    const total = mockRecurringInvoices.length;
+    const total = recurringInvoices.length;
     const totalTrend = calculateTrend(
       thisMonthInvoices.length,
       lastMonthInvoices.length,
     );
 
     // 2. Total Revenue (Paid Amount)
-    const totalPaid = mockRecurringInvoices.reduce(
+    const totalPaid = recurringInvoices.reduce(
       (sum, inv) => sum + (Number(inv.paid) || 0),
       0,
     );
@@ -191,7 +145,7 @@ const RecurringInvoicesPage = () => {
     const paidTrend = calculateTrend(thisMonthPaid, lastMonthPaid);
 
     // 3. Expired/Cancelled Invoices
-    const expiredCount = mockRecurringInvoices.filter((inv) =>
+    const expiredCount = recurringInvoices.filter((inv) =>
       ["cancelled", "expired"].includes(inv.status.toLowerCase()),
     ).length;
     const thisMonthExpired = thisMonthInvoices.filter((inv) =>
@@ -203,8 +157,10 @@ const RecurringInvoicesPage = () => {
     const expiredTrend = calculateTrend(thisMonthExpired, lastMonthExpired);
 
     // 4. Pending/Unpaid Invoices
-    const pendingCount = mockRecurringInvoices.filter((inv) =>
-      ["unpaid", "pending", "overdue"].includes(inv.status.toLowerCase()),
+    const pendingCount = recurringInvoices.filter((inv) =>
+      ["unpaid", "pending", "overdue", "draft", "sent"].includes(
+        inv.status.toLowerCase(),
+      ),
     ).length;
     const thisMonthPending = thisMonthInvoices.filter((inv) =>
       ["unpaid", "pending", "overdue"].includes(inv.status.toLowerCase()),
@@ -260,7 +216,7 @@ const RecurringInvoicesPage = () => {
         wave: "text-red-500",
       },
     ];
-  }, []);
+  }, [recurringInvoices]);
 
   // Format Currency
   const formatCurrency = (amount) => {
@@ -272,19 +228,19 @@ const RecurringInvoicesPage = () => {
   };
 
   // Status Tabs
-  const tabs = ["All", "Paid", "Unpaid", "Overdue", "Cancelled"];
+  const tabs = ["All", "Paid", "Draft", "Sent", "Overdue", "Cancelled"];
 
   // Filter Data
   const filteredData = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    return mockRecurringInvoices.filter((inv) => {
+    return recurringInvoices.filter((inv) => {
       const statusOk =
         statusFilter === "All" ||
         inv.status.toLowerCase() === statusFilter.toLowerCase();
       if (!statusOk) return false;
       if (!term) return true;
       return (
-        String(inv.id || "")
+        String(inv.invoiceNumber || inv.id || "")
           .toLowerCase()
           .includes(term) ||
         String(inv.customer || "")
@@ -292,14 +248,14 @@ const RecurringInvoicesPage = () => {
           .includes(term)
       );
     });
-  }, [statusFilter, searchTerm]);
+  }, [recurringInvoices, statusFilter, searchTerm]);
 
   // Map Data for Table
   const tableData = useMemo(() => {
     return filteredData.map((invoice) => ({
       id: (
         <span className="font-bold text-gray-900 dark:text-gray-100">
-          #{invoice.id}
+          #{invoice.invoiceNumber || invoice.id}
         </span>
       ),
       customer: (
@@ -376,7 +332,7 @@ const RecurringInvoicesPage = () => {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuItem
-              onClick={() => navigate(`/invoices/recurring/${invoice.id}`)}
+              onClick={() => navigate(`/invoices/${invoice.id}`)}
               className="cursor-pointer"
             >
               <Eye className="mr-2 h-4 w-4" />
@@ -568,7 +524,7 @@ const RecurringInvoicesPage = () => {
         <ReusableTable
           data={tableData}
           headers={headers}
-          isLoading={false}
+          isLoading={isLoading}
           searchable={false}
           py="py-4"
         />
@@ -582,7 +538,7 @@ const RecurringInvoicesPage = () => {
             <DialogDescription>
               Are you sure you want to delete invoice{" "}
               <span className="font-bold text-gray-900 dark:text-white">
-                #{invoiceToDelete?.id}
+                #{invoiceToDelete?.invoiceNumber || invoiceToDelete?.id}
               </span>
               ? This action cannot be undone.
             </DialogDescription>
@@ -593,13 +549,23 @@ const RecurringInvoicesPage = () => {
             </Button>
             <Button
               variant="destructive"
-              onClick={() => {
-                // Handle delete logic here
-                console.log("Deleting invoice:", invoiceToDelete?.id);
-                setDeleteModalOpen(false);
+              disabled={isDeleting}
+              onClick={async () => {
+                if (!invoiceToDelete?.id) return;
+                try {
+                  await deleteSaleInvoice({
+                    id: invoiceToDelete.id,
+                    companyId: authUser?.companyId,
+                  }).unwrap();
+                  toast.success("Recurring invoice deleted successfully");
+                  setDeleteModalOpen(false);
+                  setInvoiceToDelete(null);
+                } catch (err) {
+                  toast.error(err?.data?.message || "Failed to delete invoice");
+                }
               }}
             >
-              Delete Invoice
+              {isDeleting ? "Deleting..." : "Delete Invoice"}
             </Button>
           </DialogFooter>
         </DialogContent>
