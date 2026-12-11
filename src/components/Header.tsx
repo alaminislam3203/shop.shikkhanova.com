@@ -1,24 +1,27 @@
-'use client';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Suspense, useState, useEffect, useMemo, useRef } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { CiSearch } from 'react-icons/ci';
-import { FaRegUser, FaXmark } from 'react-icons/fa6';
-import { IoLogInOutline, IoClose, IoHeartOutline } from 'react-icons/io5';
-import { FiLogIn, FiUserPlus } from 'react-icons/fi';
-import { cn } from '../utils/cn';
-import ProfileDropDown from './drop down/PrfofileDropDown';
-import CartDrawer from './shopping cart/CartDrawer';
-import { useAuth } from '../context/AuthContext';
-import { API_CONFIG } from '../lib/api-config';
-import { getSystemUserByCompanyId, getTrendingProducts } from '../lib/api-services';
-import LanguageSwitcher from './shared/LanguageSwitcher';
-import { useLanguage } from '@/context/LanguageContext';
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense, useState, useEffect, useMemo, useRef } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { CiSearch } from "react-icons/ci";
+import { FaRegUser, FaXmark } from "react-icons/fa6";
+import { IoLogInOutline, IoClose, IoHeartOutline } from "react-icons/io5";
+import { FiLogIn, FiUserPlus } from "react-icons/fi";
+import { cn } from "../utils/cn";
+import ProfileDropDown from "./drop down/PrfofileDropDown";
+import CartDrawer from "./shopping cart/CartDrawer";
+import { useAuth } from "../context/AuthContext";
+import { API_CONFIG } from "../lib/api-config";
+import {
+  getSystemUserByCompanyId,
+  getTrendingProducts,
+} from "../lib/api-services";
+import LanguageSwitcher from "./shared/LanguageSwitcher";
+import { useLanguage } from "@/context/LanguageContext";
 
 const logoCache: Record<string, string> = {};
-const DEFAULT_LOGO = '/logo.svg';
-const FALLBACK_LOGO = '/images/logo.png';
+const DEFAULT_LOGO = "/logo.svg";
+const FALLBACK_LOGO = "/images/logo.png";
 
 const HeaderContent = () => {
   const pathname = usePathname();
@@ -26,7 +29,7 @@ const HeaderContent = () => {
   const { lang, dict } = useLanguage();
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const [toggle, setToggle] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [logoSrc, setLogoSrc] = useState<string>(DEFAULT_LOGO);
   const [imageLoaded, setImageLoaded] = useState(false);
 
@@ -45,11 +48,11 @@ const HeaderContent = () => {
 
   // Sync searchTerm with URL
   useEffect(() => {
-    const search = searchParams.get('search');
+    const search = searchParams.get("search");
     if (search) {
       setSearchTerm(search);
     } else {
-      setSearchTerm('');
+      setSearchTerm("");
     }
   }, [searchParams]);
 
@@ -68,7 +71,7 @@ const HeaderContent = () => {
 
     fetchedRef.current = true;
     getSystemUserByCompanyId(companyId)
-      .then(user => {
+      .then((user) => {
         if (user?.companyLogo) {
           logoCache[companyId] = user.companyLogo;
           setLogoSrc(user.companyLogo);
@@ -85,20 +88,25 @@ const HeaderContent = () => {
   useEffect(() => {
     if (!companyId) return;
     getTrendingProducts(15, 10, companyId)
-      .then(products => {
+      .then((products) => {
         if (products && products.length > 0) {
-          const categories = products.map(p => {
-            const catName = lang === 'bn'
-              ? (p.category?.name_bn || p.category?.name_en || p.category?.name)
-              : (p.category?.name_en || p.category?.name);
-            return catName;
-          }).filter(Boolean) as string[];
+          const categories = products
+            .map((p) => {
+              const catName =
+                lang === "bn"
+                  ? p.category?.name_bn ||
+                    p.category?.name_en ||
+                    p.category?.name
+                  : p.category?.name_en || p.category?.name;
+              return catName;
+            })
+            .filter(Boolean) as string[];
 
           const uniqueCategories = Array.from(new Set(categories));
           setTrendingCategories(uniqueCategories);
         }
       })
-      .catch(() => { });
+      .catch(() => {});
   }, [companyId, lang]);
 
   // Daraz-style rotating search placeholder
@@ -110,9 +118,7 @@ const HeaderContent = () => {
 
       // Wait for exit animation
       setTimeout(() => {
-        setPlaceholderIndex(prev =>
-          (prev + 1) % trendingCategories.length
-        );
+        setPlaceholderIndex((prev) => (prev + 1) % trendingCategories.length);
         setIsAnimating(false);
       }, 300);
     }, 3000);
@@ -120,9 +126,10 @@ const HeaderContent = () => {
     return () => clearInterval(interval);
   }, [trendingCategories]);
 
-  const activePlaceholder = trendingCategories.length > 0
-    ? `${dict.header.searchPlaceholder} "${trendingCategories[placeholderIndex]}"...`
-    : dict.header.searchPlaceholder;
+  const activePlaceholder =
+    trendingCategories.length > 0
+      ? `${dict.header.searchPlaceholder} "${trendingCategories[placeholderIndex]}"...`
+      : dict.header.searchPlaceholder;
 
   const handleSearch = () => {
     let query = searchTerm.trim();
@@ -134,10 +141,10 @@ const HeaderContent = () => {
   };
 
   const navItems = [
-    { href: '/products', label: dict.nav.products },
-    { href: '/flashSell', label: dict.nav.flashSale },
-    { href: '/contact-us', label: dict.nav.contactUs },
-    { href: '/order-tracking', label: dict.nav.orderTracking },
+    { href: "/products", label: dict.nav.products },
+    { href: "/flashSell", label: dict.nav.flashSale },
+    { href: "/contact-us", label: dict.nav.contactUs },
+    { href: "/order-tracking", label: dict.nav.orderTracking },
   ];
 
   const [showTopBar, setShowTopBar] = useState(true);
@@ -163,9 +170,9 @@ const HeaderContent = () => {
 
     handleScroll();
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -176,27 +183,30 @@ const HeaderContent = () => {
     <nav className="bg-white/95 shadow-sm backdrop-blur-md sticky top-0 z-40 border-b border-slate-200">
       {/* Top Row: Centered Navigation Links + Language Switcher (hides smoothly on scroll) */}
       <div
-        className={`hidden md:grid bg-[#0d6efd] text-white transition-all duration-500 ease-in-out ${showTopBar
-          ? 'grid-rows-[1fr] opacity-100 translate-y-0'
-          : 'grid-rows-[0fr] opacity-0 -translate-y-1 pointer-events-none'
-          }`}
+        className={`hidden md:grid bg-[#0d6efd] text-white transition-all duration-500 ease-in-out ${
+          showTopBar
+            ? "grid-rows-[1fr] opacity-100 translate-y-0"
+            : "grid-rows-[0fr] opacity-0 -translate-y-1 pointer-events-none"
+        }`}
       >
-        <div className={`min-h-0 transition-all duration-500 ${showTopBar ? 'overflow-visible' : 'overflow-hidden'}`}>
+        <div
+          className={`min-h-0 transition-all duration-500 ${showTopBar ? "overflow-visible" : "overflow-hidden"}`}
+        >
           <div className="max-w-7xl mx-auto px-5 py-1.5">
             <div className="flex items-center justify-center text-xs font-medium relative">
               {/* Centered Nav Links */}
               <ul className="hidden md:flex items-center gap-8 text-white">
-                {navItems.map(item => {
+                {navItems.map((item) => {
                   const active = isNavActive(item.href);
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        'transition-colors font-semibold tracking-wide uppercase text-[12px]',
+                        "transition-colors font-semibold tracking-wide uppercase text-[12px]",
                         active
-                          ? 'underline underline-offset-4 text-white'
-                          : 'text-white/90 hover:text-white'
+                          ? "underline underline-offset-4 text-white"
+                          : "text-white/90 hover:text-white",
                       )}
                     >
                       {item.label}
@@ -238,7 +248,7 @@ const HeaderContent = () => {
                 width={170}
                 height={65}
                 unoptimized
-                className={`transition-opacity duration-200 w-auto h-12 sm:h-13 md:h-14 lg:h-16 object-contain ${imageLoaded ? 'opacity-100' : 'absolute inset-0 opacity-0'}`}
+                className={`transition-opacity duration-200 w-auto h-12 sm:h-13 md:h-14 lg:h-16 object-contain ${imageLoaded ? "opacity-100" : "absolute inset-0 opacity-0"}`}
                 onLoad={() => setImageLoaded(true)}
                 onError={() => {
                   if (logoSrc !== DEFAULT_LOGO && logoSrc !== FALLBACK_LOGO) {
@@ -259,9 +269,9 @@ const HeaderContent = () => {
               type="text"
               className="w-full h-full border-none outline-none bg-transparent text-xs sm:text-sm md:text-base text-[#1A202C] relative z-10"
               value={searchTerm}
-              onChange={e => setSearchTerm(e.target.value)}
-              onKeyDown={e => {
-                if (e.key === 'Enter') {
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
                   e.preventDefault();
                   handleSearch();
                 }
@@ -271,14 +281,14 @@ const HeaderContent = () => {
               <span
                 key={placeholderIndex}
                 className={cn(
-                  'absolute left-2.5 sm:left-4',
-                  'text-xs sm:text-sm md:text-base',
-                  'text-slate-400 pointer-events-none',
-                  'whitespace-nowrap',
-                  'transition-all duration-300 ease-out',
+                  "absolute left-2.5 sm:left-4",
+                  "text-xs sm:text-sm md:text-base",
+                  "text-slate-400 pointer-events-none",
+                  "whitespace-nowrap",
+                  "transition-all duration-300 ease-out",
                   isAnimating
-                    ? 'opacity-0 -translate-y-3'
-                    : 'opacity-100 translate-y-0 animate-placeholder-in'
+                    ? "opacity-0 -translate-y-3"
+                    : "opacity-100 translate-y-0 animate-placeholder-in",
                 )}
               >
                 {activePlaceholder}
@@ -311,8 +321,8 @@ const HeaderContent = () => {
 
           <CartDrawer />
 
-          {!authLoading && (
-            isAuthenticated ? (
+          {!authLoading &&
+            (isAuthenticated ? (
               <div className="hidden md:block">
                 <ProfileDropDown />
               </div>
@@ -331,24 +341,27 @@ const HeaderContent = () => {
                   <FaRegUser size={14} /> {dict.header.register}
                 </Link>
               </div>
-            )
-          )}
+            ))}
         </div>
       </div>
 
       {/* Mobile Drawer */}
       <div
-        className={`bg-white shadow-2xl fixed inset-y-0 left-0 w-72 z-50 transform transition-transform duration-300 ease-in-out border-r border-slate-200 ${toggle ? 'translate-x-0' : '-translate-x-full'
-          }`}
+        className={`bg-white shadow-2xl fixed inset-y-0 left-0 w-72 z-50 transform transition-transform duration-300 ease-in-out border-r border-slate-200 ${
+          toggle ? "translate-x-0" : "-translate-x-full"
+        }`}
       >
         <div className="flex items-center justify-between p-4 border-b border-slate-100 bg-brand-gradient text-white">
           <span className="font-bold">Shikkha Nova Shop</span>
-          <button onClick={() => setToggle(false)} className="p-1 text-white/80 hover:text-white">
+          <button
+            onClick={() => setToggle(false)}
+            className="p-1 text-white/80 hover:text-white"
+          >
             <FaXmark size={20} />
           </button>
         </div>
         <ul className="flex flex-col gap-1 p-3">
-          {navItems.map(item => {
+          {navItems.map((item) => {
             const active = isNavActive(item.href);
             return (
               <Link
@@ -356,10 +369,10 @@ const HeaderContent = () => {
                 onClick={() => setToggle(false)}
                 href={item.href}
                 className={cn(
-                  'text-sm font-medium px-4 py-2.5 rounded-xl transition-colors',
+                  "text-sm font-medium px-4 py-2.5 rounded-xl transition-colors",
                   active
-                    ? 'bg-[#0d6efd] text-white font-semibold'
-                    : 'text-slate-800 hover:bg-red-50 hover:text-[#C8102E]'
+                    ? "bg-[#0d6efd] text-white font-semibold"
+                    : "text-slate-800 hover:bg-red-50 hover:text-[#C8102E]",
                 )}
               >
                 {item.label}
@@ -456,4 +469,3 @@ const Header = () => {
 };
 
 export default Header;
-
