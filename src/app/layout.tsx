@@ -1,3 +1,4 @@
+import StorefrontShell from '@/components/StorefrontShell';
 import BottomNav from '@/components/BottomNav';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -70,13 +71,16 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <AuthProvider>
-              <Toaster />
               <CartProvider>
                 <AntdRegistry>
-                  <Header />
-                  <div className="min-h-screen">{children}</div>
-                  <Footer />
-                  <BottomNav />
+                  <StorefrontShell
+                    toaster={<Toaster />}
+                    header={<Header />}
+                    footer={<Footer />}
+                    bottomNav={<BottomNav />}
+                  >
+                    {children}
+                  </StorefrontShell>
                 </AntdRegistry>
               </CartProvider>
             </AuthProvider>
