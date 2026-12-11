@@ -94,20 +94,20 @@ export default function InvoicePreviewModal({
                 className="gap-2"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Back to Editor
+                {t("invoices.backToEditor", "Back to Editor")}
               </Button>
               <h2 className="text-lg font-bold text-gray-900 dark:text-white border-l pl-4 border-gray-200 dark:border-gray-700">
-                Invoice Preview
+                {t("invoices.invoicePreview", "Invoice Preview")}
               </h2>
             </div>
             <div className="flex items-center gap-3">
               <Button variant="outline" size="sm" onClick={handlePrint}>
                 <Printer className="w-4 h-4 mr-2" />
-                Print
+                {t("common.print", "Print")}
               </Button>
               <Button variant="outline" size="sm" onClick={handleDownloadPDF}>
                 <Download className="w-4 h-4 mr-2" />
-                Download
+                {t("common.download", "Download")}
               </Button>
               <Button
                 variant="ghost"

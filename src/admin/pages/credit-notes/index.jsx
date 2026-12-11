@@ -60,7 +60,7 @@ const CreditNotesPage = () => {
       ...order,
       type: "order",
       id: order.id,
-      displayId: `Order #${order.id}`,
+      displayId: `${t("orders.order", "Order")} #${order.id}`,
       customer: order.customer || {
         name: order.customerName,
         email: order.customerEmail,
@@ -74,7 +74,7 @@ const CreditNotesPage = () => {
       ...order,
       type: "order",
       id: order.id,
-      displayId: `Order #${order.id}`,
+      displayId: `${t("orders.order", "Order")} #${order.id}`,
       customer: order.customer || {
         name: order.customerName,
         email: order.customerEmail,

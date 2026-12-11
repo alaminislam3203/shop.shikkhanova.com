@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useGetHelpQuery, useGetHelpStatsQuery } from "@/admin/features/help/helpApiSlice";
@@ -13,6 +14,7 @@ const TAB_TO_STATUS = {
 };
 
 function HelpPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const authUser = useSelector((state) => state.auth.user);
   const companyId = authUser?.companyId;
@@ -48,19 +50,19 @@ function HelpPage() {
     () =>
       stats
         ? [
-            { id: "active", label: "All Active", count: stats.active ?? 0 },
-            { id: "pending", label: "Pending", count: stats.pending ?? 0 },
-            { id: "in_progress", label: "In progress", count: stats.in_progress ?? 0 },
-            { id: "resolved", label: "Resolved", count: stats.resolved ?? 0 },
+            { id: "active", label: t("help.allActive", "All Active"), count: stats.active ?? 0 },
+            { id: "pending", label: t("common.pending", "Pending"), count: stats.pending ?? 0 },
+            { id: "in_progress", label: t("help.inProgress", "In progress"), count: stats.in_progress ?? 0 },
+            { id: "resolved", label: t("notifications.resolved", "Resolved"), count: stats.resolved ?? 0 },
           ]
         : [],
-    [stats]
+    [stats, t]
   );
 
   if (isLoading) {
     return (
       <div className="rounded-2xl bg-white dark:bg-[#1a1f26] border border-gray-100 dark:border-gray-800 p-8 flex items-center justify-center min-h-[320px]">
-        <div className="animate-pulse text-gray-500 dark:text-gray-400">Loading tickets…</div>
+        <div className="animate-pulse text-gray-500 dark:text-gray-400">{t("help.loadingTickets", "Loading tickets…")}</div>
       </div>
     );
   }

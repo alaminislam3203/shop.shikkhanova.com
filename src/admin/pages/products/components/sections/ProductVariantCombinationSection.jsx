@@ -1,5 +1,6 @@
 // components/sections/ProductVariantCombinationSection.jsx
 import { useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { generateVariantCombinations } from '@/admin/utils/generateVariantCombinations';
 
 function ProductVariantCombinationSection({
@@ -9,6 +10,7 @@ function ProductVariantCombinationSection({
   basePrice,
   baseStock,
 }) {
+  const { t } = useTranslation();
   // attributeGroups পরিবর্তন হলেই regenerate করুন,
   // কিন্তু আগে থেকে edit করা price/stock যতটা সম্ভব সংরক্ষণ করুন
   useEffect(() => {
@@ -52,10 +54,10 @@ function ProductVariantCombinationSection({
   return (
     <div className="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-3">
       <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
-        Generated Variants ({variantCombinations.length})
+        {t('products.generatedVariants', 'Generated Variants')} ({variantCombinations.length})
       </h3>
       <p className="text-xs text-gray-500">
-        প্রতিটি কম্বিনেশনের জন্য price / stock / SKU আলাদাভাবে সেট করুন
+        {t('products.generatedVariantsHint', 'Set price / stock / SKU separately for each combination')}
       </p>
 
       <div className="overflow-x-auto">
@@ -67,9 +69,9 @@ function ProductVariantCombinationSection({
                   {name}
                 </th>
               ))}
-              <th className="py-2 pr-3 font-medium text-gray-600">Price</th>
-              <th className="py-2 pr-3 font-medium text-gray-600">Stock</th>
-              <th className="py-2 pr-3 font-medium text-gray-600">SKU</th>
+              <th className="py-2 pr-3 font-medium text-gray-600">{t('products.price', 'Price')}</th>
+              <th className="py-2 pr-3 font-medium text-gray-600">{t('products.stock', 'Stock')}</th>
+              <th className="py-2 pr-3 font-medium text-gray-600">{t('products.sku', 'SKU')}</th>
             </tr>
           </thead>
           <tbody>

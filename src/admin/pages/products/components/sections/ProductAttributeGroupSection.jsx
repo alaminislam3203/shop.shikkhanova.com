@@ -1,8 +1,10 @@
 // components/sections/ProductAttributeGroupSection.jsx
 import { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, Plus } from 'lucide-react';
 
 function ProductAttributeGroupSection({ attributeGroups, setAttributeGroups }) {
+  const { t } = useTranslation();
   const [newGroupName, setNewGroupName] = useState('');
   const [valueInputs, setValueInputs] = useState({}); // groupId -> current input text
 
@@ -59,11 +61,10 @@ function ProductAttributeGroupSection({ attributeGroups, setAttributeGroups }) {
     <div className="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-4">
       <div>
         <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
-          Variant Attributes (Optional)
+          {t('products.variantAttributesOptional', 'Variant Attributes (Optional)')}
         </h3>
         <p className="text-xs text-gray-500 mt-0.5">
-          Color, Size, Weight ইত্যাদি যোগ করুন — না দিলে সিম্পল প্রোডাক্ট হিসেবে
-          থাকবে
+          {t('products.variantAttributesHint', 'Add Color, Size, Weight etc. — leave empty for a simple product')}
         </p>
       </div>
 
@@ -71,7 +72,7 @@ function ProductAttributeGroupSection({ attributeGroups, setAttributeGroups }) {
       <div className="flex gap-2">
         <input
           type="text"
-          placeholder="e.g. Color, Size, Weight"
+          placeholder={t('products.attributePlaceholder', 'e.g. Color, Size, Weight')}
           value={newGroupName}
           onChange={e => setNewGroupName(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addGroup())}
@@ -82,7 +83,7 @@ function ProductAttributeGroupSection({ attributeGroups, setAttributeGroups }) {
           onClick={addGroup}
           className="flex items-center gap-1 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-700"
         >
-          <Plus size={14} /> Add
+          <Plus size={14} /> {t('common.add', 'Add')}
         </button>
       </div>
 
@@ -127,9 +128,7 @@ function ProductAttributeGroupSection({ attributeGroups, setAttributeGroups }) {
             <div className="flex gap-2">
               <input
                 type="text"
-                placeholder={`Add ${group.name} value (e.g. ${
-                  group.name.toLowerCase() === 'color' ? 'Red' : 'XL'
-                })`}
+                placeholder={`${t('common.add', 'Add')} ${group.name} ${t('products.valueHint', 'value')}`}
                 value={valueInputs[group.id] || ''}
                 onChange={e =>
                   setValueInputs(prev => ({
@@ -147,7 +146,7 @@ function ProductAttributeGroupSection({ attributeGroups, setAttributeGroups }) {
                 onClick={() => addValue(group.id)}
                 className="px-2.5 py-1.5 rounded-lg bg-gray-800 text-white text-xs"
               >
-                Add
+                {t('common.add', 'Add')}
               </button>
             </div>
           </div>

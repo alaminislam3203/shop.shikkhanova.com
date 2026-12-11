@@ -265,7 +265,7 @@ const CreditNoteDetailsPage = () => {
           <div>
             <div className="flex items-center gap-3">
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
-                {isOrder ? `Order #${note.id}` : note.creditNoteNumber}
+                {isOrder ? `${t("orders.order", "Order")} #${note.id}` : note.creditNoteNumber}
               </h1>
               <Badge
                 className={`
@@ -390,7 +390,7 @@ const CreditNoteDetailsPage = () => {
                   >
                     <div className="flex-1">
                       <p className="font-semibold text-gray-900 dark:text-white">
-                        {item.product?.name || `Product #${item.productId}`}
+                        {item.product?.name || `${t("nav.product", "Product")} #${item.productId}`}
                       </p>
                       <p className="text-sm text-gray-500">
                         {t("creditNotes.detail.quantity")}: {item.quantity} × ৳{Number(item.unitPrice).toLocaleString("en-BD")}

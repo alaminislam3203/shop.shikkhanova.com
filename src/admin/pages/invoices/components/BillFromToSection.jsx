@@ -26,10 +26,10 @@ export default function BillFromToSection({
             <p className="text-gray-500">{authUser.branchLocation}</p>
           )}
           {authUser?.phone && (
-            <p className="text-gray-500">Phone : {authUser.phone}</p>
+            <p className="text-gray-500">{t("invoices.phoneLabel", "Phone :")} {authUser.phone}</p>
           )}
           {authUser?.email && (
-            <p className="text-gray-500">Email : {authUser.email}</p>
+            <p className="text-gray-500">{t("invoices.emailLabel", "Email :")} {authUser.email}</p>
           )}
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { X, Plus, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/admin/components/ui/button";
 
@@ -6,6 +7,7 @@ export default function ProductVariantImagesSection({
   variants,
   updateVariant,
 }) {
+  const { t } = useTranslation();
   // Removed early return to ensure section is always visible
 
   const handleFileChange = (variantId, e, currentImages = []) => {
@@ -43,10 +45,10 @@ export default function ProductVariantImagesSection({
     <div className="grid grid-cols-12 gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
       <div className="col-span-12 lg:col-span-4">
         <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">
-          Product Image Variant
+          {t("products.productImageVariant", "Product Image Variant")}
         </h3>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-          Add specific images for each color variant.
+          {t("products.productImageVariantDesc", "Add specific images for each color variant.")}
         </p>
       </div>
       <div className="col-span-12 lg:col-span-8">
@@ -62,7 +64,7 @@ export default function ProductVariantImagesSection({
                   style={{ backgroundColor: variant.color || "#6366f1" }}
                 />
                 <span className="font-medium text-slate-900 dark:text-slate-50">
-                  {variant.name || "Unnamed Variant"}
+                  {variant.name || t("products.unnamedVariant", "Unnamed Variant")}
                 </span>
               </div>
 
@@ -73,7 +75,7 @@ export default function ProductVariantImagesSection({
                     <Plus className="w-4 h-4" />
                   </div>
                   <span className="text-[10px] font-semibold text-indigo-600">
-                    Upload
+                    {t("common.upload", "Upload")}
                   </span>
                   <input
                     type="file"
