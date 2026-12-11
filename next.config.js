@@ -7,6 +7,7 @@ const nextConfig = {
   },
   serverExternalPackages: [
     'typeorm',
+    'reflect-metadata',
     'pg',
     'nodemailer',
     'bcryptjs',

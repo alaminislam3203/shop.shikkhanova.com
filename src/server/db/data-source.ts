@@ -88,8 +88,19 @@ function createDataSource(): DataSource {
 }
 
 export async function getDataSource(): Promise<DataSource> {
-  if (globalForDb.__shikkhaNovaDataSource?.isInitialized) {
-    return globalForDb.__shikkhaNovaDataSource;
+  const cached = globalForDb.__shikkhaNovaDataSource;
+  if (cached && cached.isInitialized) {
+    if (entities.every((e) => cached.hasMetadata(e))) {
+      return cached;
+    }
+    // Stale DataSource from Next.js dev HMR (entity class references changed)
+    globalForDb.__shikkhaNovaDataSource = undefined;
+    globalForDb.__shikkhaNovaDataSourcePromise = undefined;
+    try {
+      await cached.destroy();
+    } catch {
+      // ignore destroy errors on stale connection
+    }
   }
 
   if (!globalForDb.__shikkhaNovaDataSourcePromise) {
@@ -112,6 +123,24 @@ export async function getDataSource(): Promise<DataSource> {
 export async function getRepo<T extends ObjectLiteral>(
   entity: EntityTarget<T>,
 ): Promise<Repository<T>> {
-  const ds = await getDataSource();
+  let ds = await getDataSource();
+  if (!ds.hasMetadata(entity)) {
+    if (typeof entity === 'function') {
+      const byName = ds.entityMetadatas.find(
+        (m) => m.name === entity.name || m.tableName === entity.name,
+      );
+      if (byName) {
+        return ds.getRepository<T>(byName.target as EntityTarget<T>);
+      }
+    }
+    globalForDb.__shikkhaNovaDataSource = undefined;
+    globalForDb.__shikkhaNovaDataSourcePromise = undefined;
+    try {
+      await ds.destroy();
+    } catch {
+      // ignore
+    }
+    ds = await getDataSource();
+  }
   return ds.getRepository(entity);
 }
