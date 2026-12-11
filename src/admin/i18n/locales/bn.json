@@ -201,7 +201,9 @@
     "settingsPreferences": "পছন্দসমূহ",
     "settingsAccount": "অ্যাকাউন্ট",
     "settingsBillings": "বিলিংস",
-    "settingsNotifications": "নোটিফিকেশন"
+    "settingsNotifications": "নোটিফিকেশন",
+    "resellerDashboard": "রিসেলার ড্যাশবোর্ড",
+    "myProfile": "আমার প্রোফাইল"
   },
 
   "search": {

@@ -198,7 +198,9 @@
     "settingsPreferences": "Preferences",
     "settingsAccount": "Account",
     "settingsBillings": "Billings",
-    "settingsNotifications": "Notifications"
+    "settingsNotifications": "Notifications",
+    "resellerDashboard": "Reseller Dashboard",
+    "myProfile": "My Profile"
   },
   "search": {
     "placeholder": "Search orders, products, customers...",

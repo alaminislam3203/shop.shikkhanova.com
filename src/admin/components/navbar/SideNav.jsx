@@ -95,7 +95,7 @@ const getFilteredNav = user => {
     const resellerDashboardLink = {
       id: 'reseller-dashboard',
       title: 'Reseller Dashboard',
-      tKey: null,
+      tKey: 'nav.resellerDashboard',
       icon: LayoutDashboard,
       link: '/reseller',
       permission: null,
@@ -104,7 +104,7 @@ const getFilteredNav = user => {
     const resellerProfileLink = {
       id: 'reseller-profile',
       title: 'My Profile',
-      tKey: null,
+      tKey: 'nav.myProfile',
       icon: User,
       link: '/reseller/profile',
       permission: null,
@@ -266,7 +266,7 @@ function Item({ item, isLast, t }) {
                 : 'text-black dark:text-white'
                 }`}
             >
-              {item.label}
+              {item.tKey ? t(item.tKey) : item.label}
             </span>
           </div>
           <ChevronRight
@@ -297,7 +297,7 @@ function Item({ item, isLast, t }) {
               }}
             >
               {child.icon && <child.icon size={16} strokeWidth={1.5} />}
-              <span>{child.title}</span>
+              <span>{child.tKey ? t(child.tKey) : child.title}</span>
             </NavLink>
           ))}
         </div>
