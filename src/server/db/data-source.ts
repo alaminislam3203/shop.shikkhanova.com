@@ -62,6 +62,44 @@ const entities = [
   RefundPolicy,
 ];
 
+// Preserve unminified class names in production builds (prevents TypeORM
+// SubjectTopologicalSorter false circular-relation collisions when classes minify to the same letter).
+const entityNames: Array<[Function, string]> = [
+  [CategoryEntity, 'CategoryEntity'],
+  [ProductEntity, 'ProductEntity'],
+  [User, 'User'],
+  [Order, 'Order'],
+  [OrderStatusHistory, 'OrderStatusHistory'],
+  [Cartproduct, 'Cartproduct'],
+  [SystemUser, 'SystemUser'],
+  [ActivityLog, 'ActivityLog'],
+  [SuperAdmin, 'SuperAdmin'],
+  [Theme, 'Theme'],
+  [Package, 'Package'],
+  [Invoice, 'Invoice'],
+  [BannerEntity, 'BannerEntity'],
+  [PromocodeEntity, 'PromocodeEntity'],
+  [Setting, 'Setting'],
+  [Review, 'Review'],
+  [TopProductsSectionEntity, 'TopProductsSectionEntity'],
+  [TopProductsItemEntity, 'TopProductsItemEntity'],
+  [SaleInvoice, 'SaleInvoice'],
+  [SaleInvoiceItem, 'SaleInvoiceItem'],
+  [CreditNote, 'CreditNote'],
+  [Notification, 'Notification'],
+  [Help, 'Help'],
+  [MediaEntity, 'MediaEntity'],
+  [ResellerPayout, 'ResellerPayout'],
+  [PrivecyPolicy, 'PrivecyPolicy'],
+  [TremsCondetion, 'TremsCondetion'],
+  [RefundPolicy, 'RefundPolicy'],
+];
+for (const [cls, name] of entityNames) {
+  if (cls && cls.name !== name) {
+    Object.defineProperty(cls, 'name', { value: name, configurable: true });
+  }
+}
+
 const globalForDb = globalThis as unknown as {
   __shikkhaNovaDataSource?: DataSource;
   __shikkhaNovaDataSourcePromise?: Promise<DataSource>;
