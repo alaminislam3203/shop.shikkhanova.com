@@ -51,7 +51,7 @@ export class Order {
   @Column('decimal', { precision: 12, scale: 2, default: 0 })
   paidAmount!: number;
 
-  @Column({ default: 'pending' })
+  @Column({ type: 'varchar', default: 'pending' })
   status!:
     | 'pending'
     | 'processing'
@@ -67,7 +67,7 @@ export class Order {
   @Column('json', { nullable: true })
   orderInfo?: string;
 
-  @Column({ default: 'DIRECT' })
+  @Column({ type: 'varchar', default: 'DIRECT' })
   paymentMethod!: 'DIRECT' | 'COD';
 
   @Column({ nullable: true })
@@ -82,7 +82,7 @@ export class Order {
   @Column({ nullable: false })
   companyId!: string;
 
-  @Column({ default: 'INSIDEDHAKA' })
+  @Column({ type: 'varchar', default: 'INSIDEDHAKA' })
   deliveryType!: 'INSIDEDHAKA' | 'OUTSIDEDHAKA';
 
   @Column({ nullable: true })

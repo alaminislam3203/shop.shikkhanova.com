@@ -28,13 +28,13 @@ export class Help {
   @Column({ type: 'varchar', nullable: true, default: 'medium' })
   priority!: string;
 
-  @Column('json', { nullable: true, default: [] })
+  @Column('json', { nullable: true, default: () => "'[]'" })
   tags!: string[];
 
-  @Column('json', { nullable: true, default: [] })
+  @Column('json', { nullable: true, default: () => "'[]'" })
   attachments!: string[];
 
-  @Column('json', { nullable: true, default: [] })
+  @Column('json', { nullable: true, default: () => "'[]'" })
   replies!: Array<{ message: string; author: string; createdAt: string }>;
 
   @CreateDateColumn()

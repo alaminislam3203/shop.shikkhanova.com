@@ -89,7 +89,7 @@ export class SystemUser {
   @Column({ nullable: true })
   resetPasswordToken?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'timestamp', nullable: true })
   resetPasswordExpires?: Date;
 
   @Column({ default: true })
@@ -147,7 +147,7 @@ export class SystemUser {
     whatsapp?: string;
   };
 
-  @Column('json', { nullable: true, default: [] })
+  @Column('json', { nullable: true, default: () => "'[]'" })
   permissions!: string[];
 
   @Column({

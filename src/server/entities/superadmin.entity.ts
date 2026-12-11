@@ -30,7 +30,7 @@ export class SuperAdmin {
   @Column({ nullable: true })
   photo?: string;
 
-  @Column('json', { nullable: true, default: [] })
+  @Column('json', { nullable: true, default: () => "'[]'" })
   permissions!: string[];
 
   @Column({ default: 'SUPER_ADMIN' })

@@ -37,7 +37,7 @@ export class User {
   @Column({ default: true })
   isActive!: boolean;
 
-  @Column({ default: 'customer' })
+  @Column({ type: 'varchar', default: 'customer' })
   role!: 'customer' | 'admin';
 
   @OneToMany('Order', (order: Order) => order.customer)
