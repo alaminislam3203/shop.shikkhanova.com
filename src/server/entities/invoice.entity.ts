@@ -8,7 +8,7 @@ import {
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
-import type { SystemUser } from './systemuser.entity';
+import { SystemUser } from './systemuser.entity';
 import { AmountType, InvoiceStatus } from './enums';
 
 @Entity('invoices')
@@ -25,7 +25,7 @@ export class Invoice {
   @Column()
   customerId!: number;
 
-  @ManyToOne('SystemUser', { nullable: false })
+  @ManyToOne(() => SystemUser, { nullable: false })
   @JoinColumn({ name: 'customerId' })
   customer!: SystemUser;
 

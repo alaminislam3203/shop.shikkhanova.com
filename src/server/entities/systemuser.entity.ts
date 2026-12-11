@@ -9,9 +9,9 @@ import {
   OneToMany,
   JoinColumn,
 } from 'typeorm';
-import type { Package } from './package.entity';
-import type { Invoice } from './invoice.entity';
-import type { Theme } from './theme.entity';
+import { Package } from './package.entity';
+import { Invoice } from './invoice.entity';
+import { Theme } from './theme.entity';
 import { SystemUserRole, type CustomDomainStatus } from './enums';
 
 @Entity('system_users')
@@ -106,7 +106,7 @@ export class SystemUser {
   @Column({ nullable: true })
   packageId?: number;
 
-  @ManyToOne('Package', { nullable: true })
+  @ManyToOne(() => Package, { nullable: true })
   @JoinColumn({ name: 'packageId' })
   package?: Package;
 
@@ -116,11 +116,11 @@ export class SystemUser {
   @Column({ nullable: true })
   themeId?: number;
 
-  @ManyToOne('Theme', { nullable: true })
+  @ManyToOne(() => Theme, { nullable: true })
   @JoinColumn({ name: 'themeId' })
   theme?: Theme;
 
-  @OneToMany('Invoice', (invoice: Invoice) => invoice.customer)
+  @OneToMany(() => Invoice, (invoice) => invoice.customer)
   invoices!: Invoice[];
 
   @Column('json', { nullable: true })
