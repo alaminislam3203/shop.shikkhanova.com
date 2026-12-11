@@ -1,0 +1,14 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/flashSell/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

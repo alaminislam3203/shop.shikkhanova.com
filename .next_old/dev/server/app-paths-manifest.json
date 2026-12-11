@@ -1,0 +1,8 @@
+{
+  "/api/backend/[...path]/route": "app/api/backend/[...path]/route.js",
+  "/admin/[[...slug]]/page": "app/admin/[[...slug]]/page.js",
+  "/flashSell/page": "app/flashSell/page.js",
+  "/refund-and-return-policy/page": "app/refund-and-return-policy/page.js",
+  "/checkout/page": "app/checkout/page.js",
+  "/products/[id]/page": "app/products/[id]/page.js"
+}

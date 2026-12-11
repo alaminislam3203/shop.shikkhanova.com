@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/fraud-checker/layout,_N_T_/fraud-checker/page,_N_T_/fraud-checker"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/fraud-checker/__PAGE__",
+    "/fraud-checker",
+    "/_index",
+    "/_head"
+  ]
+}

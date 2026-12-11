@@ -1,0 +1,210 @@
+{
+  "app": {
+    "[project]/src/app/_not-found/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/admin/[[...slug]]/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/checkout/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/contact-us/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/flashSell/[id]/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/flashSell/all/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/flashSell/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/forgot-password/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/fraud-checker/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/login/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/my-account/address/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/my-account/dashboard/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/my-account/orders/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/my-account/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/my-account/reviews/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/my-account/settings/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/my-account/wishlist/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/order-tracking/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/privacy-policy/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/products/[id]/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/products/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/refund-and-return-policy/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/register/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/reseller/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/reseller/success/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/reset-password/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/terms/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ],
+    "[project]/src/app/view-cart/page": [
+      "static/media/HindSiliguri_Light-s.p.974baa0c.ttf",
+      "static/media/HindSiliguri_Regular-s.p.83634f9a.ttf",
+      "static/media/HindSiliguri_Medium-s.p.55a49564.ttf",
+      "static/media/HindSiliguri_SemiBold-s.p.345af7b6.ttf",
+      "static/media/HindSiliguri_Bold-s.p.6da64bd8.ttf"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/my-account/layout,_N_T_/my-account/address/layout,_N_T_/my-account/address/page,_N_T_/my-account/address"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/my-account/address/__PAGE__",
+    "/my-account/address",
+    "/my-account",
+    "/_index",
+    "/_head"
+  ]
+}

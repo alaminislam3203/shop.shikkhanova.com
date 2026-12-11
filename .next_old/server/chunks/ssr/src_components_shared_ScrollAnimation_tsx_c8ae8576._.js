@@ -1,0 +1,3 @@
+module.exports=[420723,a=>{"use strict";var b=a.i(187924),c=a.i(572131),d=a.i(377845);a.s(["default",0,({children:a,className:e,animation:f="animate__fadeInUp",delay:g=0})=>{let[h,i]=(0,c.useState)(!1),j=(0,c.useRef)(null);return(0,c.useEffect)(()=>{let a=new IntersectionObserver(([b])=>{b.isIntersecting&&(i(!0),a.disconnect())},{threshold:.1});return j.current&&a.observe(j.current),()=>{a.disconnect()}},[]),(0,b.jsx)("div",{ref:j,className:(0,d.cn)("transition-opacity duration-500",h?`animate__animated ${f}`:"opacity-0",e),style:{animationDelay:h?`${g}s`:"0s"},children:a})}])}];
+
+//# sourceMappingURL=src_components_shared_ScrollAnimation_tsx_c8ae8576._.js.map

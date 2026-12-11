@@ -1,0 +1,676 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[3]!./src/admin/assets/styles/typography.css ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************/
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+.admin-root {
+  font-family: "Inter", sans-serif;
+}
+
+.h1 {
+  font-family: "Archivo", sans-serif;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 57.6px;
+}
+
+.h3 {
+  font-family: "Archivo", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 33.6px;
+}
+
+.h4 {
+  font-family: "Inter", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.h5 {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 22.4px;
+}
+
+.subtitle {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 25.2px;
+}
+
+/*!*****************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[3]!./src/admin/index.css ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************/
+@import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+
+/* --- Bangla Font (Hind Siliguri) - Conditional Rules --- */
+
+/* Automatically apply Hind Siliguri to the admin app when Bangla is selected */
+html[lang="bn"] .admin-root * {
+  font-family: "Hind Siliguri", sans-serif !important;
+}
+
+/* Specific Font Weight Classes for Hind Siliguri */
+.hind-siliguri-light {
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.hind-siliguri-regular {
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hind-siliguri-medium {
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.hind-siliguri-semibold {
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.hind-siliguri-bold {
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* --- Default Admin Global Font --- */
+.admin-root * {
+  font-family: "Bai Jamjuree", sans-serif;
+  font-weight: 400;
+}
+
+.admin-root {
+    --primary: 217 71% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 216 98% 52%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 20% 96%;
+    --accent-foreground: 217 71% 20%;
+
+    --destructive: 350 85% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 216 98% 52%;
+
+    --background: 216 25% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 217 71% 20%;
+    --chart-2: 216 98% 52%;
+    --chart-3: 350 85% 42%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 173 58% 39%;
+
+    /* Shikkha Nova brand colors (overridable by user custom color in Preferences) */
+    --nexus-primary: #0F2C59;
+    --nexus-secondary: #0d6efd;
+}
+
+.dark .admin-root {
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+
+    --background: 220 14% 4%;
+    /* #0b0f14 */
+    --foreground: 0 0% 98%;
+
+    --card: 216 19% 13%;
+    /* #1a1f26 */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 216 19% 13%;
+    --popover-foreground: 0 0% 98%;
+
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+}
+
+.admin-root * {
+  border-color: hsl(var(--border));
+}
+
+.admin-root {
+  overflow-x: hidden;
+}
+
+.dark .card {
+  background-color: #1a1f26;
+}
+
+.password-input::-ms-reveal,
+.password-input::-ms-clear {
+  display: none;
+}
+
+/* Custom Login Page Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Login Card Animation */
+.card {
+  animation: scaleIn 0.4s ease-out;
+}
+
+/* Enhanced Hover Effects */
+.login-input-focus {
+  transition: all 0.3s ease;
+}
+
+.login-input-focus:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* refined scrollbar */
+.admin-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-root ::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 10px;
+}
+
+.admin-root ::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Button Hover Effect */
+.login-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.login-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+}
+
+.login-button:hover::before {
+  left: 100%;
+}
+/*!************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[3]!./src/admin/components/loader/loader.css ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************/
+.spinner {
+  width: 20px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #0000;
+  border-right-color: #ffffff97;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.spinner:before,
+.spinner:after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.spinner:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+.loader {
+  transform: rotateZ(45deg);
+  perspective: 1000px;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  color: #d40000;
+}
+.loader:before,
+.loader:after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: inherit;
+  height: inherit;
+  border-radius: 50%;
+  transform: rotateX(70deg);
+  animation: 1s spin linear infinite;
+}
+.loader:after {
+  color: #fec21e;
+  transform: rotateY(70deg);
+  animation-delay: 0.4s;
+}
+
+@keyframes rotate {
+  0% {
+    transform: translate(-50%, -50%) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateZ(360deg);
+  }
+}
+
+@keyframes rotateccw {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes spin {
+  0%,
+  100% {
+    box-shadow: 0.2em 0px 0 0px currentcolor;
+  }
+  12% {
+    box-shadow: 0.2em 0.2em 0 0 currentcolor;
+  }
+  25% {
+    box-shadow: 0 0.2em 0 0px currentcolor;
+  }
+  37% {
+    box-shadow: -0.2em 0.2em 0 0 currentcolor;
+  }
+  50% {
+    box-shadow: -0.2em 0 0 0 currentcolor;
+  }
+  62% {
+    box-shadow: -0.2em -0.2em 0 0 currentcolor;
+  }
+  75% {
+    box-shadow: 0px -0.2em 0 0 currentcolor;
+  }
+  87% {
+    box-shadow: 0.2em -0.2em 0 0 currentcolor;
+  }
+}
+
+/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[3]!./src/admin/assets/styles/global.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************/
+.tr {
+  transition: 300ms;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  transition: 300ms;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background-color: #0F2C59;
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: #0A1E3C;
+}
+
+/* SUBMIT BUTTON */
+.btn-submit,
+button[type="submit"],
+.submit-btn {
+  background-color: #0F2C59;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  transition: 300ms;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-submit:hover,
+button[type="submit"]:hover,
+.submit-btn:hover {
+  background-color: #0A1E3C;
+}
+
+/* CANCEL BUTTON */
+.btn-cancel,
+.cancel-btn {
+  background-color: #C8102E;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  transition: 300ms;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-cancel:hover,
+.cancel-btn:hover {
+  background-color: #A50D26;
+}
+
+.input {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 12px 16px !important;
+  border-radius: 8px;
+  width: 100%;
+  background-color: #fff;
+}
+html.dark .input {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.input:focus {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+html.dark .input:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 16px;
+}
+html.dark .card {
+  background-color: #242424;
+}
+
+/* SCROLLBAR */
+.restro_scrollbar::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+body::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.dark body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.restro_scrollbar::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 10px;
+}
+
+.restro_scrollbar::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+.restro_scrollbar_mini {
+  overflow-y: auto;
+}
+.restro_scrollbar_mini::-webkit-scrollbar {
+  width: 4px;
+}
+.restro_scrollbar_mini::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 10px;
+  width: 4px;
+}
+
+.restro_scrollbar_mini_white {
+  overflow-y: auto;
+}
+.restro_scrollbar_mini_white::-webkit-scrollbar {
+  width: 4px;
+}
+.restro_scrollbar_mini_white::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+.restro_scrollbar_mini_white::-webkit-scrollbar-thumb {
+  background: #fff;
+  border-radius: 4px;
+  width: 4px;
+}
+.scroll-horizon {
+  overflow-x: auto;
+}
+.scroll-horizon::-webkit-scrollbar {
+  height: 4px;
+}
+.scroll-horizon::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+.scroll-horizon::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 4px;
+  height: 4px;
+}
+
+@media screen and (max-width: 640px) {
+  .card {
+    padding: 10px;
+  }
+}
+
+/* PROSE TABLE STYLES - For rich text content with tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  display: table;
+  table-layout: auto;
+}
+
+.prose table td,
+.prose table th {
+  border: 1px solid #e5e7eb;
+  padding: 0.75em;
+  text-align: left;
+  vertical-align: top;
+}
+
+html.dark .prose table td,
+html.dark .prose table th {
+  border-color: #374151;
+}
+
+.prose table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+}
+
+html.dark .prose table th {
+  background-color: #1f2937;
+}
+
+.prose table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+html.dark .prose table tbody tr:nth-child(even) {
+  background-color: #1f2937;
+}
+
+.prose table colgroup col {
+  display: table-column;
+}
+
+.prose table tbody tr:hover {
+  background-color: #f3f4f6;
+}
+
+html.dark .prose table tbody tr:hover {
+  background-color: #374151;
+}
+
+/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[3]!./src/admin/assets/styles/layout.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************/
+.fl {
+  display: flex;
+  align-items: center;
+}
+
+.flcx {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flbx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flby {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.flcy {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
