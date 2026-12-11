@@ -6,13 +6,30 @@
  */
 
 const isServer = typeof window === 'undefined';
-const DEFAULT_BACKEND_URL = 'https://merxo-hub-bakend.onrender.com';
+
+/**
+ * Backend is built into this Next.js app at `/api/backend`.
+ * - Browser: relative `/api/backend` (same origin)
+ * - Server (SSR / route handlers): absolute URL is required, built from
+ *   API_BASE_URL, or NEXTAUTH_URL / VERCEL_URL / localhost + `/api/backend`.
+ */
+const BACKEND_PATH = '/api/backend';
+
+const serverOrigin = (): string => {
+  const fromEnv = process.env.NEXTAUTH_URL || process.env.FRONTEND_URL;
+  if (fromEnv) return fromEnv.replace(/\/+$/, '');
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return `http://localhost:${process.env.PORT || 3000}`;
+};
+
+const DEFAULT_BACKEND_URL = isServer ? `${serverOrigin()}${BACKEND_PATH}` : BACKEND_PATH;
 
 const sanitizeUrl = (url?: string): string => {
   if (!url || !url.trim()) return DEFAULT_BACKEND_URL;
   let trimmed = url.trim().replace(/\/+$/, '');
   if (trimmed.startsWith('/')) {
-    return DEFAULT_BACKEND_URL;
+    // Relative path works in the browser; on the server prefix with origin.
+    return isServer ? `${serverOrigin()}${trimmed}` : trimmed;
   }
   if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
     trimmed = `https://${trimmed}`;
@@ -20,16 +37,14 @@ const sanitizeUrl = (url?: string): string => {
   return trimmed;
 };
 
-const rawBaseURL =
-  process.env.API_BASE_URL ||
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  DEFAULT_BACKEND_URL;
+const rawBaseURL = isServer
+  ? process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL
+  : process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const directBackendURL = sanitizeUrl(
   process.env.NEXT_PUBLIC_SOCKET_URL ||
   process.env.NEXT_PUBLIC_DIRECT_API_URL ||
-  process.env.API_BASE_URL ||
-  DEFAULT_BACKEND_URL
+  rawBaseURL
 );
 
 const finalBaseURL = sanitizeUrl(rawBaseURL);
@@ -47,11 +62,7 @@ export const API_CONFIG = {
 export const getApiUrl = (endpoint: string): string => {
   const base = (API_CONFIG.baseURL || DEFAULT_BACKEND_URL).replace(/\/+$/, '');
   const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-  const fullUrl = `${base}${path}`;
-  if (!fullUrl.startsWith('http://') && !fullUrl.startsWith('https://')) {
-    return `${DEFAULT_BACKEND_URL}${path}`;
-  }
-  return fullUrl;
+  return `${base}${path}`;
 };
 
 /**

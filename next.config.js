@@ -5,21 +5,22 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  serverExternalPackages: [
+    'typeorm',
+    'pg',
+    'nodemailer',
+    'bcryptjs',
+    'jsonwebtoken',
+    'cloudinary',
+  ],
 
+  // Backend is now built-in (src/app/api/backend/[...path]/route.ts).
+  // Uploaded files are stored in ./uploads and served through the backend route.
   async rewrites() {
-    let apiBaseUrl = process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || 'https://merxo-hub-bakend.onrender.com';
-    if (apiBaseUrl.startsWith('/api/backend')) {
-      apiBaseUrl = 'https://merxo-hub-bakend.onrender.com';
-    }
-    if (apiBaseUrl && !apiBaseUrl.startsWith('http://') && !apiBaseUrl.startsWith('https://')) {
-      apiBaseUrl = `https://${apiBaseUrl}`;
-    }
-    apiBaseUrl = apiBaseUrl.replace(/\/+$/, '');
-
     return [
       {
-        source: '/api/backend/:path*',
-        destination: `${apiBaseUrl}/:path*`,
+        source: '/uploads/:path*',
+        destination: '/api/backend/uploads/:path*',
       },
     ];
   },
