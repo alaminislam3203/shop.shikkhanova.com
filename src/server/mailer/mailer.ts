@@ -1,4 +1,5 @@
 import nodemailer, { Transporter } from 'nodemailer';
+import { BRAND_NAME_BN, getBrandEmailAttachments } from './brandLayout';
 
 const globalForMailer = globalThis as unknown as {
   __shikkhaNovaMailer?: Transporter;
@@ -46,11 +47,20 @@ export async function sendMail(options: {
     return null;
   }
   const transporter = getMailer();
+  const rawFrom = process.env.SMTP_FROM || process.env.SMTP_USER || '';
+  const from = rawFrom.includes('<')
+    ? rawFrom
+    : `"${BRAND_NAME_BN}" <${rawFrom}>`;
+  const attachments = options.html.includes('cid:shikkha_shop_logo')
+    ? getBrandEmailAttachments()
+    : undefined;
+
   return transporter.sendMail({
-    from: process.env.SMTP_FROM || process.env.SMTP_USER,
+    from,
     to: options.to,
     subject: options.subject,
     html: options.html,
     text: options.text,
+    ...(attachments && attachments.length > 0 ? { attachments } : {}),
   });
 }

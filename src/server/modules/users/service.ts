@@ -11,6 +11,7 @@ import {
 import { signJwt } from '@/server/auth/jwt';
 import { BadRequest, InternalError, NotFound } from '@/server/http/errors';
 import { sendMail } from '@/server/mailer/mailer';
+import { escapeHtml, renderBrandCardEmail } from '@/server/mailer/brandLayout';
 
 export interface CreateUserInput {
   name: string;
@@ -478,37 +479,36 @@ export async function requestPasswordReset(email: string, companyId: string) {
   const resetLink = `${frontendUrl}/reset-password?id=${user.id}&token=${resetToken}&type=customer`;
 
   try {
-    const html = `
-      <div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f9fafb; padding: 24px;">
-        <div style="max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 24px 24px 20px; box-shadow: 0 10px 30px rgba(15,23,42,0.12);">
-          <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #111111; font-weight: 600; margin-bottom: 6px;">
-            Password reset
-          </div>
-          <h1 style="margin: 0 0 12px; font-size: 20px; line-height: 1.3; color: #0f172a;">
-            Hi ${user.name || user.email},
-          </h1>
-          <p style="margin: 0 0 8px; font-size: 14px; color: #4b5563;">
-            We received a request to reset the password for your account.
-          </p>
-          <p style="margin: 0 0 16px; font-size: 13px; color: #6b7280;">
-            If you made this request, please click the button below to set a new password.
-            This link will expire in 1 hour.
-          </p>
-          <div style="margin: 18px 0 20px; text-align: center;">
-            <a href="${resetLink}" style="display: inline-block; padding: 10px 20px; border-radius: 999px; background: linear-gradient(90deg,#ffffff,#111111); color: #000000; font-size: 14px; font-weight: 600; text-decoration: none;">
-              Reset your password
-            </a>
-          </div>
-          <p style="margin: 0 0 16px; font-size: 12px; color: #9ca3af;">
-            If you did not request a password reset, you can safely ignore this email.
-          </p>
-        </div>
-      </div>
+    const safeName = escapeHtml(user.name || user.email);
+    const bodyHtml = `
+      <p style="margin:0 0 12px;font-size:15.5px;color:#0f172a;">
+        প্রিয় <strong>${safeName}</strong>,
+      </p>
+      <p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.7;">
+        আমরা আপনার অ্যাকাউন্টের পাসওয়ার্ড রিসেট করার একটি অনুরোধ পেয়েছি। নতুন পাসওয়ার্ড সেট করতে নিচের বাটনে ক্লিক করুন। নিরাপত্তার স্বার্থে এই লিংকটি <strong>১ ঘণ্টা</strong> পর মেয়াদোত্তীর্ণ হবে।
+      </p>
+      <p style="margin:0;font-size:13px;color:#64748b;line-height:1.6;background-color:#fef2f2;border-left:4px solid #C8102E;padding:12px 16px;border-radius:8px;">
+        আপনি যদি এই অনুরোধ না করে থাকেন, তবে অনুগ্রহ করে এই ইমেইলটি এড়িয়ে যান। আপনার অ্যাকাউন্ট সম্পূর্ণ নিরাপদ রয়েছে।
+      </p>
     `;
+
+    const html = renderBrandCardEmail({
+      title: 'পাসওয়ার্ড রিসেট অনুরোধ',
+      badgeText: 'অ্যাকাউন্ট সিকিউরিটি',
+      badgeBg: '#f0f4fa',
+      badgeBorder: '#bdd0eb',
+      badgeColor: '#0F2C59',
+      subtitle: 'নতুন পাসওয়ার্ড সেট করতে নিচের বাটনে ক্লিক করুন।',
+      bodyHtml,
+      ctaPrimary: {
+        label: 'পাসওয়ার্ড রিসেট করুন',
+        url: resetLink,
+      },
+    });
 
     await sendMail({
       to: user.email,
-      subject: 'Password Reset Request',
+      subject: 'পাসওয়ার্ড রিসেট অনুরোধ — Shikkha Nova Shop',
       html,
     });
 

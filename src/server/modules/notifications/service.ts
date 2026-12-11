@@ -9,6 +9,11 @@ import {
 } from '@/server/entities';
 import { NotFound, InternalError } from '@/server/http/errors';
 import { sendMail } from '@/server/mailer/mailer';
+import {
+  escapeHtml,
+  getSiteUrl,
+  renderBrandCardEmail,
+} from '@/server/mailer/brandLayout';
 import { findCustomers } from '../users/service';
 
 export interface BroadcastEmailInput {
@@ -90,11 +95,26 @@ export async function sendEmailToCustomers(
         /{{\s*name\s*}}/gi,
         user.name ?? 'there',
       );
+      const personalizedBody = dto.body.replace(
+        /{{\s*name\s*}}/gi,
+        user.name ?? 'there',
+      );
+      const html =
+        dto.html ||
+        renderBrandCardEmail({
+          title: dto.subject,
+          badgeText: 'Official Update',
+          bodyHtml: `<div style="font-size:14.5px;color:#334155;line-height:1.7;white-space:pre-line;">${escapeHtml(personalizedBody)}</div>`,
+          ctaPrimary: {
+            label: 'শপ ভিজিট করুন',
+            url: getSiteUrl(),
+          },
+        });
       return sendMail({
         to: user.email,
         subject: dto.subject,
         text: personalizedBody,
-        html: dto.html || `<p>${personalizedBody}</p>`,
+        html,
       });
     }),
   );

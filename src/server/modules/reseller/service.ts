@@ -9,6 +9,11 @@ import {
 } from '@/server/entities';
 import { BadRequest } from '@/server/http/errors';
 import { sendMail } from '@/server/mailer/mailer';
+import {
+  escapeHtml,
+  getSiteUrl,
+  renderBrandCardEmail,
+} from '@/server/mailer/brandLayout';
 
 export interface RequestPayoutInput {
   paymentDetails: string;
@@ -165,7 +170,25 @@ export async function adminCreatePayout(
       await sendMail({
         to: reseller.email,
         subject: 'New commission payment request for your reseller account',
-        html: `<p>Hi ${reseller.name || 'there'},</p><p>A new commission payment request has been generated.</p><ul><li>Payout ID: ${saved.id}</li><li>Amount: ${amount}</li><li>Requested at: ${requestedAt}</li></ul><p><a href="${loginUrl}">${loginUrl}</a></p>`,
+        html: renderBrandCardEmail({
+          title: 'নতুন রিসেলার পেআউট অনুরোধ',
+          badgeText: 'Reseller Payout',
+          badgeBg: '#f0f4fa',
+          badgeBorder: '#bdd0eb',
+          badgeColor: '#0F2C59',
+          bodyHtml: `
+            <p style="margin:0 0 12px;font-size:15px;color:#0f172a;">প্রিয় <strong>${escapeHtml(reseller.name || 'রিসেলার')}</strong>,</p>
+            <p style="margin:0 0 18px;font-size:14px;color:#334155;">আপনার রিসেলার অ্যাকাউন্টের জন্য একটি নতুন কমিশন পেমেন্ট রিকোয়েস্ট তৈরি হয়েছে।</p>
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;">
+              <tr><td style="font-size:13px;color:#475569;line-height:1.8;">
+                <div><strong>পেআউট আইডি:</strong> <span style="font-family:'Courier New',Courier,monospace;color:#0F2C59;font-weight:700;">#${saved.id}</span></div>
+                <div><strong>পরিমাণ:</strong> <span style="font-family:'Courier New',Courier,monospace;color:#C8102E;font-weight:700;">৳${amount}</span></div>
+                <div><strong>সময়:</strong> ${escapeHtml(requestedAt)}</div>
+              </td></tr>
+            </table>
+          `,
+          ctaPrimary: { label: 'ড্যাশবোর্ডে যান', url: loginUrl },
+        }),
       });
     }
   } catch (error) {
@@ -208,7 +231,23 @@ export async function resellerMarkPayoutPaid(
       await sendMail({
         to: adminEmail,
         subject: 'Reseller commission payout marked as paid',
-        html: `<p>Payout #${saved.id} (${saved.invoiceNumber}) for ${reseller?.name ?? 'Reseller'} (${Number(saved.amount).toFixed(2)}) marked as paid.</p>`,
+        html: renderBrandCardEmail({
+          title: 'রিসেলার পেআউট পরিশোধিত চিহ্নিত হয়েছে',
+          badgeText: 'Admin Alert',
+          badgeBg: '#ecfdf5',
+          badgeBorder: '#a7f3d0',
+          badgeColor: '#059669',
+          bodyHtml: `
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;">
+              <tr><td style="font-size:13px;color:#334155;line-height:1.8;">
+                <div><strong>পেআউট:</strong> #${saved.id} (${escapeHtml(saved.invoiceNumber)})</div>
+                <div><strong>রিসেলার:</strong> ${escapeHtml(reseller?.name ?? 'Reseller')}</div>
+                <div><strong>পরিমাণ:</strong> <span style="font-family:'Courier New',Courier,monospace;color:#059669;font-weight:700;">৳${Number(saved.amount).toFixed(2)}</span></div>
+              </td></tr>
+            </table>
+          `,
+          ctaPrimary: { label: 'অ্যাডমিন প্যানেল', url: `${getSiteUrl()}/admin` },
+        }),
       });
     }
   } catch (error) {
@@ -249,7 +288,22 @@ export async function markPayoutPaid(id: number) {
       await sendMail({
         to: reseller.email,
         subject: 'Your reseller payout has been paid',
-        html: `<p>Hi ${reseller.name || 'there'}, your payout #${saved.id} (${saved.invoiceNumber}) of ${Number(saved.amount).toFixed(2)} has been marked as paid.</p>`,
+        html: renderBrandCardEmail({
+          title: 'আপনার রিসেলার পেআউট পরিশোধিত হয়েছে!',
+          badgeText: 'Payout Paid ✓',
+          badgeBg: '#ecfdf5',
+          badgeBorder: '#a7f3d0',
+          badgeColor: '#059669',
+          bodyHtml: `
+            <p style="margin:0 0 12px;font-size:15px;color:#0f172a;">প্রিয় <strong>${escapeHtml(reseller.name || 'রিসেলার')}</strong>,</p>
+            <p style="margin:0 0 18px;font-size:14px;color:#334155;">আপনার পেআউট <strong>#${saved.id}</strong> (${escapeHtml(saved.invoiceNumber)}) বাবদ <strong>৳${Number(saved.amount).toFixed(2)}</strong> সফলভাবে পরিশোধিত হয়েছে।</p>
+          `,
+          ctaPrimary: {
+            label: 'অ্যাকাউন্ট দেখুন',
+            url: `${getSiteUrl()}/admin`,
+            bg: 'linear-gradient(135deg,#059669 0%,#0d9488 100%)',
+          },
+        }),
       });
     }
   } catch (error) {
