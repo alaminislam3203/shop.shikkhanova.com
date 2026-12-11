@@ -95,10 +95,6 @@ export async function sendEmailToCustomers(
         /{{\s*name\s*}}/gi,
         user.name ?? 'there',
       );
-      const personalizedBody = dto.body.replace(
-        /{{\s*name\s*}}/gi,
-        user.name ?? 'there',
-      );
       const html =
         dto.html ||
         renderBrandCardEmail({
