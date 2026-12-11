@@ -420,8 +420,7 @@ export default function PromocodeEditPage() {
                 </div>
                 <p className="text-xs text-gray-500 mt-2 ml-1 flex items-center gap-1">
                   <Info className="w-3 h-3" />
-                  Code must be unique and will be converted to uppercase
-                  automatically
+                  {t("promocodes.codeUniqueHint", "Code must be unique and will be converted to uppercase automatically")}
                 </p>
               </div>
 

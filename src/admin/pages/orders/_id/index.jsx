@@ -418,7 +418,7 @@ const OrderViewPage = () => {
                     {order.customer?.name || order.customerName || "N/A"}
                   </p>
                   <p className="text-sm text-slate-500 dark:text-slate-400">
-                    {t("orders.customerID", "ID")}: {order.customerId || "Guest"}
+                    {t("orders.customerID", "ID")}: {order.customerId || t("orders.guest", "Guest")}
                   </p>
                 </div>
               </div>
@@ -497,7 +497,7 @@ const OrderViewPage = () => {
                   </p>
                   <p className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Box className="w-4 h-4 text-indigo-500" />
-                    {order.deliveryType || "Standard Delivery"}
+                    {order.deliveryType || t("orders.standardDelivery", "Standard Delivery")}
                   </p>
                 </div>
 

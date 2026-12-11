@@ -312,7 +312,7 @@ function CreatePromocodePage() {
                   >
                     {discountType?.label || (
                       <span className="text-gray-500 dark:text-gray-400">
-                        Select Type
+                        {t("promocodes.selectType", "Select Type")}
                       </span>
                     )}
                   </Dropdown>

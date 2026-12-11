@@ -125,7 +125,7 @@ const SteadfastPage = () => {
           </div>
           <div>
             <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-              Current Balance
+              {t("steadfast.currentBalance", "Current Balance")}
             </p>
             <p className="text-lg font-bold text-gray-900 dark:text-white">
               ৳{balanceData?.current_balance || "0.00"}

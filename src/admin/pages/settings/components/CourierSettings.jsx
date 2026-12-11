@@ -22,6 +22,7 @@ const CredentialInput = ({
   watch,
   type = "text",
 }) => {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
   const value = watch(name);
@@ -29,12 +30,12 @@ const CredentialInput = ({
   const handleCopy = (e) => {
     e.preventDefault();
     if (!value) {
-      toast.error("Nothing to copy");
+      toast.error(t("common.nothingToCopy", "Nothing to copy"));
       return;
     }
     navigator.clipboard.writeText(value);
     setCopied(true);
-    toast.success("Copied to clipboard");
+    toast.success(t("common.copiedToClipboard", "Copied to clipboard"));
     setTimeout(() => setCopied(false), 2000);
   };
 

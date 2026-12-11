@@ -85,12 +85,12 @@ const RedXPage = () => {
           </div>
           <div>
             <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-              Service Status
+              {t("courier.serviceStatus", "Service Status")}
             </p>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
               <p className="text-sm font-bold text-gray-900 dark:text-white">
-                Active
+                {t("common.active", "Active")}
               </p>
             </div>
           </div>
