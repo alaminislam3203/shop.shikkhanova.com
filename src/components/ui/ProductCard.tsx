@@ -253,10 +253,8 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
         </p>
         <div className="mt-auto flex items-end justify-between gap-2">
           <div
-            className={`flex items-center gap-1 text-[#0F2C59] overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isBuyHovered
-                ? 'max-w-0 opacity-0 -translate-x-2 pointer-events-none'
-                : 'max-w-[200px] opacity-100 translate-x-0'
+            className={`flex items-center gap-1 text-[#0F2C59] overflow-hidden transition-all duration-200 ${
+              isBuyHovered ? 'w-0 opacity-0' : 'w-auto opacity-100'
             }`}
           >
             <span className="text-[22px] sm:text-[26px] leading-none">
@@ -279,19 +277,13 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
             onClick={handleBuyNow}
             onMouseEnter={() => setIsBuyHovered(true)}
             onMouseLeave={() => setIsBuyHovered(false)}
-            className={`relative overflow-hidden inline-flex items-center justify-center rounded-lg border py-1.5 text-[11px] sm:text-xs font-bold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center justify-center rounded-xs border py-1.5 text-[10px] sm:text-xs font-medium transition-all duration-200 uppercase whitespace-nowrap cursor-pointer ${
               isBuyHovered
-                ? 'flex-1 bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-md'
+                ? 'w-full bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-sm'
                 : 'px-3 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white'
             }`}
           >
-            <span
-              className={`inline-block transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isBuyHovered
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-100 translate-y-0'
-              }`}
-            >
+            <span>
               {isBuyHovered
                 ? lang === 'en'
                   ? 'Order It Now'
