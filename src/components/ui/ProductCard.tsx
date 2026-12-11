@@ -47,7 +47,7 @@ interface ProductProps {
 
 const ProductCard = ({ product }: { product: ProductProps }) => {
   const { addCartItem } = useCart();
-  const { dict } = useLanguage();
+  const { lang, dict } = useLanguage();
   const { userSession } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -253,8 +253,10 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
         </p>
         <div className="mt-auto flex items-end justify-between gap-2">
           <div
-            className={`flex items-center gap-1 text-[#0F2C59] overflow-hidden transition-all duration-200 ${
-              isBuyHovered ? 'w-0 opacity-0' : 'w-auto opacity-100'
+            className={`flex items-center gap-1 text-[#0F2C59] overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isBuyHovered
+                ? 'max-w-0 opacity-0 -translate-x-2 pointer-events-none'
+                : 'max-w-[200px] opacity-100 translate-x-0'
             }`}
           >
             <span className="text-[22px] sm:text-[26px] leading-none">
@@ -277,16 +279,26 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
             onClick={handleBuyNow}
             onMouseEnter={() => setIsBuyHovered(true)}
             onMouseLeave={() => setIsBuyHovered(false)}
-            className={`inline-flex items-center justify-center rounded-xs border py-1.5 text-[10px] sm:text-xs font-medium transition-all duration-200 uppercase ${
+            className={`relative overflow-hidden inline-flex items-center justify-center rounded-lg border py-1.5 text-[11px] sm:text-xs font-bold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap cursor-pointer ${
               isBuyHovered
-                ? 'w-full bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-sm'
+                ? 'flex-1 bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-md'
                 : 'px-3 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white'
             }`}
           >
-            <span>
+            <span
+              className={`inline-block transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isBuyHovered
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-100 translate-y-0'
+              }`}
+            >
               {isBuyHovered
-                ? dict.productCard?.buyNow || 'Buy it now'
-                : dict.productCard?.buy || 'Buy'}
+                ? lang === 'en'
+                  ? 'Order It Now'
+                  : 'এখনই অর্ডার করুন'
+                : lang === 'en'
+                  ? 'Order Now'
+                  : 'অর্ডার করুন'}
             </span>
           </button>
         </div>
