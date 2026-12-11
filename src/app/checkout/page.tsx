@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useAuth } from '../../context/AuthContext';
-import { useCart } from '../../context/CartContext';
-import { useEffect, useMemo, useState, useRef, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import CheckoutCart from './_components/CheckoutCart';
-import CustomerInfo from './_components/CustomerInfo';
-import toast from 'react-hot-toast';
+import { useAuth } from "../../context/AuthContext";
+import { useCart } from "../../context/CartContext";
+import { useEffect, useMemo, useState, useRef, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import CheckoutCart from "./_components/CheckoutCart";
+import CustomerInfo from "./_components/CustomerInfo";
+import toast from "react-hot-toast";
 import {
   createOrder,
   getPublicPromocodes,
@@ -14,9 +14,9 @@ import {
   getProduct,
   getProductBySlug,
   getSystemUserByCompanyId,
-} from '../../lib/api-services';
-import { API_CONFIG } from '../../lib/api-config';
-import { useLanguage } from '@/context/LanguageContext';
+} from "../../lib/api-services";
+import { API_CONFIG } from "../../lib/api-config";
+import { useLanguage } from "@/context/LanguageContext";
 
 const CheckoutContent = () => {
   const { userSession } = useAuth();
@@ -26,20 +26,20 @@ const CheckoutContent = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [address, setAddress] = useState('');
-  const [district, setDistrict] = useState('');
-  const [promoCode, setPromoCode] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [district, setDistrict] = useState("");
+  const [promoCode, setPromoCode] = useState("");
   const [promo, setPromo] = useState<PromoCode | null>(null);
   const [promoLoading, setPromoLoading] = useState(false);
   const [availablePromos, setAvailablePromos] = useState<PromoCode[]>([]);
   const [availablePromosLoading, setAvailablePromosLoading] = useState(false);
   const [orderLoading, setOrderLoading] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'prepaid'>('cod');
-  const [deliveryType, setDeliveryType] = useState<'inside' | 'outside'>(
-    'inside',
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "prepaid">("cod");
+  const [deliveryType, setDeliveryType] = useState<"inside" | "outside">(
+    "inside",
   );
   const [enrichedItems, setEnrichedItems] = useState<
     Array<{
@@ -79,20 +79,20 @@ const CheckoutContent = () => {
   const getPromoProductIds = (p: PromoCode): number[] => {
     if (!Array.isArray((p as any).productIds)) return [];
     return (p.productIds as Array<number | string>)
-      .map(v => Number(v))
-      .filter(n => Number.isFinite(n));
+      .map((v) => Number(v))
+      .filter((n) => Number.isFinite(n));
   };
 
   useEffect(() => {
-    const rawProductId = searchParams.get('productId');
-    const rawQuantity = searchParams.get('quantity');
-    const rawVariantAttrs = searchParams.get('variantAttrs');
+    const rawProductId = searchParams.get("productId");
+    const rawQuantity = searchParams.get("quantity");
+    const rawVariantAttrs = searchParams.get("variantAttrs");
     const companyId =
-      searchParams.get('companyId') ||
+      searchParams.get("companyId") ||
       userSession?.companyId ||
       API_CONFIG.companyId;
 
-    const promoFromQuery = searchParams.get('promoCode');
+    const promoFromQuery = searchParams.get("promoCode");
 
     if (promoFromQuery) {
       setInitialPromoFromQuery(promoFromQuery);
@@ -114,13 +114,15 @@ const CheckoutContent = () => {
           const product = isNumericId
             ? await getProduct(Number(rawProductId), companyId)
             : await getProductBySlug(rawProductId, companyId);
-          console.log('full product:', JSON.stringify(product));
+          console.log("full product:", JSON.stringify(product));
           if (
             product.stock !== undefined &&
             product.stock !== null &&
             product.stock <= 0
           ) {
-            const outOfStockMsg = d?.outOfStock?.replace("{productName}", product.name) || `"${product.name}" স্টকে নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।`;
+            const outOfStockMsg =
+              d?.outOfStock?.replace("{productName}", product.name) ||
+              `"${product.name}" স্টকে নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।`;
             toast.error(outOfStockMsg);
             return;
           }
@@ -133,14 +135,14 @@ const CheckoutContent = () => {
               selectedAttributes = JSON.parse(rawVariantAttrs);
               const matchedVariant = Array.isArray((product as any).variants)
                 ? (product as any).variants.find((v: any) =>
-                  Object.entries(selectedAttributes || {}).every(
-                    ([key, val]) => v.attributes?.[key] === val,
-                  ),
-                )
+                    Object.entries(selectedAttributes || {}).every(
+                      ([key, val]) => v.attributes?.[key] === val,
+                    ),
+                  )
                 : undefined;
               variantPrice = matchedVariant?.price;
             } catch (e) {
-              console.error('Failed to parse variantAttrs:', e);
+              console.error("Failed to parse variantAttrs:", e);
             }
           }
 
@@ -164,8 +166,8 @@ const CheckoutContent = () => {
             selectedAttributes,
           });
         } catch (error) {
-          console.error('Failed to fetch product from query params:', error);
-          toast.error(d?.failedToLoadProduct || 'Failed to load product');
+          console.error("Failed to fetch product from query params:", error);
+          toast.error(d?.failedToLoadProduct || "Failed to load product");
         }
       };
 
@@ -179,7 +181,7 @@ const CheckoutContent = () => {
   useEffect(() => {
     const companyId = userSession?.companyId || API_CONFIG.companyId;
     if (!companyId) return;
-    getSystemUserByCompanyId(companyId).then(user => {
+    getSystemUserByCompanyId(companyId).then((user) => {
       if (user?.phone) setCompanyPhone(user.phone);
       if (user?.companyLogo) setCompanyLogo(user.companyLogo);
     });
@@ -188,11 +190,11 @@ const CheckoutContent = () => {
   // Prefill user info when logged in
   useEffect(() => {
     if (userSession?.user) {
-      setName(userSession.user.name || '');
-      setEmail(userSession.user.email || '');
-      setPhone((userSession.user.phone as string | undefined) || '');
-      setAddress((userSession.user.address as string | undefined) || '');
-      setDistrict((userSession.user.district as string | undefined) || '');
+      setName(userSession.user.name || "");
+      setEmail(userSession.user.email || "");
+      setPhone((userSession.user.phone as string | undefined) || "");
+      setAddress((userSession.user.address as string | undefined) || "");
+      setDistrict((userSession.user.district as string | undefined) || "");
     }
   }, [userSession]);
 
@@ -212,7 +214,7 @@ const CheckoutContent = () => {
       try {
         const companyId = userSession.companyId || API_CONFIG.companyId;
         const enriched = await Promise.all(
-          cart.items.map(async item => {
+          cart.items.map(async (item) => {
             // If product already has name, use it
             if (item.product?.name) {
               return item;
@@ -241,7 +243,7 @@ const CheckoutContent = () => {
         );
         setEnrichedItems(enriched);
       } catch (error) {
-        console.error('Failed to enrich cart items:', error);
+        console.error("Failed to enrich cart items:", error);
         setEnrichedItems(Array.isArray(cart.items) ? cart.items : []);
       }
     };
@@ -253,16 +255,16 @@ const CheckoutContent = () => {
   useEffect(() => {
     if (queryProduct && cart?.items) {
       const existsInCart = cart.items.some(
-        item => item.product.id === queryProduct.product.id,
+        (item) => item.product.id === queryProduct.product.id,
       );
       if (existsInCart) {
         setQueryProduct(null);
         // Remove query params from URL
         const url = new URL(window.location.href);
-        url.searchParams.delete('productId');
-        url.searchParams.delete('companyId');
-        url.searchParams.delete('quantity');
-        window.history.replaceState({}, '', url.toString());
+        url.searchParams.delete("productId");
+        url.searchParams.delete("companyId");
+        url.searchParams.delete("quantity");
+        window.history.replaceState({}, "", url.toString());
       }
     }
   }, [queryProduct, cart?.items]);
@@ -279,7 +281,7 @@ const CheckoutContent = () => {
     // If query product exists and not already in cart, add it
     if (queryProduct) {
       const existsInCart = cartItems.some(
-        item => item.product.id === queryProduct.product.id,
+        (item) => item.product.id === queryProduct.product.id,
       );
       if (!existsInCart) {
         return [queryProduct, ...cartItems];
@@ -301,13 +303,13 @@ const CheckoutContent = () => {
     if (!promo) return 0;
     // validate min order
     if (promo.minOrderAmount && subtotal < promo.minOrderAmount) return 0;
-    if (promo.discountType === 'percentage') {
+    if (promo.discountType === "percentage") {
       return Math.min((subtotal * promo.discountValue) / 100, subtotal);
     }
     return Math.min(promo.discountValue, subtotal);
   }, [promo, subtotal]);
 
-  const shippingCharge = deliveryType === 'inside' ? 60 : 120;
+  const shippingCharge = deliveryType === "inside" ? 60 : 120;
   const total = Math.max(subtotal - discount, 0);
   const grandTotal = total + shippingCharge;
 
@@ -323,11 +325,11 @@ const CheckoutContent = () => {
     const trimmed = code.trim();
     if (!trimmed) return;
     const companyId =
-      searchParams.get('companyId') ||
+      searchParams.get("companyId") ||
       userSession?.companyId ||
       API_CONFIG.companyId;
     if (!companyId) {
-      toast.error(d?.companyInfoMissing || 'Company information missing');
+      toast.error(d?.companyInfoMissing || "Company information missing");
       return;
     }
     try {
@@ -338,30 +340,34 @@ const CheckoutContent = () => {
       }
       const now = new Date();
       const match = promos.find(
-        p =>
+        (p) =>
           p.code.toLowerCase() === trimmed.toLowerCase() &&
           p.isActive &&
           (!p.startsAt || new Date(p.startsAt) <= now) &&
           (!p.expiresAt || new Date(p.expiresAt) >= now),
       );
       if (!match) {
-        toast.error(d?.invalidPromo || 'Invalid promo code');
+        toast.error(d?.invalidPromo || "Invalid promo code");
         setPromo(null);
         return;
       }
       // date checks (reuse now from above)
       if (match.startsAt && new Date(match.startsAt) > now) {
-        toast.error(d?.promoNotStarted || 'Promo not started');
+        toast.error(d?.promoNotStarted || "Promo not started");
         setPromo(null);
         return;
       }
       if (match.expiresAt && new Date(match.expiresAt) < now) {
-        toast.error(d?.promoExpired || 'Promo expired');
+        toast.error(d?.promoExpired || "Promo expired");
         setPromo(null);
         return;
       }
       if (match.minOrderAmount && subtotal < match.minOrderAmount) {
-        const minOrderMsg = d?.minOrderRequired?.replace("{amount}", match.minOrderAmount.toString()) || `Minimum order ${match.minOrderAmount} required`;
+        const minOrderMsg =
+          d?.minOrderRequired?.replace(
+            "{amount}",
+            match.minOrderAmount.toString(),
+          ) || `Minimum order ${match.minOrderAmount} required`;
         toast.error(minOrderMsg);
         setPromo(null);
         return;
@@ -369,23 +375,26 @@ const CheckoutContent = () => {
 
       // Ensure promo is applicable to at least one product in the cart, if productIds restriction exists
       if (Array.isArray(match.productIds) && match.productIds.length > 0) {
-        const itemProductIds = items.map(i => i.product.id);
+        const itemProductIds = items.map((i) => i.product.id);
         const promoProductIds = getPromoProductIds(match);
-        const applicable = promoProductIds.some(id =>
+        const applicable = promoProductIds.some((id) =>
           itemProductIds.includes(id),
         );
         if (!applicable) {
-          toast.error(d?.promoNotApplicable || 'এই কুপন আপনার নির্বাচিত প্রোডাক্টে প্রযোজ্য নয়');
+          toast.error(
+            d?.promoNotApplicable ||
+              "এই কুপন আপনার নির্বাচিত প্রোডাক্টে প্রযোজ্য নয়",
+          );
           setPromo(null);
           return;
         }
       }
       setPromoCode(match.code);
       setPromo(match);
-      toast.success(d?.promoApplied || 'Promo applied');
+      toast.success(d?.promoApplied || "Promo applied");
     } catch (error) {
-      console.error('Failed to apply promo', error);
-      toast.error(d?.failedToApplyPromo || 'Failed to apply promo');
+      console.error("Failed to apply promo", error);
+      toast.error(d?.failedToApplyPromo || "Failed to apply promo");
     } finally {
       setPromoLoading(false);
     }
@@ -405,7 +414,7 @@ const CheckoutContent = () => {
   useEffect(() => {
     const fetchPromos = async () => {
       const companyId =
-        searchParams.get('companyId') ||
+        searchParams.get("companyId") ||
         userSession?.companyId ||
         API_CONFIG.companyId;
       if (!companyId) {
@@ -416,7 +425,7 @@ const CheckoutContent = () => {
         setAvailablePromosLoading(true);
         const promos = await getPublicPromocodes(companyId);
         const now = new Date();
-        const activePromos = promos.filter(p => {
+        const activePromos = promos.filter((p) => {
           if (!p.isActive) return false;
           if (p.startsAt && new Date(p.startsAt) > now) return false;
           if (p.expiresAt && new Date(p.expiresAt) < now) return false;
@@ -424,33 +433,33 @@ const CheckoutContent = () => {
         });
 
         // Product checkout হলে: শুধু ওই প্রোডাক্টে assigned promo codes দেখাবে
-        const hasSingleProductParam = !!searchParams.get('productId');
+        const hasSingleProductParam = !!searchParams.get("productId");
         const targetProductId = queryProduct?.product?.id;
 
         let relevantPromos: PromoCode[] = [];
 
         if (hasSingleProductParam && targetProductId) {
           relevantPromos = activePromos.filter(
-            p =>
+            (p) =>
               Array.isArray(p.productIds) &&
               p.productIds.length > 0 &&
               getPromoProductIds(p).includes(targetProductId),
           );
         } else {
           // Regular checkout: show promos relevant to current cart items (including global promos)
-          const itemProductIds = items.map(i => i.product.id);
-          relevantPromos = activePromos.filter(p => {
+          const itemProductIds = items.map((i) => i.product.id);
+          relevantPromos = activePromos.filter((p) => {
             if (!Array.isArray(p.productIds) || p.productIds.length === 0) {
               return true; // global promo
             }
             const promoProductIds = getPromoProductIds(p);
-            return promoProductIds.some(id => itemProductIds.includes(id));
+            return promoProductIds.some((id) => itemProductIds.includes(id));
           });
         }
 
         setAvailablePromos(relevantPromos);
       } catch (error) {
-        console.error('Failed to load promo codes', error);
+        console.error("Failed to load promo codes", error);
         setAvailablePromos([]);
       } finally {
         setAvailablePromosLoading(false);
@@ -462,27 +471,27 @@ const CheckoutContent = () => {
 
   const handleOrder = async () => {
     const companyId =
-      searchParams.get('companyId') ||
+      searchParams.get("companyId") ||
       userSession?.companyId ||
       API_CONFIG.companyId;
 
     if (!companyId) {
-      toast.error(d?.storeInfoMissing || 'Store information missing');
+      toast.error(d?.storeInfoMissing || "Store information missing");
       return;
     }
 
     if (!items.length) {
-      toast.error(d?.cartEmpty || 'Cart is empty');
+      toast.error(d?.cartEmpty || "Cart is empty");
       return;
     }
 
     if (!name.trim() || !phone.trim() || !address.trim()) {
-      toast.error(d?.requiredFields || 'Name, phone, and address are required');
+      toast.error(d?.requiredFields || "Name, phone, and address are required");
       return;
     }
 
     if (!email.trim()) {
-      toast.error(d?.emailRequired || 'Email is required');
+      toast.error(d?.emailRequired || "Email is required");
       return;
     }
 
@@ -491,7 +500,7 @@ const CheckoutContent = () => {
 
       const combinedAddress = [district.trim(), address.trim()]
         .filter(Boolean)
-        .join(', ');
+        .join(", ");
 
       const payload: {
         customerId?: number;
@@ -500,8 +509,8 @@ const CheckoutContent = () => {
         customerEmail?: string;
         customerAddress?: string;
         shippingAddress?: string;
-        deliveryType?: 'INSIDEDHAKA' | 'OUTSIDEDHAKA';
-        paymentMethod?: 'DIRECT' | 'COD';
+        deliveryType?: "INSIDEDHAKA" | "OUTSIDEDHAKA";
+        paymentMethod?: "DIRECT" | "COD";
         items: {
           productId: number;
           quantity: number;
@@ -514,9 +523,9 @@ const CheckoutContent = () => {
         customerAddress: combinedAddress,
         shippingAddress: combinedAddress,
         deliveryType:
-          deliveryType === 'inside' ? 'INSIDEDHAKA' : 'OUTSIDEDHAKA',
-        paymentMethod: paymentMethod === 'cod' ? 'COD' : 'DIRECT',
-        items: items.map(i => ({
+          deliveryType === "inside" ? "INSIDEDHAKA" : "OUTSIDEDHAKA",
+        paymentMethod: paymentMethod === "cod" ? "COD" : "DIRECT",
+        items: items.map((i) => ({
           productId: i.product.id,
           quantity: i.quantity,
           selectedAttributes: i.selectedAttributes,
@@ -531,17 +540,17 @@ const CheckoutContent = () => {
 
       await createOrder(payload, userSession?.accessToken, companyId);
 
-      toast.success(d?.orderSuccess || 'Order placed successfully');
+      toast.success(d?.orderSuccess || "Order placed successfully");
 
       if (userSession?.accessToken && userSession?.userId) {
         await refetch();
-        router.push('/my-account/orders');
+        router.push("/my-account/orders");
       } else {
-        router.push('/');
+        router.push("/");
       }
     } catch (error) {
-      console.error('Order failed', error);
-      toast.error(d?.orderFailed || 'Order failed');
+      console.error("Order failed", error);
+      toast.error(d?.orderFailed || "Order failed");
     } finally {
       setOrderLoading(false);
     }
@@ -553,7 +562,7 @@ const CheckoutContent = () => {
         <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 mb-5">
           <div className="flex items-center gap-3">
             {companyLogo && (
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F2C59] border border-slate-200 overflow-hidden shadow-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white border border-slate-200 overflow-hidden shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={companyLogo}
@@ -592,11 +601,11 @@ const CheckoutContent = () => {
               setDeliveryType={setDeliveryType}
               cartItemVariants={items
                 .filter(
-                  i =>
+                  (i) =>
                     i.selectedAttributes &&
                     Object.keys(i.selectedAttributes).length > 0,
                 )
-                .map(i => ({
+                .map((i) => ({
                   itemId: i.id,
                   productName: i.product.name,
                   attributes: i.selectedAttributes!,
@@ -637,7 +646,9 @@ const Checkout = () => {
     <Suspense
       fallback={
         <div className="min-h-[300px] flex items-center justify-center">
-          <p className="text-sm text-primary">{d?.loading || "Checkout লোড হচ্ছে..."}</p>
+          <p className="text-sm text-primary">
+            {d?.loading || "Checkout লোড হচ্ছে..."}
+          </p>
         </div>
       }
     >
@@ -647,4 +658,3 @@ const Checkout = () => {
 };
 
 export default Checkout;
-
