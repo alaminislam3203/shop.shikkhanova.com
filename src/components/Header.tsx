@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Suspense, useState, useEffect, useMemo, useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { CiSearch } from 'react-icons/ci';
-import { FaBars, FaRegUser, FaXmark } from 'react-icons/fa6';
+import { FaRegUser, FaXmark } from 'react-icons/fa6';
 import { IoLogInOutline, IoClose, IoHeartOutline } from 'react-icons/io5';
 import { FiLogIn, FiUserPlus } from 'react-icons/fi';
 import { cn } from '../utils/cn';
@@ -173,170 +173,168 @@ const HeaderContent = () => {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40">
-      {/* Top Electric Blue Utility Bar (Shikkha Nova Style) */}
+    <nav className="bg-white/95 shadow-sm backdrop-blur-md sticky top-0 z-40 border-b border-slate-200">
+      {/* Top Row: Centered Navigation Links + Language Switcher (hides smoothly on scroll) */}
       <div
-        className={`hidden md:block bg-[#0d6efd] text-white transition-all duration-300 overflow-hidden ${showTopBar ? 'max-h-12 opacity-100' : 'max-h-0 opacity-0'
+        className={`hidden md:grid bg-[#0d6efd] text-white transition-all duration-500 ease-in-out ${showTopBar
+          ? 'grid-rows-[1fr] opacity-100 translate-y-0'
+          : 'grid-rows-[0fr] opacity-0 -translate-y-1 pointer-events-none'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-5 py-1.5 flex items-center justify-center relative text-xs font-medium">
-          <ul className="flex items-center gap-2">
-            {navItems.map(item => {
-              const active = isNavActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    'px-3 py-0.5 rounded-full text-[12px] font-semibold tracking-wide transition-all',
-                    active
-                      ? 'bg-white text-[#0d6efd] shadow-sm'
-                      : 'text-white/90 hover:bg-white/15 hover:text-white'
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </ul>
+        <div className={`min-h-0 transition-all duration-500 ${showTopBar ? 'overflow-visible' : 'overflow-hidden'}`}>
+          <div className="max-w-7xl mx-auto px-5 py-1.5">
+            <div className="flex items-center justify-center text-xs font-medium relative">
+              {/* Centered Nav Links */}
+              <ul className="hidden md:flex items-center gap-8 text-white">
+                {navItems.map(item => {
+                  const active = isNavActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={cn(
+                        'transition-colors font-semibold tracking-wide uppercase text-[12px]',
+                        active
+                          ? 'underline underline-offset-4 text-white'
+                          : 'text-white/90 hover:text-white'
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </ul>
 
-          <div className="absolute right-5 flex items-center gap-3">
-            <LanguageSwitcher />
+              {/* Right Language Switcher (Hidden on Mobile Header) */}
+              <div className="absolute right-0 hidden md:flex items-center gap-3">
+                <LanguageSwitcher />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky White Navbar */}
-      <nav className="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
-        <div className="max-w-7xl px-3 sm:px-5 mx-auto flex items-center justify-between md:justify-center gap-2.5 sm:gap-4 md:gap-6 py-2 md:py-2.5">
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setToggle(true)}
-            className="md:hidden p-2 rounded-lg text-[#0F2C59] hover:bg-slate-100 transition-colors shrink-0"
-            aria-label="Open menu"
-          >
-            <FaBars size={20} />
-          </button>
-
-          {/* Logo */}
-          <Link href="/" className="shrink-0 flex items-center gap-2">
-            <div className="relative flex items-center h-10 sm:h-11 md:h-12">
-              {!imageLoaded && (
-                <Image
-                  src={FALLBACK_LOGO}
-                  alt="Shikkha Nova Shop"
-                  width={160}
-                  height={56}
-                  unoptimized
-                  className="w-auto h-10 sm:h-11 md:h-12 pointer-events-none object-contain"
-                  priority
-                />
-              )}
-              {logoSrc && (
-                <Image
-                  src={logoSrc}
-                  alt="Shikkha Nova Shop"
-                  width={160}
-                  height={56}
-                  unoptimized
-                  className={`transition-opacity duration-200 w-auto h-10 sm:h-11 md:h-12 object-contain ${imageLoaded ? 'opacity-100' : 'absolute inset-0 opacity-0'}`}
-                  onLoad={() => setImageLoaded(true)}
-                  onError={() => {
-                    if (logoSrc !== DEFAULT_LOGO && logoSrc !== FALLBACK_LOGO) {
-                      setLogoSrc(DEFAULT_LOGO);
-                    } else if (logoSrc === DEFAULT_LOGO) {
-                      setLogoSrc(FALLBACK_LOGO);
-                    }
-                  }}
-                />
-              )}
-            </div>
-          </Link>
-
-          {/* Search Box */}
-          <div className="flex-1 min-w-0 max-w-2xl lg:max-w-3xl bg-[#F4F6F9] rounded-xl border border-slate-200 focus-within:border-[#0d6efd] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0d6efd]/15 flex items-center shadow-xs overflow-hidden h-10 sm:h-11 md:h-11 transition-all">
-            <div className="relative w-full h-full flex items-center px-3 sm:px-4 overflow-hidden">
-              <input
-                type="text"
-                className="w-full h-full border-none outline-none bg-transparent text-xs sm:text-sm md:text-base text-[#1A202C] relative z-10"
-                value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleSearch();
+      {/* 2. Main Bar: Logo + Search Box + Cart Icon + Account Dropdown (Responsive sizes for Mobile vs Desktop) */}
+      <div className="max-w-7xl px-3 sm:px-5 mx-auto flex items-center justify-between md:justify-center gap-2.5 sm:gap-4 md:gap-7 pt-1 pb-2 md:pt-1 md:pb-2.5">
+        {/* Logo */}
+        <Link href="/" className="shrink-0 flex items-center">
+          {/* Logo container with fixed height matching original aspect ratio */}
+          <div className="relative flex items-center h-12 sm:h-13 md:h-14 lg:h-16">
+            {!imageLoaded && (
+              <Image
+                src={FALLBACK_LOGO}
+                alt="Shikkha Nova Shop"
+                width={170}
+                height={65}
+                unoptimized
+                className="w-auto h-12 sm:h-13 md:h-14 lg:h-16 pointer-events-none object-contain"
+                priority
+              />
+            )}
+            {logoSrc && (
+              <Image
+                src={logoSrc}
+                alt="Shikkha Nova Shop"
+                width={170}
+                height={65}
+                unoptimized
+                className={`transition-opacity duration-200 w-auto h-12 sm:h-13 md:h-14 lg:h-16 object-contain ${imageLoaded ? 'opacity-100' : 'absolute inset-0 opacity-0'}`}
+                onLoad={() => setImageLoaded(true)}
+                onError={() => {
+                  if (logoSrc !== DEFAULT_LOGO && logoSrc !== FALLBACK_LOGO) {
+                    setLogoSrc(DEFAULT_LOGO);
+                  } else if (logoSrc === DEFAULT_LOGO) {
+                    setLogoSrc(FALLBACK_LOGO);
                   }
                 }}
               />
-              {!searchTerm && (
-                <span
-                  key={placeholderIndex}
-                  className={cn(
-                    'absolute left-3 sm:left-4',
-                    'text-xs sm:text-sm md:text-base',
-                    'text-slate-400 pointer-events-none',
-                    'whitespace-nowrap',
-                    'transition-all duration-300 ease-out',
-                    isAnimating
-                      ? 'opacity-0 -translate-y-3'
-                      : 'opacity-100 translate-y-0 animate-placeholder-in'
-                  )}
-                >
-                  {activePlaceholder}
-                </span>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={handleSearch}
-              className="h-full bg-[#0F2C59] hover:bg-[#0A1E3C] text-white px-3.5 sm:px-5 flex items-center justify-center cursor-pointer transition-colors shrink-0"
-              aria-label="Search"
-            >
-              <CiSearch className="text-lg sm:text-xl md:text-2xl" />
-            </button>
-          </div>
-
-          {/* Right Actions: Wishlist, Cart Drawer & Account */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <Link
-              href="/my-account/wishlist"
-              className="relative hidden sm:flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#F4F6F9] hover:bg-brand-50 border border-slate-200 transition-colors text-[#0F2C59]"
-              aria-label="Wishlist"
-            >
-              <IoHeartOutline size={20} />
-              <span className="absolute -top-1.5 -right-1.5 text-[8px] font-bold bg-[#C8102E] text-white px-1.5 py-[1px] rounded-full leading-tight tracking-wide whitespace-nowrap shadow-sm">
-                Soon
-              </span>
-            </Link>
-
-            <CartDrawer />
-
-            {!authLoading && (
-              isAuthenticated ? (
-                <div className="hidden md:block">
-                  <ProfileDropDown />
-                </div>
-              ) : (
-                <div className="hidden sm:flex items-center gap-2">
-                  <Link
-                    href="/login"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F2C59] hover:border-[#0d6efd] hover:text-[#0d6efd] transition-colors"
-                  >
-                    <IoLogInOutline size={16} /> {dict.header.login}
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#C8102E] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#A50D26] shadow-sm transition-colors"
-                  >
-                    <FaRegUser size={13} /> {dict.header.register}
-                  </Link>
-                </div>
-              )
             )}
           </div>
+        </Link>
+
+        {/* Search Box */}
+        <div className="flex-1 min-w-0 max-w-2xl lg:max-w-3xl bg-white rounded-md border border-slate-300 focus-within:border-[#0F2C59] flex items-center shadow-xs overflow-hidden h-11 sm:h-11 md:h-12 lg:h-[50px]">
+          <div className="relative w-full h-full flex items-center px-2.5 sm:px-4 overflow-hidden">
+            <input
+              type="text"
+              className="w-full h-full border-none outline-none bg-transparent text-xs sm:text-sm md:text-base text-[#1A202C] relative z-10"
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+              onKeyDown={e => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleSearch();
+                }
+              }}
+            />
+            {!searchTerm && (
+              <span
+                key={placeholderIndex}
+                className={cn(
+                  'absolute left-2.5 sm:left-4',
+                  'text-xs sm:text-sm md:text-base',
+                  'text-slate-400 pointer-events-none',
+                  'whitespace-nowrap',
+                  'transition-all duration-300 ease-out',
+                  isAnimating
+                    ? 'opacity-0 -translate-y-3'
+                    : 'opacity-100 translate-y-0 animate-placeholder-in'
+                )}
+              >
+                {activePlaceholder}
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={handleSearch}
+            className="h-full bg-[#0F2C59] hover:bg-[#0A1E3C] text-white px-3 sm:px-4 md:px-6 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            aria-label="Search"
+          >
+            <CiSearch className="text-lg sm:text-xl md:text-2xl" />
+          </button>
         </div>
-      </nav>
+
+        {/* Right Actions: Cart & Account Dropdown Side-by-Side */}
+        <div className="flex items-center gap-3 shrink-0">
+          {/* Wishlist with Upcoming badge */}
+          <Link
+            href="/my-account/wishlist"
+            className="relative hidden sm:flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#F4F6F9] hover:bg-brand-50 border border-slate-200 transition-colors text-[#0F2C59]"
+            aria-label="Wishlist"
+          >
+            <IoHeartOutline size={22} />
+            <span className="absolute -top-1.5 -right-1.5 text-[8px] font-bold bg-[#C8102E] text-white px-1.5 py-[1px] rounded-full leading-tight tracking-wide whitespace-nowrap shadow-sm">
+              Soon
+            </span>
+          </Link>
+
+          <CartDrawer />
+
+          {!authLoading && (
+            isAuthenticated ? (
+              <div className="hidden md:block">
+                <ProfileDropDown />
+              </div>
+            ) : (
+              <div className="hidden sm:flex items-center gap-2">
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-[#0F2C59] hover:border-[#0d6efd] hover:text-[#0d6efd] transition-colors"
+                >
+                  <IoLogInOutline size={16} /> {dict.header.login}
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C8102E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#A50D26] transition-colors"
+                >
+                  <FaRegUser size={14} /> {dict.header.register}
+                </Link>
+              </div>
+            )
+          )}
+        </div>
+      </div>
 
       {/* Mobile Drawer */}
       <div
@@ -446,7 +444,7 @@ const HeaderContent = () => {
           </div>
         </div>
       )}
-    </header>
+    </nav>
   );
 };
 const Header = () => {

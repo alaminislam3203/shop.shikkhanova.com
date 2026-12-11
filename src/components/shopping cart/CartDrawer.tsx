@@ -31,7 +31,7 @@ const CartDrawer: React.FC = () => {
         className="md:py-0 py-3 md:flex-none flex md:items-start items-center md:justify-normal justify-center group transition-all duration-150 ease-linear cursor-pointer"
       >
         <Badge count={badgeCount} size="small" color="#C8102E">
-          <div className="text-[#0F2C59] group-hover:text-[#0d6efd] transition-all duration-150 ease-linear text-[28px] sm:text-[28px] md:text-[25px] lg:text-[27px]">
+          <div className="text-[#0F2C59] group-hover:text-[#0d6efd] transition-all duration-150 ease-linear text-[34px] sm:text-[32px] md:text-[26px] lg:text-[28px]">
             <IoCartOutline />
           </div>
         </Badge>
