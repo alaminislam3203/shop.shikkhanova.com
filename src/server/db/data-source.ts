@@ -148,7 +148,18 @@ export async function getDataSource(): Promise<DataSource> {
     const ds = createDataSource();
     globalForDb.__shikkhaNovaDataSourcePromise = ds
       .initialize()
-      .then((initialized) => {
+      .then(async (initialized) => {
+        try {
+          await initialized.query(
+            `ALTER TABLE "tbl_users"
+              ADD COLUMN IF NOT EXISTS "division" character varying,
+              ADD COLUMN IF NOT EXISTS "upazila" character varying,
+              ADD COLUMN IF NOT EXISTS "postcode" character varying,
+              ADD COLUMN IF NOT EXISTS "dhakaArea" character varying`,
+          );
+        } catch (migrationErr) {
+          console.warn('Could not auto-ensure tbl_users location columns:', migrationErr);
+        }
         globalForDb.__shikkhaNovaDataSource = initialized;
         return initialized;
       })

@@ -205,7 +205,11 @@ function SearchableSelect({
 }
 
 interface BdLocationSelectorProps {
+  divisionValue?: string;
   districtValue?: string;
+  upazilaValue?: string;
+  postcodeValue?: string;
+  dhakaAreaValue?: string;
   onDistrictChange?: (districtName: string) => void;
   onLocationChange?: (location: BdLocationValue) => void;
   lang?: "en" | "bn";
@@ -217,7 +221,11 @@ interface BdLocationSelectorProps {
 }
 
 export default function BdLocationSelector({
+  divisionValue = "",
   districtValue = "",
+  upazilaValue = "",
+  postcodeValue = "",
+  dhakaAreaValue = "",
   onDistrictChange,
   onLocationChange,
   lang = "bn",
@@ -232,28 +240,59 @@ export default function BdLocationSelector({
   const divisions = useMemo(() => listDivisions(), []);
 
   useEffect(() => {
-    if (!districtValue) return;
-    if (
-      loc.districtName &&
-      loc.districtName.toLowerCase() === districtValue.trim().toLowerCase()
-    ) {
-      return;
-    }
-    const matched = findDistrictByName(districtValue);
-    if (matched) {
-      const div = divisions.find((d) => d.id === matched.division_id);
-      const next: BdLocationValue = {
-        ...EMPTY_BD_LOCATION,
-        divisionId: matched.division_id,
-        divisionName: div?.name || "",
-        districtId: matched.id,
-        districtName: matched.name,
-      };
-      setLoc(next);
-      onLocationChange?.(next);
-    }
+    if (!districtValue && !divisionValue) return;
+
+    const matchedDistrict = districtValue
+      ? findDistrictByName(districtValue)
+      : undefined;
+
+    const matchedDiv = matchedDistrict
+      ? divisions.find((d) => d.id === matchedDistrict.division_id)
+      : divisionValue
+        ? divisions.find(
+            (d) =>
+              d.name.toLowerCase() === divisionValue.trim().toLowerCase() ||
+              d.bn_name === divisionValue.trim(),
+          )
+        : undefined;
+
+    if (!matchedDistrict && !matchedDiv) return;
+
+    const districtId = matchedDistrict?.id || "";
+    const districtUpazilas = districtId ? listUpazilasByDistrict(districtId) : [];
+    const matchedUpazila = upazilaValue
+      ? districtUpazilas.find(
+          (u) =>
+            u.name.toLowerCase() === upazilaValue.trim().toLowerCase() ||
+            u.bn_name === upazilaValue.trim(),
+        )
+      : undefined;
+
+    const next: BdLocationValue = {
+      divisionId: matchedDiv?.id || "",
+      divisionName: matchedDiv?.name || "",
+      districtId,
+      districtName: matchedDistrict?.name || "",
+      upazilaId: matchedUpazila?.id || "",
+      upazilaName: matchedUpazila?.name || upazilaValue || "",
+      postcode: postcodeValue || "",
+      dhakaArea: dhakaAreaValue || "",
+    };
+
+    setLoc((prev) => {
+      if (
+        prev.divisionId === next.divisionId &&
+        prev.districtId === next.districtId &&
+        prev.upazilaId === next.upazilaId &&
+        prev.postcode === next.postcode &&
+        prev.dhakaArea === next.dhakaArea
+      ) {
+        return prev;
+      }
+      return next;
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [districtValue, divisions]);
+  }, [divisionValue, districtValue, upazilaValue, postcodeValue, dhakaAreaValue, divisions]);
 
   const allDistricts = useMemo(() => listAllDistricts(), []);
   const districts = useMemo(

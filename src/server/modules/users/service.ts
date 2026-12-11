@@ -16,7 +16,11 @@ export interface CreateUserInput {
   name: string;
   email: string;
   phone?: string;
+  division?: string;
   district?: string;
+  upazila?: string;
+  postcode?: string;
+  dhakaArea?: string;
   address?: string;
   password?: string;
   avatar?: string;
@@ -101,7 +105,11 @@ export async function createUser(
       name: createUserDto.name,
       email: createUserDto.email,
       phone: createUserDto.phone,
+      division: createUserDto.division,
       district: createUserDto.district,
+      upazila: createUserDto.upazila,
+      postcode: createUserDto.postcode,
+      dhakaArea: createUserDto.dhakaArea,
       address: createUserDto.address,
       avatar: createUserDto.avatar,
       role: createUserDto.role ?? 'customer',
@@ -216,7 +224,11 @@ export async function updateUser(
   if (dto.email !== undefined) user.email = dto.email;
   if (dto.phone !== undefined) user.phone = dto.phone;
   if (dto.address !== undefined) user.address = dto.address;
+  if (dto.division !== undefined) user.division = dto.division;
   if (dto.district !== undefined) user.district = dto.district;
+  if (dto.upazila !== undefined) user.upazila = dto.upazila;
+  if (dto.postcode !== undefined) user.postcode = dto.postcode;
+  if (dto.dhakaArea !== undefined) user.dhakaArea = dto.dhakaArea;
   if (dto.avatar !== undefined) user.avatar = dto.avatar;
   if (dto.role !== undefined) user.role = dto.role;
   if (dto.isActive !== undefined) user.isActive = dto.isActive;

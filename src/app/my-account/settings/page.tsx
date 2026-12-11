@@ -30,8 +30,12 @@ interface UserProfile {
   name: string;
   email: string;
   phone?: string;
-  address?: string;
+  division?: string;
   district?: string;
+  upazila?: string;
+  postcode?: string;
+  dhakaArea?: string;
+  address?: string;
   avatar?: string;
   image?: string;
   photo?: string;
@@ -56,7 +60,11 @@ export default function AccountSettingsPage() {
   const [editData, setEditData] = useState({
     name: "",
     phone: "",
+    division: "",
     district: "",
+    upazila: "",
+    postcode: "",
+    dhakaArea: "",
     address: "",
   });
 
@@ -70,7 +78,11 @@ export default function AccountSettingsPage() {
       setEditData({
         name: userData.name || "",
         phone: userData.phone || "",
+        division: userData.division || "",
         district: userData.district || "",
+        upazila: userData.upazila || "",
+        postcode: userData.postcode || "",
+        dhakaArea: userData.dhakaArea || "",
         address: userData.address || "",
       });
     } catch (error) {
@@ -340,7 +352,11 @@ export default function AccountSettingsPage() {
                 </div>
               </div>
               <BdLocationSelector
+                divisionValue={editData.division}
                 districtValue={editData.district}
+                upazilaValue={editData.upazila}
+                postcodeValue={editData.postcode}
+                dhakaAreaValue={editData.dhakaArea}
                 onDistrictChange={(districtName) =>
                   setEditData((prev) => ({ ...prev, district: districtName }))
                 }
@@ -349,14 +365,25 @@ export default function AccountSettingsPage() {
                     loc,
                     lang === "en" ? "en" : "bn",
                   );
-                  if (!summary) return;
                   setEditData((prev) => {
                     const current = prev.address.trim();
-                    if (!current || current === lastAutoSummaryRef.current) {
+                    const nextAddress =
+                      summary &&
+                      (!current || current === lastAutoSummaryRef.current)
+                        ? summary
+                        : prev.address;
+                    if (summary && nextAddress === summary) {
                       lastAutoSummaryRef.current = summary;
-                      return { ...prev, address: summary };
                     }
-                    return prev;
+                    return {
+                      ...prev,
+                      division: loc.divisionName || "",
+                      district: loc.districtName || "",
+                      upazila: loc.upazilaName || "",
+                      postcode: loc.postcode || "",
+                      dhakaArea: loc.dhakaArea || "",
+                      address: nextAddress,
+                    };
                   });
                 }}
                 lang={lang === "en" ? "en" : "bn"}
@@ -397,7 +424,11 @@ export default function AccountSettingsPage() {
                     setEditData({
                       name: profile.name || "",
                       phone: profile.phone || "",
+                      division: profile.division || "",
                       district: profile.district || "",
+                      upazila: profile.upazila || "",
+                      postcode: profile.postcode || "",
+                      dhakaArea: profile.dhakaArea || "",
                       address: profile.address || "",
                     });
                   }}
@@ -448,7 +479,7 @@ export default function AccountSettingsPage() {
                   </p>
                 </div>
               </div>
-              {profile.district && (
+              {(profile.district || profile.upazila || profile.postcode || profile.division) && (
                 <div className="flex items-start gap-3 sm:col-span-2">
                   <span className="mt-1 h-8 w-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
                     <FiMap size={16} />
@@ -458,7 +489,15 @@ export default function AccountSettingsPage() {
                       {d?.district || "District"}
                     </p>
                     <p className="text-sm font-medium text-gray-900">
-                      {profile.district}
+                      {[
+                        profile.dhakaArea,
+                        profile.upazila,
+                        profile.district,
+                        profile.division,
+                        profile.postcode,
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
                     </p>
                   </div>
                 </div>

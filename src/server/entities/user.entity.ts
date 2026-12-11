@@ -26,7 +26,19 @@ export class User {
   phone?: string;
 
   @Column({ nullable: true })
+  division?: string;
+
+  @Column({ nullable: true })
   district?: string;
+
+  @Column({ nullable: true })
+  upazila?: string;
+
+  @Column({ nullable: true })
+  postcode?: string;
+
+  @Column({ nullable: true })
+  dhakaArea?: string;
 
   @Column({ nullable: true })
   address?: string;

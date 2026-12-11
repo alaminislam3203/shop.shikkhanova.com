@@ -16,7 +16,11 @@ interface UserProfile {
   email: string;
   phone?: string;
   address?: string;
+  division?: string;
   district?: string;
+  upazila?: string;
+  postcode?: string;
+  dhakaArea?: string;
 }
 
 export default function Address() {
@@ -28,7 +32,11 @@ export default function Address() {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
     address: "",
+    division: "",
     district: "",
+    upazila: "",
+    postcode: "",
+    dhakaArea: "",
     phone: "",
   });
   const [saving, setSaving] = useState(false);
@@ -43,7 +51,11 @@ export default function Address() {
       setProfile(userData);
       setFormData({
         address: userData.address || "",
+        division: userData.division || "",
         district: userData.district || "",
+        upazila: userData.upazila || "",
+        postcode: userData.postcode || "",
+        dhakaArea: userData.dhakaArea || "",
         phone: userData.phone || "",
       });
     } catch (error) {
@@ -79,7 +91,11 @@ export default function Address() {
     if (profile) {
       setFormData({
         address: profile.address || "",
+        division: profile.division || "",
         district: profile.district || "",
+        upazila: profile.upazila || "",
+        postcode: profile.postcode || "",
+        dhakaArea: profile.dhakaArea || "",
         phone: profile.phone || "",
       });
     }
@@ -203,7 +219,11 @@ export default function Address() {
               </div>
             </div>
             <BdLocationSelector
+              divisionValue={formData.division}
               districtValue={formData.district}
+              upazilaValue={formData.upazila}
+              postcodeValue={formData.postcode}
+              dhakaAreaValue={formData.dhakaArea}
               onDistrictChange={(districtName) =>
                 setFormData((prev) => ({ ...prev, district: districtName }))
               }
@@ -213,9 +233,15 @@ export default function Address() {
                   loc,
                   lang === "en" ? "en" : "bn",
                 );
-                if (summary && !formData.address) {
-                  setFormData((prev) => ({ ...prev, address: summary }));
-                }
+                setFormData((prev) => ({
+                  ...prev,
+                  division: loc.divisionName || "",
+                  district: loc.districtName || "",
+                  upazila: loc.upazilaName || "",
+                  postcode: loc.postcode || "",
+                  dhakaArea: loc.dhakaArea || "",
+                  address: summary && !prev.address ? summary : prev.address,
+                }));
               }}
               lang={lang === "en" ? "en" : "bn"}
             />
