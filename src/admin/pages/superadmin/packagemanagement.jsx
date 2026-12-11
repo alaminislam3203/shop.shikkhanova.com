@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import ReusableTable from "@/admin/components/table/reusable-table";
 import { Button } from "@/admin/components/ui/button";
@@ -39,6 +40,7 @@ import {
 } from "@/admin/features/package/packageApiSlice";
 
 const PackageManagementPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: packages = [], isLoading } = useGetPackagesQuery();
   const [deletePackage, { isLoading: isDeleting }] = useDeletePackageMutation();
@@ -60,16 +62,16 @@ const PackageManagementPage = () => {
 
   const headers = useMemo(
     () => [
-      { header: "Name", field: "name" },
-      { header: "Description", field: "description" },
-      { header: "Price", field: "price" },
-      { header: "Discount Price", field: "discountPrice" },
-      { header: "Theme", field: "theme" },
-      { header: "Featured", field: "isFeatured" },
-      { header: "Features", field: "featuresCount" },
-      { header: "Actions", field: "actions" },
+      { header: t("common.name", "Name"), field: "name" },
+      { header: t("common.description", "Description"), field: "description" },
+      { header: t("products.price", "Price"), field: "price" },
+      { header: t("superadminPanel.discountPrice", "Discount Price"), field: "discountPrice" },
+      { header: t("superadminPanel.theme", "Theme"), field: "theme" },
+      { header: t("superadminPanel.featured", "Featured"), field: "isFeatured" },
+      { header: t("superadminPanel.features", "Features"), field: "featuresCount" },
+      { header: t("common.actions", "Actions"), field: "actions" },
     ],
-    [],
+    [t],
   );
   const formatPrice = (price) => {
     if (!price) return "-";
@@ -115,16 +117,16 @@ const PackageManagementPage = () => {
         ),
         isFeatured: pkg.isFeatured ? (
           <span className="px-2.5 py-1 text-xs rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-medium">
-            Yes
+            {t("common.yes", "Yes")}
           </span>
         ) : (
           <span className="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700 font-medium">
-            No
+            {t("common.no", "No")}
           </span>
         ),
         featuresCount: (
           <span className="px-2.5 py-1 text-xs rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 font-medium">
-            {pkg.features?.length || 0} features
+            {pkg.features?.length || 0} {t("superadminPanel.features", "features")}
           </span>
         ),
         actions: (
@@ -135,7 +137,7 @@ const PackageManagementPage = () => {
                   variant="ghost"
                   className="h-8 w-8 p-0 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
                 >
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("common.openMenu", "Open menu")}</span>
                   <MoreVertical className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -145,14 +147,14 @@ const PackageManagementPage = () => {
                   className="cursor-pointer gap-2 text-slate-600 dark:text-slate-300 focus:text-violet-600 focus:bg-violet-50 dark:focus:bg-violet-900/20 dark:focus:text-violet-400"
                 >
                   <Eye className="h-4 w-4" />
-                  <span>View Details</span>
+                  <span>{t("common.viewDetails", "View Details")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => navigate(`/superadmin/packages/${pkg.id}/edit`)}
                   className="cursor-pointer gap-2 text-slate-600 dark:text-slate-300 focus:text-blue-600 focus:bg-blue-50 dark:focus:bg-blue-900/20 dark:focus:text-blue-400"
                 >
                   <Pencil className="h-4 w-4" />
-                  <span>Edit Package</span>
+                  <span>{t("common.edit", "Edit Package")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => handleDeleteClick(pkg)}
@@ -160,7 +162,7 @@ const PackageManagementPage = () => {
                   className="cursor-pointer gap-2 text-rose-600 dark:text-rose-400 focus:text-rose-700 focus:bg-rose-50 dark:focus:bg-rose-900/20 dark:focus:text-rose-300"
                 >
                   <Trash2 className="h-4 w-4" />
-                  <span>Delete Package</span>
+                  <span>{t("common.delete", "Delete Package")}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -250,11 +252,10 @@ const PackageManagementPage = () => {
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Package Management
+              {t("superadminPanel.packageManagement", "Package Management")}
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 hidden sm:block">
-              Create and manage subscription packages for your e-commerce
-              platform.
+              {t("superadminPanel.packageManagementDesc", "Create, update and manage subscription packages.")}
             </p>
           </div>
         </div>
@@ -306,7 +307,7 @@ const PackageManagementPage = () => {
                   {stat.trend}
                 </span>
                 <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
-                  vs last month
+                  {t("creditNotes.vsLastMonth", "vs last month")}
                 </span>
               </div>
             </div>
@@ -345,7 +346,7 @@ const PackageManagementPage = () => {
               className="w-full sm:w-auto bg-violet-600 hover:bg-violet-700 text-white rounded-xl shadow-lg shadow-violet-500/20"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Package
+              {t("superadminPanel.addPackage", "Add Package")}
             </Button>
           </div>
         </div>
@@ -392,7 +393,7 @@ const PackageManagementPage = () => {
                 onClick={() => setPackageToDelete(null)}
                 className="rounded-xl border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
-                Cancel
+                {t("common.cancel", "Cancel")}
               </Button>
               <Button
                 variant="destructive"
@@ -400,7 +401,7 @@ const PackageManagementPage = () => {
                 disabled={isDeleting}
                 className="rounded-xl bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-500/20"
               >
-                {isDeleting ? "Deleting..." : "Yes, Delete Package"}
+                {isDeleting ? t("common.deleting", "Deleting...") : t("superadminPanel.yesDelete", "Yes, Delete")}
               </Button>
             </DialogFooter>
           </div>

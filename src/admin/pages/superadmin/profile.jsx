@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
@@ -71,6 +72,7 @@ const itemVariants = {
 };
 
 const SuperAdminProfilePage = () => {
+  const { t } = useTranslation();
   const { user } = useSelector(state => state.superadminAuth);
   const { data: currentSuperadmin, isLoading: isLoadingProfile } =
     useGetCurrentSuperadminQuery();
@@ -203,7 +205,7 @@ const SuperAdminProfilePage = () => {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-              My Profile
+              {t('superadmin.myProfile', 'My Profile')}
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
               Manage your super admin profile and account settings.
@@ -217,7 +219,7 @@ const SuperAdminProfilePage = () => {
           variants={itemVariants}
           className="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm"
         >
-          <p className="text-sm text-slate-500">Loading profile...</p>
+          <p className="text-sm text-slate-500">{t('resellerPortal.loadingProfile', 'Loading profile...')}</p>
         </motion.div>
       )}
 
@@ -236,7 +238,7 @@ const SuperAdminProfilePage = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Personal Information
+                    {t('nav.personalInformation', 'Personal Information')}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Update your personal details and public profile
@@ -250,8 +252,8 @@ const SuperAdminProfilePage = () => {
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <TextField
-                    label="Full Name *"
-                    placeholder="Enter your name"
+                    label={`${t('resellerPortal.fullName', 'Full Name')} *`}
+                    placeholder={t('resellerPortal.enterName', 'Enter your name')}
                     register={registerProfile}
                     name="name"
                     error={profileErrors.name}
@@ -260,7 +262,7 @@ const SuperAdminProfilePage = () => {
                   />
 
                   <TextField
-                    label="Designation"
+                    label={t('superadminPanel.designation', 'Designation')}
                     placeholder="Enter your designation"
                     register={registerProfile}
                     name="designation"
@@ -292,8 +294,8 @@ const SuperAdminProfilePage = () => {
                     className="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white rounded-xl h-11 px-8 shadow-xl shadow-violet-500/20 hover:shadow-violet-500/40 hover:scale-[1.02] transition-all duration-300"
                   >
                     {isUpdating || isUploading
-                      ? 'Saving Changes...'
-                      : 'Save Changes'}
+                      ? t('common.saving', 'Saving Changes...')
+                      : t('common.saveChanges', 'Save Changes')}
                   </Button>
                 </div>
               </form>
@@ -340,7 +342,7 @@ const SuperAdminProfilePage = () => {
                 className="w-full rounded-xl h-11 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               >
                 <Key className="h-4 w-4 mr-2" />
-                Change Password
+                {t('resellerPortal.changePassword', 'Change Password')}
               </Button>
             </div>
 

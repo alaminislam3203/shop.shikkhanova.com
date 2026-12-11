@@ -1,10 +1,12 @@
 import React, { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { DollarSign, TrendingUp, CreditCard, Globe2, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import LineChartComponent from "@/admin/components/charts/line-chart";
 import { useGetEarningsOverviewQuery } from "@/admin/features/earnings/earningsApiSlice";
 import { motion } from "framer-motion";
 
 const SuperAdminEarningsPage = () => {
+  const { t } = useTranslation();
   const { data: earningsData, isLoading } = useGetEarningsOverviewQuery();
 
   // Format currency
@@ -27,7 +29,7 @@ const SuperAdminEarningsPage = () => {
     if (!earningsData?.kpis) {
       return [
         {
-          label: "Total Earnings (YTD)",
+          label: t("superadminPanel.totalEarningsYTD", "Total Earnings (YTD)"),
           value: "৳0",
           trend: "0.0%",
           trendDir: "up",
@@ -35,10 +37,10 @@ const SuperAdminEarningsPage = () => {
           bg: "bg-violet-50 dark:bg-violet-900/20",
           color: "text-violet-600 dark:text-violet-400",
           wave: "text-violet-500",
-          description: "Revenue across all connected stores",
+          description: t("superadminPanel.revenueAcrossStores", "Revenue across all connected stores"),
         },
         {
-          label: "Avg. Daily Revenue",
+          label: t("superadminPanel.avgDailyRevenue", "Avg. Daily Revenue"),
           value: "৳0",
           trend: "0.0%",
           trendDir: "up",
@@ -46,10 +48,10 @@ const SuperAdminEarningsPage = () => {
           bg: "bg-emerald-50 dark:bg-emerald-900/20",
           color: "text-emerald-600 dark:text-emerald-400",
           wave: "text-emerald-500",
-          description: "Rolling 30 day daily average",
+          description: t("superadminPanel.rolling30Day", "Rolling 30 day daily average"),
         },
         {
-          label: "Paid vs Pending",
+          label: t("superadminPanel.paidVsPending", "Paid vs Pending"),
           value: "0% / 0%",
           trend: "0.0%",
           trendDir: "up",
@@ -57,18 +59,18 @@ const SuperAdminEarningsPage = () => {
           bg: "bg-blue-50 dark:bg-blue-900/20",
           color: "text-blue-600 dark:text-blue-400",
           wave: "text-blue-500",
-          description: "Collection health across gateways",
+          description: t("superadminPanel.collectionHealth", "Collection health across gateways"),
         },
         {
-          label: "Active Markets",
+          label: t("superadminPanel.activeMarkets", "Active Markets"),
           value: "0",
-          trend: "0 new",
+          trend: `0 ${t("superadminPanel.new", "new")}`,
           trendDir: "up",
           icon: Globe2,
           bg: "bg-rose-50 dark:bg-rose-900/20",
           color: "text-rose-600 dark:text-rose-400",
           wave: "text-rose-500",
-          description: "Countries with live transactions",
+          description: t("superadminPanel.countriesLive", "Countries with live transactions"),
         },
       ];
     }
@@ -76,7 +78,7 @@ const SuperAdminEarningsPage = () => {
     const { kpis: kpiData } = earningsData;
     return [
       {
-        label: "Total Earnings (YTD)",
+        label: t("superadminPanel.totalEarningsYTD", "Total Earnings (YTD)"),
         value: formatCurrency(kpiData.totalEarningsYTD),
         trend: getTrendStr(kpiData.earningsDelta),
         trendDir: getTrendDir(kpiData.earningsDelta || 0),
@@ -84,10 +86,10 @@ const SuperAdminEarningsPage = () => {
         bg: "bg-violet-50 dark:bg-violet-900/20",
         color: "text-violet-600 dark:text-violet-400",
         wave: "text-violet-500",
-        description: "Revenue across all connected stores",
+        description: t("superadminPanel.revenueAcrossStores", "Revenue across all connected stores"),
       },
       {
-        label: "Avg. Daily Revenue",
+        label: t("superadminPanel.avgDailyRevenue", "Avg. Daily Revenue"),
         value: formatCurrency(kpiData.avgDailyRevenue),
         trend: getTrendStr(kpiData.avgDailyDelta),
         trendDir: getTrendDir(kpiData.avgDailyDelta || 0),
@@ -95,10 +97,10 @@ const SuperAdminEarningsPage = () => {
         bg: "bg-emerald-50 dark:bg-emerald-900/20",
         color: "text-emerald-600 dark:text-emerald-400",
         wave: "text-emerald-500",
-        description: "Rolling 30 day daily average",
+        description: t("superadminPanel.rolling30Day", "Rolling 30 day daily average"),
       },
       {
-        label: "Paid vs Pending",
+        label: t("superadminPanel.paidVsPending", "Paid vs Pending"),
         value: `${Math.round(kpiData.paidPercentage || 0)}% / ${Math.round(kpiData.pendingPercentage || 0)}%`,
         trend: "0.0%", // No delta for this one in original data, keeping static or 0
         trendDir: "up",
@@ -106,21 +108,21 @@ const SuperAdminEarningsPage = () => {
         bg: "bg-blue-50 dark:bg-blue-900/20",
         color: "text-blue-600 dark:text-blue-400",
         wave: "text-blue-500",
-        description: "Collection health across gateways",
+        description: t("superadminPanel.collectionHealth", "Collection health across gateways"),
       },
       {
-        label: "Active Markets",
+        label: t("superadminPanel.activeMarkets", "Active Markets"),
         value: String(kpiData.activeMarkets || 0),
-        trend: `${kpiData.newMarkets || 0} new`,
+        trend: `${kpiData.newMarkets || 0} ${t("superadminPanel.new", "new")}`,
         trendDir: "up",
         icon: Globe2,
         bg: "bg-rose-50 dark:bg-rose-900/20",
         color: "text-rose-600 dark:text-rose-400",
         wave: "text-rose-500",
-        description: "Countries with live transactions",
+        description: t("superadminPanel.countriesLive", "Countries with live transactions"),
       },
     ];
-  }, [earningsData]);
+  }, [earningsData, t]);
 
   const lineChartConfig = {
     desktop: { label: "Net earnings", color: "hsl(var(--chart-3))" },
@@ -174,11 +176,11 @@ const SuperAdminEarningsPage = () => {
               <DollarSign className="w-6 h-6" />
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Earnings Overview
+              {t("superadminPanel.earningsOverview", "Earnings Overview")}
             </h1>
           </div>
           <p className="text-slate-500 dark:text-slate-400 text-lg">
-            Consolidated revenue performance across all stores, markets and payment providers.
+            {t("superadminPanel.earningsDesc", "Consolidated revenue performance across all stores, markets and payment providers.")}
           </p>
         </div>
       </div>
@@ -229,7 +231,7 @@ const SuperAdminEarningsPage = () => {
                   {stat.trend}
                 </span>
                 <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
-                  vs last month
+                  {t("creditNotes.vsLastMonth", "vs last month")}
                 </span>
               </div>
             </div>
@@ -257,24 +259,24 @@ const SuperAdminEarningsPage = () => {
         <section className="xl:col-span-2 rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Earnings trend</h2>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">{t("superadminPanel.earningsTrend", "Earnings trend")}</h2>
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Month-over-month net earnings across all sales channels.
+                {t("superadminPanel.earningsTrendDesc", "Month-over-month net earnings across all sales channels.")}
               </p>
             </div>
             <div className="flex items-center gap-2 text-xs">
               <button className="px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-medium transition-colors">
-                Year to date
+                {t("superadminPanel.yearToDate", "Year to date")}
               </button>
               <button className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                Last 90 days
+                {t("superadminPanel.last90Days", "Last 90 days")}
               </button>
             </div>
           </div>
 
           {isLoading ? (
             <div className="flex items-center justify-center h-64">
-              <p className="text-sm text-slate-500 dark:text-slate-400 animate-pulse">Loading chart data...</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 animate-pulse">{t("superadminPanel.loadingChartData", "Loading chart data...")}</p>
             </div>
           ) : (
             <LineChartComponent
@@ -287,22 +289,22 @@ const SuperAdminEarningsPage = () => {
         {/* Right side breakdown cards */}
         <section className="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-6">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Payout status</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">{t("superadminPanel.payoutStatus", "Payout status")}</h2>
             <ul className="space-y-4 text-sm">
               <li className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                <span className="text-slate-600 dark:text-slate-400">Cleared payouts (7d)</span>
+                <span className="text-slate-600 dark:text-slate-400">{t("superadminPanel.clearedPayouts", "Cleared payouts (7d)")}</span>
                 <span className="font-bold text-slate-900 dark:text-white">
                   {isLoading ? "..." : formatCurrency(payoutStatus.clearedPayouts)}
                 </span>
               </li>
               <li className="flex items-center justify-between p-3 rounded-xl bg-amber-500/10">
-                <span className="text-amber-700 dark:text-amber-400">Scheduled / pending</span>
+                <span className="text-amber-700 dark:text-amber-400">{t("superadminPanel.scheduledPending", "Scheduled / pending")}</span>
                 <span className="font-bold text-amber-700 dark:text-amber-400">
                   {isLoading ? "..." : formatCurrency(payoutStatus.scheduledPending)}
                 </span>
               </li>
               <li className="flex items-center justify-between p-3 rounded-xl bg-rose-500/10">
-                <span className="text-rose-700 dark:text-rose-400">Disputed / on hold</span>
+                <span className="text-rose-700 dark:text-rose-400">{t("superadminPanel.disputedOnHold", "Disputed / on hold")}</span>
                 <span className="font-bold text-rose-700 dark:text-rose-400">
                   {isLoading ? "..." : formatCurrency(payoutStatus.disputedOnHold)}
                 </span>
@@ -313,24 +315,24 @@ const SuperAdminEarningsPage = () => {
           <div className="h-px bg-slate-100 dark:bg-slate-800" />
 
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Channel breakdown</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">{t("superadminPanel.channelBreakdown", "Channel breakdown")}</h2>
             <ul className="space-y-3 text-sm">
               {isLoading ? (
                 <li className="flex items-center justify-center py-4">
-                  <span className="text-slate-500 dark:text-slate-400 animate-pulse">Loading...</span>
+                  <span className="text-slate-500 dark:text-slate-400 animate-pulse">{t("common.loading", "Loading...")}</span>
                 </li>
               ) : channelBreakdown.length > 0 ? (
                 channelBreakdown.map((channel, index) => (
                   <li key={index} className="flex items-center justify-between group">
                     <span className="text-slate-600 dark:text-slate-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
-                      {channel.name || "Other"}
+                      {channel.name || t("common.other", "Other")}
                     </span>
                     <span className="font-bold text-slate-900 dark:text-white">{formatCurrency(channel.amount)}</span>
                   </li>
                 ))
               ) : (
                 <li className="flex items-center justify-center py-4">
-                  <span className="text-slate-500 dark:text-slate-400">No data available</span>
+                  <span className="text-slate-500 dark:text-slate-400">{t("common.noData", "No data available")}</span>
                 </li>
               )}
             </ul>

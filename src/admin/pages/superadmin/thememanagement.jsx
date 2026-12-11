@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import ReusableTable from "@/admin/components/table/reusable-table";
 import { Button } from "@/admin/components/ui/button";
@@ -41,6 +42,7 @@ import {
 } from "@/admin/features/theme/themeApiSlice";
 
 const ThemeManagementPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: themes = [], isLoading } = useGetThemesQuery();
   const [deleteTheme, { isLoading: isDeleting }] = useDeleteThemeMutation();
@@ -64,7 +66,7 @@ const ThemeManagementPage = () => {
 
     return [
       {
-        label: "Total Themes",
+        label: t("superadminPanel.totalThemes", "Total Themes"),
         value: totalThemes,
         icon: Palette,
         trend: "+12%",
@@ -74,7 +76,7 @@ const ThemeManagementPage = () => {
         wave: "text-violet-500",
       },
       {
-        label: "Active Domains",
+        label: t("superadminPanel.activeDomains", "Active Domains"),
         value: withDomain,
         icon: Globe,
         trend: calculateTrend(withDomain, totalThemes).value,
@@ -84,7 +86,7 @@ const ThemeManagementPage = () => {
         wave: "text-emerald-500",
       },
       {
-        label: "Branded (Logo)",
+        label: t("superadminPanel.brandedLogo", "Branded (Logo)"),
         value: withLogo,
         icon: Image,
         trend: calculateTrend(withLogo, totalThemes).value,
@@ -94,7 +96,7 @@ const ThemeManagementPage = () => {
         wave: "text-blue-500",
       },
       {
-        label: "Fully Styled",
+        label: t("superadminPanel.fullyStyled", "Fully Styled"),
         value: withColors,
         icon: Layout,
         trend: calculateTrend(withColors, totalThemes).value,
@@ -104,7 +106,7 @@ const ThemeManagementPage = () => {
         wave: "text-amber-500",
       },
     ];
-  }, [themes]);
+  }, [themes, t]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -254,28 +256,28 @@ const ThemeManagementPage = () => {
                 className="cursor-pointer text-slate-600 dark:text-slate-300 focus:text-violet-600 focus:bg-violet-50 dark:focus:text-violet-400 dark:focus:bg-violet-900/20 py-2.5 px-3 rounded-lg m-1 font-medium text-sm transition-colors"
               >
                 <Eye className="mr-2 h-4 w-4" />
-                View Details
+                {t("common.viewDetails", "View Details")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => navigate(`/superadmin/themes/${theme.id}/edit`)}
                 className="cursor-pointer text-slate-600 dark:text-slate-300 focus:text-indigo-600 focus:bg-indigo-50 dark:focus:text-indigo-400 dark:focus:bg-indigo-900/20 py-2.5 px-3 rounded-lg m-1 font-medium text-sm transition-colors"
               >
                 <Pencil className="mr-2 h-4 w-4" />
-                Edit Theme
+                {t("common.edit", "Edit")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => navigator.clipboard.writeText(theme.id)}
                 className="cursor-pointer text-slate-600 dark:text-slate-300 focus:text-emerald-600 focus:bg-emerald-50 dark:focus:text-emerald-400 dark:focus:bg-emerald-900/20 py-2.5 px-3 rounded-lg m-1 font-medium text-sm transition-colors"
               >
                 <Copy className="mr-2 h-4 w-4" />
-                Copy ID
+                {t("common.copy", "Copy")} ID
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => setThemeToDelete(theme)}
                 className="cursor-pointer text-rose-500 dark:text-rose-400 focus:text-rose-600 focus:bg-rose-50 dark:focus:text-rose-400 dark:focus:bg-rose-900/20 py-2.5 px-3 rounded-lg m-1 font-medium text-sm transition-colors"
               >
                 <Trash2 className="mr-2 h-4 w-4" />
-                Delete Theme
+                {t("common.delete", "Delete")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -299,12 +301,11 @@ const ThemeManagementPage = () => {
               <Palette className="w-6 h-6" />
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Theme Management
+              {t("superadminPanel.themeManagement", "Theme Management")}
             </h1>
           </div>
           <p className="text-slate-500 dark:text-slate-400 text-lg">
-            Create and manage themes for your e-commerce platform. Configure
-            branding and styles.
+            {t("superadminPanel.themeManagementDesc", "Manage storefront themes, domains and branding.")}
           </p>
         </div>
         {/* <div className="flex-shrink-0">
@@ -390,7 +391,7 @@ const ThemeManagementPage = () => {
               className="rounded-xl bg-violet-600 hover:bg-violet-700 text-white shadow-lg shadow-violet-500/20 transition-all duration-300 hover:scale-[1.02]"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Theme
+              {t("superadminPanel.addTheme", "Add Theme")}
             </Button>
           </div>
         </div>
@@ -435,7 +436,7 @@ const ThemeManagementPage = () => {
                 onClick={() => setThemeToDelete(null)}
                 className="flex-1 rounded-xl border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 h-11"
               >
-                Cancel
+                {t("common.cancel", "Cancel")}
               </Button>
               <Button
                 variant="destructive"
@@ -443,7 +444,7 @@ const ThemeManagementPage = () => {
                 disabled={isDeleting}
                 className="flex-1 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white shadow-lg shadow-rose-500/20 border-0 h-11"
               >
-                {isDeleting ? "Deleting..." : "Delete Theme"}
+                {isDeleting ? t("common.deleting", "Deleting...") : t("common.delete", "Delete")}
               </Button>
             </DialogFooter>
           </div>

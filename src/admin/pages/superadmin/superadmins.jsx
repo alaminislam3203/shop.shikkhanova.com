@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ReusableTable from "@/admin/components/table/reusable-table";
 import { Button } from "@/admin/components/ui/button";
 import {
@@ -33,6 +34,7 @@ import SuperadminCreateForm from "./superadmin-components/SuperadminCreateForm";
 import SuperadminEditForm from "./superadmin-components/SuperadminEditForm";
 
 const SuperAdminSuperadminsPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: superadmins = [], isLoading } = useGetSuperadminsQuery();
   const [deleteSuperadmin, { isLoading: isDeleting }] =
@@ -58,15 +60,15 @@ const SuperAdminSuperadminsPage = () => {
 
   const headers = useMemo(
     () => [
-      { header: "ID", field: "id" },
-      { header: "Name", field: "name" },
-      { header: "Designation", field: "designation" },
-      { header: "Role", field: "role" },
-      { header: "Status", field: "isActive" },
-      { header: "Created At", field: "createdAt" },
-      { header: "Actions", field: "actions" },
+      { header: t("orders.id", "ID"), field: "id" },
+      { header: t("common.name", "Name"), field: "name" },
+      { header: t("superadminPanel.designation", "Designation"), field: "designation" },
+      { header: t("superadminPanel.role", "Role"), field: "role" },
+      { header: t("common.status", "Status"), field: "isActive" },
+      { header: t("superadminPanel.createdAt", "Created At"), field: "createdAt" },
+      { header: t("common.actions", "Actions"), field: "actions" },
     ],
-    [],
+    [t],
   );
 
   const tableData = useMemo(
@@ -82,11 +84,11 @@ const SuperAdminSuperadminsPage = () => {
         ),
         isActive: sa.isActive ? (
           <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            Active
+            {t("common.active", "Active")}
           </span>
         ) : (
           <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-            Inactive
+            {t("common.inactive", "Inactive")}
           </span>
         ),
         createdAt: sa.createdAt
@@ -101,7 +103,7 @@ const SuperAdminSuperadminsPage = () => {
                   size="icon"
                   className="h-8 w-8 text-slate-500 hover:text-violet-600"
                 >
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("common.openMenu", "Open menu")}</span>
                   <MoreVertical className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -113,20 +115,20 @@ const SuperAdminSuperadminsPage = () => {
                   onClick={() => navigate(`/superadmin/superadmins/${sa.id}`)}
                   className="cursor-pointer gap-2 text-slate-600 dark:text-slate-300 focus:text-violet-600 focus:bg-violet-50 dark:focus:bg-violet-900/20"
                 >
-                  <Eye className="h-4 w-4" /> View Details
+                  <Eye className="h-4 w-4" /> {t("common.viewDetails", "View Details")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setEditingSuperadmin(sa)}
                   className="cursor-pointer gap-2 text-slate-600 dark:text-slate-300 focus:text-violet-600 focus:bg-violet-50 dark:focus:bg-violet-900/20"
                 >
-                  <Pencil className="h-4 w-4" /> Edit
+                  <Pencil className="h-4 w-4" /> {t("common.edit", "Edit")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => handleDeleteClick(sa)}
                   disabled={isDeleting}
                   className="cursor-pointer gap-2 text-rose-600 focus:text-rose-700 focus:bg-rose-50 dark:focus:bg-rose-900/20"
                 >
-                  <Trash2 className="h-4 w-4" /> Delete
+                  <Trash2 className="h-4 w-4" /> {t("common.delete", "Delete")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -146,10 +148,10 @@ const SuperAdminSuperadminsPage = () => {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-              Super Admins
+              {t("superadminPanel.superAdminsTitle", "Super Admins")}
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Manage system administrators and their roles
+              {t("superadminPanel.superAdminsDesc", "Manage super administrator accounts and permissions.")}
             </p>
           </div>
         </div>
@@ -158,7 +160,7 @@ const SuperAdminSuperadminsPage = () => {
           className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white border-0 shadow-lg shadow-violet-500/30 rounded-xl h-11 px-6"
         >
           <UserPlus className="h-4 w-4" />
-          Add Super Admin
+          {t("superadminPanel.addSuperAdmin", "Add Super Admin")}
         </Button>
       </div>
 
@@ -210,11 +212,10 @@ const SuperAdminSuperadminsPage = () => {
               <AlertTriangle className="w-6 h-6 text-white" />
             </div>
             <DialogTitle className="text-xl font-bold">
-              Delete Super Admin?
+              {t("superadminPanel.deleteSuperAdmin", "Delete Super Admin")}?
             </DialogTitle>
             <DialogDescription className="text-rose-100 mt-2">
-              This action cannot be undone. This will permanently delete the
-              account for{" "}
+              {t("superadminPanel.deleteCustomerDesc", "This action cannot be undone. This will permanently delete")}{" "}
               <span className="font-semibold text-white">
                 "{superadminToDelete?.name}"
               </span>
@@ -228,7 +229,7 @@ const SuperAdminSuperadminsPage = () => {
                 onClick={() => setSuperadminToDelete(null)}
                 className="rounded-xl border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
-                Cancel
+                {t("common.cancel", "Cancel")}
               </Button>
               <Button
                 variant="destructive"
@@ -236,7 +237,7 @@ const SuperAdminSuperadminsPage = () => {
                 disabled={isDeleting}
                 className="rounded-xl bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-500/20"
               >
-                {isDeleting ? "Deleting..." : "Yes, Delete Account"}
+                {isDeleting ? t("common.deleting", "Deleting...") : t("superadminPanel.yesDelete", "Yes, Delete")}
               </Button>
             </DialogFooter>
           </div>

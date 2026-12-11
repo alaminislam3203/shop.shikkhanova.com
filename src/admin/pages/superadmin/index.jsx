@@ -1,4 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   DollarSign,
   Users,
@@ -15,6 +16,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const SuperAdminOverviewPage = () => {
+  const { t } = useTranslation();
   const { data: overviewData, isLoading } = useGetOverviewQuery();
   const [currentTime, setCurrentTime] = useState(new Date());
 
@@ -27,9 +29,9 @@ const SuperAdminOverviewPage = () => {
 
   const getGreeting = () => {
     const hour = currentTime.getHours();
-    if (hour < 12) return 'Good Morning';
-    if (hour < 18) return 'Good Afternoon';
-    return 'Good Evening';
+    if (hour < 12) return t('superadminPanel.goodMorning', 'Good Morning');
+    if (hour < 18) return t('superadminPanel.goodAfternoon', 'Good Afternoon');
+    return t('superadminPanel.goodEvening', 'Good Evening');
   };
 
   const formatTime = date => {
@@ -73,7 +75,7 @@ const SuperAdminOverviewPage = () => {
 
     return [
       {
-        label: 'Total Earnings',
+        label: t('superadminPanel.totalEarnings', 'Total Earnings'),
         value: formatCurrency(kpiData.totalEarnings),
         trend: getTrendStr(kpiData.totalEarningsDelta),
         trendDir: getTrendDir(kpiData.totalEarningsDelta || 0),
@@ -83,7 +85,7 @@ const SuperAdminOverviewPage = () => {
         wave: 'text-violet-500',
       },
       {
-        label: 'Active Customers',
+        label: t('superadminPanel.activeCustomers', 'Active Customers'),
         value: new Intl.NumberFormat('en-US').format(
           kpiData.activeCustomers || 0,
         ),
@@ -95,7 +97,7 @@ const SuperAdminOverviewPage = () => {
         wave: 'text-blue-500',
       },
       {
-        label: 'Open Support Tickets',
+        label: t('superadminPanel.openSupportTickets', 'Open Support Tickets'),
         value: String(kpiData.openSupportTickets || 0),
         trend: getTrendStr(kpiData.openSupportTicketsDelta),
         trendDir: getTrendDir(kpiData.openSupportTicketsDelta || 0),
@@ -105,7 +107,7 @@ const SuperAdminOverviewPage = () => {
         wave: 'text-rose-500',
       },
     ];
-  }, [overviewData]);
+  }, [overviewData, t]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -149,7 +151,7 @@ const SuperAdminOverviewPage = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
               </span>
-              <span>Track your growth and revenue |</span>
+              <span>{t('superadminPanel.trackGrowth', 'Track your growth and revenue')} |</span>
             </div>
           </div>
 
@@ -211,7 +213,7 @@ const SuperAdminOverviewPage = () => {
                   {stat.trend}
                 </span>
                 <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
-                  vs last month
+                  {t('creditNotes.vsLastMonth', 'vs last month')}
                 </span>
               </div>
             </div>
@@ -244,17 +246,17 @@ const SuperAdminOverviewPage = () => {
             <div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Users className="w-5 h-5 text-indigo-500" />
-                Customer Activity
+                {t('superadminPanel.customerActivity', 'Customer Activity')}
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">
-                Snapshot of recent customer growth and retention.
+                {t('superadminPanel.customerActivityDesc', 'Snapshot of recent customer growth and retention.')}
               </p>
             </div>
             <Link
               to="/superadmin/customers"
               className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors"
             >
-              View all customers
+              {t('superadminPanel.viewAllCustomers', 'View all customers')}
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -266,7 +268,7 @@ const SuperAdminOverviewPage = () => {
                   <Star className="w-4 h-4" />
                 </div>
                 <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
-                  New (7d)
+                  {t('superadminPanel.new7d', 'New (7d)')}
                 </p>
               </div>
               <p className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
@@ -274,8 +276,8 @@ const SuperAdminOverviewPage = () => {
               </p>
               <p className="text-xs font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-1 rounded-lg inline-block">
                 {overviewData?.customers?.newCustomersLast7Days > 0
-                  ? '+12.3% vs last week'
-                  : 'No new customers'}
+                  ? t('superadminPanel.vsLastWeek', '+12.3% vs last week')
+                  : t('superadminPanel.noNewCustomers', 'No new customers')}
               </p>
             </div>
 
@@ -285,7 +287,7 @@ const SuperAdminOverviewPage = () => {
                   <Activity className="w-4 h-4" />
                 </div>
                 <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
-                  Retention
+                  {t('superadminPanel.retention', 'Retention')}
                 </p>
               </div>
               <p className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
@@ -293,8 +295,8 @@ const SuperAdminOverviewPage = () => {
               </p>
               <p className="text-xs font-bold text-indigo-500 bg-indigo-50 dark:bg-indigo-500/10 px-2 py-1 rounded-lg inline-block">
                 {overviewData?.customers?.returningCustomersPercentage > 50
-                  ? 'Healthy loyalty'
-                  : 'Building loyalty'}
+                  ? t('superadminPanel.healthyLoyalty', 'Healthy loyalty')
+                  : t('superadminPanel.buildingLoyalty', 'Building loyalty')}
               </p>
             </div>
 
@@ -304,7 +306,7 @@ const SuperAdminOverviewPage = () => {
                   <Shield className="w-4 h-4" />
                 </div>
                 <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
-                  At-Risk
+                  {t('superadminPanel.atRisk', 'At-Risk')}
                 </p>
               </div>
               <p className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
@@ -312,8 +314,8 @@ const SuperAdminOverviewPage = () => {
               </p>
               <p className="text-xs font-bold text-rose-500 bg-rose-50 dark:bg-rose-500/10 px-2 py-1 rounded-lg inline-block">
                 {overviewData?.customers?.atRiskCustomers > 0
-                  ? 'Action needed'
-                  : 'All good!'}
+                  ? t('superadminPanel.actionNeeded', 'Action needed')
+                  : t('superadminPanel.allGood', 'All good!')}
               </p>
             </div>
           </div>
@@ -326,10 +328,10 @@ const SuperAdminOverviewPage = () => {
           <div className="flex items-center justify-between mb-8 relative z-10">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Headset className="w-5 h-5 text-rose-500" />
-              Support
+              {t('superadmin.support', 'Support')}
             </h2>
             <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 border border-rose-100 dark:border-rose-500/20">
-              {overviewData?.kpis?.openSupportTickets || 0} Pending
+              {overviewData?.kpis?.openSupportTickets || 0} {t('common.pending', 'Pending')}
             </span>
           </div>
 
@@ -347,18 +349,17 @@ const SuperAdminOverviewPage = () => {
             </div>
 
             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-              Help Center Inbox
+              {t('superadminPanel.helpCenterInbox', 'Help Center Inbox')}
             </h3>
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-8 max-w-[240px] leading-relaxed">
-              You have {overviewData?.kpis?.openSupportTickets || 0} pending
-              tickets waiting for your response.
+              {t('superadminPanel.pendingTicketsWaiting', 'You have {{count}} pending tickets waiting for your response.', { count: overviewData?.kpis?.openSupportTickets || 0 })}
             </p>
 
             <Link
               to="/superadmin/support"
               className="w-full py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
             >
-              Go to Inbox
+              {t('superadminPanel.goToInbox', 'Go to Inbox')}
             </Link>
           </div>
         </section>

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ReusableTable from "@/admin/components/table/reusable-table";
 import { Button } from "@/admin/components/ui/button";
 import {
@@ -40,6 +41,7 @@ import {
 } from "@/admin/components/ui/dropdown-menu";
 
 const SuperAdminCustomersPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: users = [], isLoading } = useGetSystemusersQuery();
   const [deleteSystemuser, { isLoading: isDeleting }] =
@@ -67,7 +69,7 @@ const SuperAdminCustomersPage = () => {
 
     return [
       {
-        label: "Total Customers",
+        label: t("superadminPanel.totalCustomers", "Total Customers"),
         value: total,
         trend: "+12%",
         trendDir: "up",
@@ -77,7 +79,7 @@ const SuperAdminCustomersPage = () => {
         wave: "text-violet-500",
       },
       {
-        label: "Active Users",
+        label: t("superadminPanel.activeUsers", "Active Users"),
         value: active,
         trend: `${activePercentage}%`,
         trendDir: "up",
@@ -87,7 +89,7 @@ const SuperAdminCustomersPage = () => {
         wave: "text-emerald-500",
       },
       {
-        label: "Paid Subscriptions",
+        label: t("superadminPanel.paidSubscriptions", "Paid Subscriptions"),
         value: paid,
         trend: "+5%",
         trendDir: "up",
@@ -97,7 +99,7 @@ const SuperAdminCustomersPage = () => {
         wave: "text-blue-500",
       },
       {
-        label: "Pending Verification",
+        label: t("superadminPanel.pendingVerification", "Pending Verification"),
         value: pending,
         trend: "-2%",
         trendDir: "down",
@@ -107,7 +109,7 @@ const SuperAdminCustomersPage = () => {
         wave: "text-rose-500",
       },
     ];
-  }, [users]);
+  }, [users, t]);
 
   const handleDeleteClick = (user) => {
     setUserToDelete(user);
@@ -134,14 +136,14 @@ const SuperAdminCustomersPage = () => {
 
   const headers = useMemo(
     () => [
-      { header: "Customer Info", field: "name" },
-      { header: "Company", field: "companyName" },
-      { header: "Package / Theme", field: "packageName" },
-      { header: "Payment", field: "paymentStatus" },
-      { header: "Status", field: "isActive" },
-      { header: "Actions", field: "actions" },
+      { header: t("superadminPanel.customerInfo", "Customer Info"), field: "name" },
+      { header: t("common.company", "Company"), field: "companyName" },
+      { header: t("superadminPanel.packageTheme", "Package / Theme"), field: "packageName" },
+      { header: t("superadminPanel.payment", "Payment"), field: "paymentStatus" },
+      { header: t("common.status", "Status"), field: "isActive" },
+      { header: t("common.actions", "Actions"), field: "actions" },
     ],
-    [],
+    [t],
   );
 
   const tableData = useMemo(
@@ -170,7 +172,7 @@ const SuperAdminCustomersPage = () => {
         packageName: (
           <div className="flex flex-col gap-1">
             <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800 w-fit">
-              {u.package?.name || u.paymentInfo?.packagename || "No Plan"}
+              {u.package?.name || u.paymentInfo?.packagename || t("superadminPanel.noPlan", "No Plan")}
             </span>
             {u.theme && (
               <span className="inline-flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
@@ -205,7 +207,7 @@ const SuperAdminCustomersPage = () => {
             <span
               className={`text-xs font-medium ${u.isActive ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500"}`}
             >
-              {u.isActive ? "Active" : "Inactive"}
+              {u.isActive ? t("common.active", "Active") : t("common.inactive", "Inactive")}
             </span>
           </div>
         ),
@@ -213,30 +215,30 @@ const SuperAdminCustomersPage = () => {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="h-8 w-8 p-0">
-                <span className="sr-only">Open menu</span>
+                <span className="sr-only">{t("common.openMenu", "Open menu")}</span>
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("common.actions", "Actions")}</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => navigate(`/superadmin/customers/${u.id}`)}
                 className="cursor-pointer"
               >
-                <Eye className="mr-2 h-4 w-4" /> View Details
+                <Eye className="mr-2 h-4 w-4" /> {t("common.viewDetails", "View Details")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => navigate(`/superadmin/customers/edit/${u.id}`)}
                 className="cursor-pointer"
               >
-                <Pencil className="mr-2 h-4 w-4" /> Edit Customer
+                <Pencil className="mr-2 h-4 w-4" /> {t("superadminPanel.editCustomer", "Edit Customer")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={() => handleDeleteClick(u)}
                 className="text-rose-600 focus:text-rose-600 cursor-pointer"
               >
-                <Trash2 className="mr-2 h-4 w-4" /> Delete Customer
+                <Trash2 className="mr-2 h-4 w-4" /> {t("superadminPanel.deleteCustomer", "Delete Customer")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -273,12 +275,11 @@ const SuperAdminCustomersPage = () => {
               <Users className="w-6 h-6" />
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Customers
+              {t("nav.customers", "Customers")}
             </h1>
           </div>
           <p className="text-slate-500 dark:text-slate-400 text-lg">
-            Manage your system users, track subscriptions, and monitor platform
-            growth.
+            {t("superadminPanel.customersDesc", "Manage your system users, track subscriptions, and monitor platform growth.")}
           </p>
         </div>
       </div>
@@ -352,13 +353,13 @@ const SuperAdminCustomersPage = () => {
         <div className="px-6 py-4 md:px-8 md:py-6 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 flex-wrap">
           <div>
             <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              All Customers
+              {t("superadminPanel.allCustomers", "All Customers")}
               <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-400">
                 {users.length}
               </span>
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Listing all registered system users and their account status.
+              {t("superadminPanel.allCustomersDesc", "Listing all registered system users and their account status.")}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
@@ -366,7 +367,7 @@ const SuperAdminCustomersPage = () => {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search customers..."
+                placeholder={t("superadminPanel.searchCustomers", "Search customers...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-9 pr-4 h-10 w-full sm:w-64 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all"
@@ -377,7 +378,7 @@ const SuperAdminCustomersPage = () => {
               className="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-xl shadow-violet-500/20 border-0 rounded-xl transition-all duration-300 hover:scale-[1.05]"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Customer
+              {t("superadminPanel.addCustomer", "Add Customer")}
             </Button>
           </div>
         </div>
@@ -406,10 +407,10 @@ const SuperAdminCustomersPage = () => {
               <AlertTriangle className="w-8 h-8 text-white" />
             </div>
             <DialogTitle className="text-2xl font-bold relative z-10">
-              Delete Customer?
+              {t("superadminPanel.deleteCustomerTitle", "Delete Customer?")}
             </DialogTitle>
             <DialogDescription className="text-rose-100 mt-2 relative z-10 text-base">
-              This action cannot be undone. This will permanently delete{" "}
+              {t("superadminPanel.deleteCustomerDesc", "This action cannot be undone. This will permanently delete")}{" "}
               <span className="font-bold bg-white/10 px-2 py-0.5 rounded text-white">
                 {userToDelete?.email}
               </span>
@@ -423,7 +424,7 @@ const SuperAdminCustomersPage = () => {
                 onClick={() => setUserToDelete(null)}
                 className="flex-1 rounded-xl h-12 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold"
               >
-                Cancel
+                {t("common.cancel", "Cancel")}
               </Button>
               <Button
                 variant="destructive"
@@ -431,7 +432,7 @@ const SuperAdminCustomersPage = () => {
                 disabled={isDeleting}
                 className="flex-1 rounded-xl h-12 bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-500/20 font-bold"
               >
-                {isDeleting ? "Deleting..." : "Yes, Delete"}
+                {isDeleting ? t("common.deleting", "Deleting...") : t("superadminPanel.yesDelete", "Yes, Delete")}
               </Button>
             </DialogFooter>
           </div>

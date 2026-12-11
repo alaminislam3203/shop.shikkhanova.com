@@ -1,4 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/admin/components/ui/button";
 import {
     useGetHelpQuery,
@@ -29,6 +30,7 @@ const TAB_TO_STATUS = {
 };
 
 const SuperAdminSupportPage = () => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState("active");
     const [currentPage, setCurrentPage] = useState(1);
@@ -95,20 +97,20 @@ const SuperAdminSupportPage = () => {
         () =>
             stats
                 ? [
-                    { id: "active", label: "All Active", count: stats.active ?? 0 },
-                    { id: "pending", label: "Pending", count: stats.pending ?? 0 },
-                    { id: "in_progress", label: "In progress", count: stats.in_progress ?? 0 },
-                    { id: "resolved", label: "Resolved", count: stats.resolved ?? 0 },
+                    { id: "active", label: t("help.allActive", "All Active"), count: stats.active ?? 0 },
+                    { id: "pending", label: t("common.pending", "Pending"), count: stats.pending ?? 0 },
+                    { id: "in_progress", label: t("help.inProgress", "In progress"), count: stats.in_progress ?? 0 },
+                    { id: "resolved", label: t("notifications.resolved", "Resolved"), count: stats.resolved ?? 0 },
                 ]
                 : [],
-        [stats]
+        [stats, t]
     );
 
     const statsCards = [
-        { label: "Total Tickets", value: statsLoading ? "—" : String(stats?.total ?? 0), icon: Inbox, color: "text-blue-600", bg: "bg-blue-50", gradient: "from-blue-500 to-indigo-500" },
-        { label: "Pending", value: statsLoading ? "—" : String(stats?.pending ?? 0), icon: Clock, color: "text-amber-600", bg: "bg-amber-50", gradient: "from-amber-500 to-orange-500" },
-        { label: "Resolved", value: statsLoading ? "—" : String(stats?.resolved ?? 0), icon: CheckCircle, color: "text-emerald-600", bg: "bg-emerald-50", gradient: "from-emerald-500 to-teal-500" },
-        { label: "Open Issues", value: statsLoading ? "—" : String(stats?.active ?? 0), icon: AlertCircle, color: "text-violet-600", bg: "bg-violet-50", gradient: "from-violet-500 to-purple-500" },
+        { label: t("superadminPanel.totalTickets", "Total Tickets"), value: statsLoading ? "—" : String(stats?.total ?? 0), icon: Inbox, color: "text-blue-600", bg: "bg-blue-50", gradient: "from-blue-500 to-indigo-500" },
+        { label: t("common.pending", "Pending"), value: statsLoading ? "—" : String(stats?.pending ?? 0), icon: Clock, color: "text-amber-600", bg: "bg-amber-50", gradient: "from-amber-500 to-orange-500" },
+        { label: t("notifications.resolved", "Resolved"), value: statsLoading ? "—" : String(stats?.resolved ?? 0), icon: CheckCircle, color: "text-emerald-600", bg: "bg-emerald-50", gradient: "from-emerald-500 to-teal-500" },
+        { label: t("superadminPanel.openIssues", "Open Issues"), value: statsLoading ? "—" : String(stats?.active ?? 0), icon: AlertCircle, color: "text-violet-600", bg: "bg-violet-50", gradient: "from-violet-500 to-purple-500" },
     ];
 
     return (
@@ -120,10 +122,10 @@ const SuperAdminSupportPage = () => {
                 </div>
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Support
+                        {t("superadmin.support", "Support")}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Monitor support volume, prioritize high-impact tickets and coordinate across all connected stores.
+                        {t("superadminPanel.supportDesc", "Monitor support volume, prioritize high-impact tickets and coordinate across all connected stores.")}
                     </p>
                 </div>
             </div>
@@ -156,10 +158,10 @@ const SuperAdminSupportPage = () => {
             {/* Tab selector - aligned with help API */}
             <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl w-fit">
                 {(tabCounts.length ? tabCounts : [
-                    { id: "active", label: "All Active", count: 0 },
-                    { id: "pending", label: "Pending", count: 0 },
-                    { id: "in_progress", label: "In progress", count: 0 },
-                    { id: "resolved", label: "Resolved", count: 0 },
+                    { id: "active", label: t("help.allActive", "All Active"), count: 0 },
+                    { id: "pending", label: t("common.pending", "Pending"), count: 0 },
+                    { id: "in_progress", label: t("help.inProgress", "In progress"), count: 0 },
+                    { id: "resolved", label: t("notifications.resolved", "Resolved"), count: 0 },
                 ]).map((tab) => (
                     <button
                         key={tab.id}
@@ -194,11 +196,11 @@ const SuperAdminSupportPage = () => {
                     <div className="absolute inset-0 bg-gradient-to-r from-violet-50/50 via-transparent to-transparent dark:from-violet-900/10 pointer-events-none" />
                     <div className="relative z-10">
                         <h2 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400 bg-clip-text text-transparent">
-                            Support Tickets
+                            {t("superadminPanel.supportTickets", "Support Tickets")}
                         </h2>
                         <p className="text-sm text-slate-500 mt-1 flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            Live updates from help API
+                            {t("superadminPanel.liveUpdatesHelp", "Live updates from help API")}
                         </p>
                     </div>
                     <div className="relative z-10 flex items-center gap-3 flex-1 md:justify-end">
@@ -206,7 +208,7 @@ const SuperAdminSupportPage = () => {
                             <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-violet-500 transition-colors" />
                             <input
                                 type="text"
-                                placeholder="Search by email or subject..."
+                                placeholder={t("superadminPanel.searchSupport", "Search by email or subject...")}
                                 value={searchQuery}
                                 onChange={(e) => {
                                     setSearchQuery(e.target.value);
@@ -223,11 +225,11 @@ const SuperAdminSupportPage = () => {
                     <div className="col-span-1 flex items-center justify-center">
                         <input type="checkbox" className="rounded border-slate-300 w-4 h-4 text-violet-600 focus:ring-violet-500" />
                     </div>
-                    <div className="col-span-1">ID</div>
-                    <div className="col-span-3">Requester</div>
-                    <div className="col-span-2">Priority</div>
-                    <div className="col-span-3">Subject</div>
-                    <div className="col-span-2 text-right px-4">Status / Actions</div>
+                    <div className="col-span-1">{t("orders.id", "ID")}</div>
+                    <div className="col-span-3">{t("superadminPanel.requester", "Requester")}</div>
+                    <div className="col-span-2">{t("superadminPanel.priority", "Priority")}</div>
+                    <div className="col-span-3">{t("superadminPanel.subject", "Subject")}</div>
+                    <div className="col-span-2 text-right px-4">{t("superadminPanel.statusActions", "Status / Actions")}</div>
                 </div>
 
                 {/* Table rows */}
@@ -235,12 +237,12 @@ const SuperAdminSupportPage = () => {
                     <div className="min-w-[800px] md:min-w-0">
                         {isLoading ? (
                             <div className="flex flex-col items-center justify-center py-12 text-slate-500">
-                                <div className="animate-pulse">Loading tickets…</div>
+                                <div className="animate-pulse">{t("help.loadingTickets", "Loading tickets…")}</div>
                             </div>
                         ) : currentTickets.length === 0 ? (
                             <div className="flex flex-col items-center justify-center py-12 text-slate-400">
                                 <SearchIcon className="w-12 h-12 mb-3 opacity-20" />
-                                <p>{searchQuery ? `No tickets found matching "${searchQuery}"` : "No tickets in this tab."}</p>
+                                <p>{searchQuery ? t("superadminPanel.noTicketsMatch", 'No tickets found matching "{{query}}"', { query: searchQuery }) : t("superadminPanel.noTicketsTab", "No tickets in this tab.")}</p>
                             </div>
                         ) : (
                             currentTickets.map((ticket, index) => {
@@ -306,9 +308,9 @@ const SuperAdminSupportPage = () => {
                                                     }}
                                                     className="h-8 pl-2 pr-7 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-violet-500 cursor-pointer outline-none"
                                                 >
-                                                    <option value="pending">Pending</option>
-                                                    <option value="in_progress">In progress</option>
-                                                    <option value="resolved">Resolved</option>
+                                                    <option value="pending">{t("common.pending", "Pending")}</option>
+                                                    <option value="in_progress">{t("help.inProgress", "In progress")}</option>
+                                                    <option value="resolved">{t("notifications.resolved", "Resolved")}</option>
                                                 </select>
                                                 <Button
                                                     variant="ghost"
@@ -331,10 +333,10 @@ const SuperAdminSupportPage = () => {
                 <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                         <span className="text-xs text-slate-500 font-medium">
-                            Showing {totalItems === 0 ? 0 : startIndex + 1} to {endIndex} of {totalItems} entries
+                            {t("superadminPanel.showingEntries", "Showing {{from}} to {{to}} of {{total}} entries", { from: totalItems === 0 ? 0 : startIndex + 1, to: endIndex, total: totalItems })}
                         </span>
                         <div className="flex items-center gap-2">
-                            <span className="text-xs text-slate-500">Rows:</span>
+                            <span className="text-xs text-slate-500">{t("superadminPanel.rows", "Rows:")}</span>
                             <select
                                 value={itemsPerPage}
                                 onChange={(e) => {
