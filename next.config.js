@@ -5,6 +5,17 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  experimental: {
+    optimizePackageImports: [
+      'antd',
+      '@ant-design/icons',
+      'lucide-react',
+      'react-icons',
+      'recharts',
+      'framer-motion',
+      'date-fns',
+    ],
+  },
   serverExternalPackages: [
     'typeorm',
     'reflect-metadata',

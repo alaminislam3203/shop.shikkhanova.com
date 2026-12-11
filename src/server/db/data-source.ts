@@ -78,11 +78,14 @@ function createDataSource(): DataSource {
   return new DataSource({
     type: 'postgres',
     url,
-    synchronize:
-      process.env.DB_SYNCHRONIZE === 'true' ||
-      process.env.NODE_ENV !== 'production',
-    logging: process.env.NODE_ENV !== 'production',
+    synchronize: process.env.DB_SYNCHRONIZE === 'true',
+    logging: process.env.DB_LOGGING === 'true',
     ssl: useSsl ? { rejectUnauthorized: false } : false,
+    extra: {
+      max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+    },
     entities,
   });
 }

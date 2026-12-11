@@ -6,6 +6,41 @@ import { getApiUrl, getApiHeaders, API_CONFIG } from './api-config';
 
 // Set a default timeout of 60s for all backend API requests (useful for slow backends/cold starts on Render free tier)
 axios.defaults.timeout = 60000;
+
+const PUBLIC_CACHE_TTL_MS = 20_000;
+const publicReadCache = new Map<string, { data: unknown; expiresAt: number }>();
+const publicInflight = new Map<string, Promise<unknown>>();
+
+async function cachedPublicRead<T>(
+  key: string,
+  fetcher: () => Promise<T>,
+  ttlMs = PUBLIC_CACHE_TTL_MS,
+): Promise<T> {
+  const now = Date.now();
+  const hit = publicReadCache.get(key);
+  if (hit && hit.expiresAt > now) {
+    return hit.data as T;
+  }
+  const pending = publicInflight.get(key);
+  if (pending) {
+    return pending as Promise<T>;
+  }
+  const promise = fetcher()
+    .then((data) => {
+      const isEmpty =
+        data == null || (Array.isArray(data) && data.length === 0);
+      publicReadCache.set(key, {
+        data,
+        expiresAt: Date.now() + (isEmpty ? Math.min(ttlMs, 8_000) : ttlMs),
+      });
+      return data;
+    })
+    .finally(() => {
+      publicInflight.delete(key);
+    });
+  publicInflight.set(key, promise);
+  return promise;
+}
 import { Review } from '@/types/review';
 import { ReturnPolicy } from '@/types/return-policy';
 import { SystemUser } from '@/types/system-user';
@@ -177,8 +212,9 @@ export async function getPrivacyPolicies(
 export async function getSystemUserByCompanyId(
   companyId?: string,
 ): Promise<SystemUser | null> {
+  const companyIdParam = companyId || API_CONFIG.companyId;
+  return cachedPublicRead(`systemuser:${companyIdParam}`, async () => {
   try {
-    const companyIdParam = companyId || API_CONFIG.companyId;
     const params = new URLSearchParams();
     if (companyIdParam) params.append('companyId', companyIdParam);
 
@@ -229,6 +265,7 @@ export async function getSystemUserByCompanyId(
     }
     return null;
   }
+  });
 }
 
 /**
@@ -263,9 +300,10 @@ export async function createSystemUser(
  * Get all products
  */
 export async function getProducts(companyId?: string): Promise<Product[]> {
+  const companyIdParam = companyId || API_CONFIG.companyId;
+  return cachedPublicRead(`products:${companyIdParam}`, async () => {
   try {
     const params = new URLSearchParams();
-    const companyIdParam = companyId || API_CONFIG.companyId;
     if (companyIdParam) params.append('companyId', companyIdParam);
 
     const response = await axios.get<ApiResponse<Product[]>>(
@@ -307,6 +345,7 @@ export async function getProducts(companyId?: string): Promise<Product[]> {
     // For other errors, still return empty array to prevent app crash
     return [];
   }
+  });
 }
 
 /**
@@ -489,9 +528,13 @@ export async function getTrendingProducts(
   limit?: number,
   companyId?: string,
 ): Promise<Product[]> {
+  const companyIdParam = companyId || API_CONFIG.companyId;
+  return cachedPublicRead(
+    `trending:${companyIdParam}:${days ?? ''}:${limit ?? ''}`,
+    async () => {
   try {
     const params = new URLSearchParams();
-    params.set('companyId', companyId || API_CONFIG.companyId);
+    params.set('companyId', companyIdParam);
     if (days != null) params.set('days', String(days));
     if (limit != null) params.set('limit', String(limit));
     const url = getApiUrl(`/products/trending?${params.toString()}`);
@@ -506,6 +549,8 @@ export async function getTrendingProducts(
     );
     return [];
   }
+    },
+  );
 }
 
 /**
@@ -514,9 +559,10 @@ export async function getTrendingProducts(
 export async function getFlashSaleProducts(
   companyId?: string,
 ): Promise<Product[]> {
+  const companyIdParam = companyId || API_CONFIG.companyId;
+  return cachedPublicRead(`flashsale:${companyIdParam}`, async () => {
   try {
     const params = new URLSearchParams();
-    const companyIdParam = companyId || API_CONFIG.companyId;
     if (companyIdParam) params.append('companyId', companyIdParam);
 
     const response = await axios.get<ApiResponse<Product[]>>(
@@ -558,15 +604,17 @@ export async function getFlashSaleProducts(
     // For other errors, still return empty array to prevent app crash
     return [];
   }
+  });
 }
 
 /**
  * Get all categories
  */
 export async function getCategories(companyId?: string): Promise<Category[]> {
+  const companyIdParam = companyId || API_CONFIG.companyId;
+  return cachedPublicRead(`categories:${companyIdParam}`, async () => {
   try {
     const params = new URLSearchParams();
-    const companyIdParam = companyId || API_CONFIG.companyId;
     if (companyIdParam) params.append('companyId', companyIdParam);
 
     const response = await axios.get<ApiResponse<Category[]>>(
@@ -617,6 +665,7 @@ export async function getCategories(companyId?: string): Promise<Category[]> {
     // For other errors, still return empty array to prevent app crash
     return [];
   }
+  });
 }
 
 /**
@@ -986,8 +1035,9 @@ export async function resetPasswordWithToken(params: {
  * Get all banners (public endpoint). Uses fetch so it is safe in Server Components; never throws.
  */
 export async function getBanners(companyId?: string): Promise<Banner[]> {
+  const companyIdParam = companyId || API_CONFIG.companyId;
+  return cachedPublicRead(`banners:${companyIdParam}`, async () => {
   try {
-    const companyIdParam = companyId || API_CONFIG.companyId;
     const url = getApiUrl(
       `/banners/public?${new URLSearchParams({ companyId: companyIdParam })}`,
     );
@@ -1000,6 +1050,7 @@ export async function getBanners(companyId?: string): Promise<Banner[]> {
     console.warn('Banners: backend not accessible, using empty list.');
     return [];
   }
+  });
 }
 
 /**
@@ -1008,8 +1059,9 @@ export async function getBanners(companyId?: string): Promise<Banner[]> {
 export async function getTopProducts(
   companyId?: string,
 ): Promise<TopProductsSection | null> {
+  const companyIdParam = companyId || API_CONFIG.companyId;
+  return cachedPublicRead(`top-products:${companyIdParam}`, async () => {
   try {
-    const companyIdParam = companyId || API_CONFIG.companyId;
     const url = getApiUrl(
       `/top-products/public?${new URLSearchParams({ companyId: companyIdParam })}`,
     );
@@ -1029,6 +1081,7 @@ export async function getTopProducts(
     console.warn('Top products: backend not accessible, using null.');
     return null;
   }
+  });
 }
 
 /**

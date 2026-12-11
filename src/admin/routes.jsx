@@ -8,117 +8,134 @@ import SuperAdminLayout from "./layout/superadmin/layout";
 
 import ErrorPage from "./pages/common/errorPage";
 
-import LoginPage from "./pages/auth/login";
-import AdminLoginPage from "./pages/auth/admin-login";
-import SuperAdminLoginPage from "./pages/superadmin/login";
-import UnifiedLoginPage from "./pages/auth/unified-login";
-import ResellerInactiveInfoPage from "./pages/auth/reseller-inactive";
+const PageLoader = () => (
+  <div className="min-h-[60vh] w-full flex items-center justify-center">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-violet-600" />
+  </div>
+);
+
+const lazyPage = (loader) => {
+  const LazyComponent = React.lazy(loader);
+  return function LazyRouteWrapper(props) {
+    return (
+      <React.Suspense fallback={<PageLoader />}>
+        <LazyComponent {...props} />
+      </React.Suspense>
+    );
+  };
+};
+
+const LoginPage = lazyPage(() => import("./pages/auth/login"));
+const AdminLoginPage = lazyPage(() => import("./pages/auth/admin-login"));
+const SuperAdminLoginPage = lazyPage(() => import("./pages/superadmin/login"));
+const UnifiedLoginPage = lazyPage(() => import("./pages/auth/unified-login"));
+const ResellerInactiveInfoPage = lazyPage(() => import("./pages/auth/reseller-inactive"));
 
 import PrivateRoute from "./hooks/usePrivateRoute";
 import SuperAdminPrivateRoute from "./hooks/useSuperAdminPrivateRoute";
 import PermissionRoute from "./hooks/PermissionRoute";
 import { FeaturePermission } from "./constants/feature-permission";
 
-import ForgotPasswordRequestPage from "./pages/auth/forgot-password/password-request";
-import ResetPasswordPage from "./pages/auth/forgot-password/reset-password";
-import CheckResetPasswordEmailPage from "./pages/auth/forgot-password/check-email";
-import RegisterPage from "./pages/auth/register";
-import DashboardPage from "./pages/dashboard";
-import AiReportPage from "./pages/ai-report";
-import AiLiveFeedPage from "./pages/ai-live-feed";
-import AiSalesDirectionPage from "./pages/ai-sales-direction";
-import CategoriesPage from "./pages/categories";
-import CreateCategoryPage from "./pages/categories/create";
-import CategoryEditPage from "./pages/categories/_id/edit";
-import ProductsPage from "./pages/products";
-import CreateProductPage from "./pages/products/create";
-import BulkUploadPage from "./pages/products/bulk-upload";
-import ProductViewPage from "./pages/products/_id";
-import ProductEditPage from "./pages/products/_id/edit";
-import InventoryPage from "./pages/inventory";
-import InventoryHistoryPage from "./pages/inventory/history";
-import FlashSellPage from "./pages/flash-sell";
-import CustomersPage from "./pages/customers";
-import CreateCustomerPage from "./pages/customers/create";
-import CustomerDetailsPage from "./pages/customers/details";
-import OrdersPage from "./pages/orders";
-import CreateOrderPage from "./pages/orders/create";
-import OrderTrackPage from "./pages/orders/track";
-import OrderViewPage from "./pages/orders/_id";
+const ForgotPasswordRequestPage = lazyPage(() => import("./pages/auth/forgot-password/password-request"));
+const ResetPasswordPage = lazyPage(() => import("./pages/auth/forgot-password/reset-password"));
+const CheckResetPasswordEmailPage = lazyPage(() => import("./pages/auth/forgot-password/check-email"));
+const RegisterPage = lazyPage(() => import("./pages/auth/register"));
+const DashboardPage = lazyPage(() => import("./pages/dashboard"));
+const AiReportPage = lazyPage(() => import("./pages/ai-report"));
+const AiLiveFeedPage = lazyPage(() => import("./pages/ai-live-feed"));
+const AiSalesDirectionPage = lazyPage(() => import("./pages/ai-sales-direction"));
+const CategoriesPage = lazyPage(() => import("./pages/categories"));
+const CreateCategoryPage = lazyPage(() => import("./pages/categories/create"));
+const CategoryEditPage = lazyPage(() => import("./pages/categories/_id/edit"));
+const ProductsPage = lazyPage(() => import("./pages/products"));
+const CreateProductPage = lazyPage(() => import("./pages/products/create"));
+const BulkUploadPage = lazyPage(() => import("./pages/products/bulk-upload"));
+const ProductViewPage = lazyPage(() => import("./pages/products/_id"));
+const ProductEditPage = lazyPage(() => import("./pages/products/_id/edit"));
+const InventoryPage = lazyPage(() => import("./pages/inventory"));
+const InventoryHistoryPage = lazyPage(() => import("./pages/inventory/history"));
+const FlashSellPage = lazyPage(() => import("./pages/flash-sell"));
+const CustomersPage = lazyPage(() => import("./pages/customers"));
+const CreateCustomerPage = lazyPage(() => import("./pages/customers/create"));
+const CustomerDetailsPage = lazyPage(() => import("./pages/customers/details"));
+const OrdersPage = lazyPage(() => import("./pages/orders"));
+const CreateOrderPage = lazyPage(() => import("./pages/orders/create"));
+const OrderTrackPage = lazyPage(() => import("./pages/orders/track"));
+const OrderViewPage = lazyPage(() => import("./pages/orders/_id"));
 
-import OrderEditPage from "./pages/orders/_id/edit";
-import InvoicesPage from "./pages/invoices";
-import CreateInvoicePage from "./pages/invoices/create";
-import SaleInvoiceDetailsPage from "./pages/invoices/[id]/details";
-import SaleInvoiceEditPage from "./pages/invoices/[id]/edit";
-import CreditNotesPage from "./pages/credit-notes";
-import CreateCreditNotePage from "./pages/credit-notes/create";
-import CreditNoteDetailsPage from "./pages/credit-notes/_id";
-import FraudPage from "./pages/fraud";
-import BannerPage from "./pages/banner";
-import CreateBannerPage from "./pages/banner/create";
-import BannerEditPage from "./pages/banner/_id/edit";
-import PromocodePage from "./pages/promocode";
-import CreatePromocodePage from "./pages/promocode/create";
-import PromocodeEditPage from "./pages/promocode/_id/edit";
-import HelpPage from "./pages/help";
-import CreateHelpPage from "./pages/help/create";
-import HelpDetailPage from "./pages/help/_id";
-import ReviewsPage from "./pages/reviews";
-import ReviewDetailPage from "./pages/reviews/_id";
-import SettingsPage from "./pages/settings"; // settings
-import ManageUsersPage from "./pages/manageuser"; // manage users
-import CreateUserPage from "./pages/manageuser/create";
-import EditUserPage from "./pages/manageuser/edit";
-import PermissionManagerPage from "./pages/manageuser/permissions";
-import ActivityLogsPage from "./pages/manageuser/activity-logs";
-import SuperAdminOverviewPage from "./pages/superadmin"; // super admin overview
-import SuperAdminEarningsPage from "./pages/superadmin/earnings";
-import SuperAdminCustomersPage from "./pages/superadmin/customers";
-import SuperAdminCustomerDetailPage from "./pages/superadmin/customer-detail";
-import SuperAdminCustomerEditPage from "./pages/superadmin/customer-edit";
-import SuperAdminCustomerCreatePage from "./pages/superadmin/customer-create";
-import SuperAdminSupportPage from "./pages/superadmin/support";
-import SuperAdminSupportDetailPage from "./pages/superadmin/support-detail";
-import PackageManagementPage from "./pages/superadmin/packagemanagement";
-import PackageDetailPage from "./pages/superadmin/package-detail";
-import PackageEditPage from "./pages/superadmin/package-edit";
-import PackageCreatePage from "./pages/superadmin/package-create";
-import ThemeManagementPage from "./pages/superadmin/thememanagement";
-import ThemeCreatePage from "./pages/superadmin/theme-create";
-import ThemeDetailPage from "./pages/superadmin/theme-detail";
-import ThemeEditPage from "./pages/superadmin/theme-edit";
-import InvoiceManagementPage from "./pages/superadmin/invoice";
-import SuperAdminSuperadminsPage from "./pages/superadmin/superadmins";
-import SuperAdminSuperadminDetailPage from "./pages/superadmin/superadmin-components/superadmin-detail";
-import SuperAdminProfilePage from "./pages/superadmin/profile";
-import PrivacyPolicyPage from "./pages/privacy-policy";
-import CreatePrivacyPolicyPage from "./pages/privacy-policy/create";
-import EditPrivacyPolicyPage from "./pages/privacy-policy/edit";
-import TermsConditionsPage from "./pages/terms-conditions";
-import CreateTermsConditionsPage from "./pages/terms-conditions/create";
-import EditTermsConditionsPage from "./pages/terms-conditions/edit";
-import RefundPolicyPage from "./pages/refund-policy";
-import DomainFinderPage from "./pages/domain-finder";
-import CreateRefundPolicyPage from "./pages/refund-policy/create";
-import EditRefundPolicyPage from "./pages/refund-policy/edit";
-import SteadfastPage from "./pages/steadfast";
-import PathaoPage from "./pages/pathao";
-import RedXPage from "./pages/redx";
-import UpgradePlanPage from "./pages/upgrade-plan";
-import NotificationsPage from "./pages/notifications";
-import StatisticsPage from "./pages/statistics";
-import ConnectedAppsPage from "./pages/connected-apps";
-import BannersOffersPage from "./pages/marketing/banners-offers";
-import MediaPage from "./pages/media";
-import TopProductsPage from "./pages/top-products";
-import TopProductsCreatePage from "./pages/top-products/create";
-import TopProductsEditPage from "./pages/top-products/_id/edit";
-import RecurringInvoicesPage from "./pages/invoices/recurring";
-import ResellerDashboardPage from "./pages/reseller";
-import ResellerProfilePage from "./pages/reseller/profile";
-import ResellersListPage from "./pages/resellers-list";
-import ResellerDetailPage from "./pages/resellers-list/detail";
+const OrderEditPage = lazyPage(() => import("./pages/orders/_id/edit"));
+const InvoicesPage = lazyPage(() => import("./pages/invoices"));
+const CreateInvoicePage = lazyPage(() => import("./pages/invoices/create"));
+const SaleInvoiceDetailsPage = lazyPage(() => import("./pages/invoices/[id]/details"));
+const SaleInvoiceEditPage = lazyPage(() => import("./pages/invoices/[id]/edit"));
+const CreditNotesPage = lazyPage(() => import("./pages/credit-notes"));
+const CreateCreditNotePage = lazyPage(() => import("./pages/credit-notes/create"));
+const CreditNoteDetailsPage = lazyPage(() => import("./pages/credit-notes/_id"));
+const FraudPage = lazyPage(() => import("./pages/fraud"));
+const BannerPage = lazyPage(() => import("./pages/banner"));
+const CreateBannerPage = lazyPage(() => import("./pages/banner/create"));
+const BannerEditPage = lazyPage(() => import("./pages/banner/_id/edit"));
+const PromocodePage = lazyPage(() => import("./pages/promocode"));
+const CreatePromocodePage = lazyPage(() => import("./pages/promocode/create"));
+const PromocodeEditPage = lazyPage(() => import("./pages/promocode/_id/edit"));
+const HelpPage = lazyPage(() => import("./pages/help"));
+const CreateHelpPage = lazyPage(() => import("./pages/help/create"));
+const HelpDetailPage = lazyPage(() => import("./pages/help/_id"));
+const ReviewsPage = lazyPage(() => import("./pages/reviews"));
+const ReviewDetailPage = lazyPage(() => import("./pages/reviews/_id"));
+const SettingsPage = lazyPage(() => import("./pages/settings")); // settings
+const ManageUsersPage = lazyPage(() => import("./pages/manageuser")); // manage users
+const CreateUserPage = lazyPage(() => import("./pages/manageuser/create"));
+const EditUserPage = lazyPage(() => import("./pages/manageuser/edit"));
+const PermissionManagerPage = lazyPage(() => import("./pages/manageuser/permissions"));
+const ActivityLogsPage = lazyPage(() => import("./pages/manageuser/activity-logs"));
+const SuperAdminOverviewPage = lazyPage(() => import("./pages/superadmin")); // super admin overview
+const SuperAdminEarningsPage = lazyPage(() => import("./pages/superadmin/earnings"));
+const SuperAdminCustomersPage = lazyPage(() => import("./pages/superadmin/customers"));
+const SuperAdminCustomerDetailPage = lazyPage(() => import("./pages/superadmin/customer-detail"));
+const SuperAdminCustomerEditPage = lazyPage(() => import("./pages/superadmin/customer-edit"));
+const SuperAdminCustomerCreatePage = lazyPage(() => import("./pages/superadmin/customer-create"));
+const SuperAdminSupportPage = lazyPage(() => import("./pages/superadmin/support"));
+const SuperAdminSupportDetailPage = lazyPage(() => import("./pages/superadmin/support-detail"));
+const PackageManagementPage = lazyPage(() => import("./pages/superadmin/packagemanagement"));
+const PackageDetailPage = lazyPage(() => import("./pages/superadmin/package-detail"));
+const PackageEditPage = lazyPage(() => import("./pages/superadmin/package-edit"));
+const PackageCreatePage = lazyPage(() => import("./pages/superadmin/package-create"));
+const ThemeManagementPage = lazyPage(() => import("./pages/superadmin/thememanagement"));
+const ThemeCreatePage = lazyPage(() => import("./pages/superadmin/theme-create"));
+const ThemeDetailPage = lazyPage(() => import("./pages/superadmin/theme-detail"));
+const ThemeEditPage = lazyPage(() => import("./pages/superadmin/theme-edit"));
+const InvoiceManagementPage = lazyPage(() => import("./pages/superadmin/invoice"));
+const SuperAdminSuperadminsPage = lazyPage(() => import("./pages/superadmin/superadmins"));
+const SuperAdminSuperadminDetailPage = lazyPage(() => import("./pages/superadmin/superadmin-components/superadmin-detail"));
+const SuperAdminProfilePage = lazyPage(() => import("./pages/superadmin/profile"));
+const PrivacyPolicyPage = lazyPage(() => import("./pages/privacy-policy"));
+const CreatePrivacyPolicyPage = lazyPage(() => import("./pages/privacy-policy/create"));
+const EditPrivacyPolicyPage = lazyPage(() => import("./pages/privacy-policy/edit"));
+const TermsConditionsPage = lazyPage(() => import("./pages/terms-conditions"));
+const CreateTermsConditionsPage = lazyPage(() => import("./pages/terms-conditions/create"));
+const EditTermsConditionsPage = lazyPage(() => import("./pages/terms-conditions/edit"));
+const RefundPolicyPage = lazyPage(() => import("./pages/refund-policy"));
+const DomainFinderPage = lazyPage(() => import("./pages/domain-finder"));
+const CreateRefundPolicyPage = lazyPage(() => import("./pages/refund-policy/create"));
+const EditRefundPolicyPage = lazyPage(() => import("./pages/refund-policy/edit"));
+const SteadfastPage = lazyPage(() => import("./pages/steadfast"));
+const PathaoPage = lazyPage(() => import("./pages/pathao"));
+const RedXPage = lazyPage(() => import("./pages/redx"));
+const UpgradePlanPage = lazyPage(() => import("./pages/upgrade-plan"));
+const NotificationsPage = lazyPage(() => import("./pages/notifications"));
+const StatisticsPage = lazyPage(() => import("./pages/statistics"));
+const ConnectedAppsPage = lazyPage(() => import("./pages/connected-apps"));
+const BannersOffersPage = lazyPage(() => import("./pages/marketing/banners-offers"));
+const MediaPage = lazyPage(() => import("./pages/media"));
+const TopProductsPage = lazyPage(() => import("./pages/top-products"));
+const TopProductsCreatePage = lazyPage(() => import("./pages/top-products/create"));
+const TopProductsEditPage = lazyPage(() => import("./pages/top-products/_id/edit"));
+const RecurringInvoicesPage = lazyPage(() => import("./pages/invoices/recurring"));
+const ResellerDashboardPage = lazyPage(() => import("./pages/reseller"));
+const ResellerProfilePage = lazyPage(() => import("./pages/reseller/profile"));
+const ResellersListPage = lazyPage(() => import("./pages/resellers-list"));
+const ResellerDetailPage = lazyPage(() => import("./pages/resellers-list/detail"));
 
 const RoleBasedDashboard = () => {
   const user = useSelector((state) => state.auth.user);
