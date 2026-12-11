@@ -205,15 +205,15 @@ function OrderTrackingContent() {
   const statusConfig = order ? getStatusConfig(order.status, d) : null;
 
   return (
-    <div className="min-h-screen bg-gray-50/50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F4F6F9] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Header Section */}
         <ScrollAnimation>
           <div className="text-center space-y-3 mb-8">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-black text-[#0F2C59] tracking-tight">
               {d?.title || "অর্ডার ট্র্যাকিং"}
             </h1>
-            <p className="text-gray-600 max-w-lg mx-auto text-sm md:text-base font-medium">
+            <p className="text-slate-600 max-w-lg mx-auto text-sm md:text-base font-medium">
               {d?.subtitle || "আপনার অর্ডারের বর্তমান অবস্থা জানতে ট্র্যাকিং আইডি ব্যবহার করুন"}
             </p>
           </div>
@@ -221,27 +221,27 @@ function OrderTrackingContent() {
 
         {/* Search Card */}
         <ScrollAnimation delay={0.1}>
-          <div className="bg-white rounded-2xl shadow-md p-2 sm:p-2.5 border border-gray-100">
+          <div className="bg-white rounded-2xl shadow-premium p-2 sm:p-2.5 border border-slate-200/80">
             <form
               onSubmit={handleSubmit}
               className="flex flex-col sm:flex-row gap-2"
             >
               <div className="relative flex-grow">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <FiSearch className="h-4 w-4 text-gray-400" />
+                  <FiSearch className="h-4 w-4 text-slate-400" />
                 </div>
                 <input
                   type="text"
                   value={trackingId}
                   onChange={(e) => setTrackingId(e.target.value)}
                   placeholder={d?.placeholder || "আপনার ট্র্যাকিং আইডি লিখুন (যেমন: TRK-123456)"}
-                  className="block w-full pl-10 pr-4 py-3 bg-gray-50 border-0 rounded-xl text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-black/5 focus:bg-white transition-all duration-200 text-sm font-medium"
+                  className="block w-full pl-10 pr-4 py-3 bg-[#F4F6F9] border border-slate-200 rounded-xl text-[#1A202C] placeholder:text-slate-400 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 focus:bg-white outline-none transition-all duration-200 text-sm font-medium"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading || !trackingId.trim()}
-                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl text-white bg-black hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-md shadow-black/10 min-w-[120px]"
+                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl text-white bg-[#0F2C59] hover:bg-[#0A1E3C] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0F2C59] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-brand min-w-[120px]"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">

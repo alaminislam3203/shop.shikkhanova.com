@@ -7,7 +7,7 @@ const Dashboardlayout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#F4F6F9]">
       <div className="max-w-7xl mx-auto px-5 py-6 md:py-8">
         {/* <div className="md:hidden mb-4">
           <MobileTabs />

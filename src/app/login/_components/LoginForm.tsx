@@ -10,11 +10,17 @@ import { useLanguage } from '@/context/LanguageContext';
 import toast from 'react-hot-toast';
 
 const Input = styled.input`
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   width: 100%;
   background-color: transparent;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  &:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14);
+  }
 `;
 
 function LoginFormInner() {
@@ -65,16 +71,16 @@ function LoginFormInner() {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[#F4F6F9]">
       <div className="max-w-7xl mx-auto px-5 py-10">
-        <div className="max-w-[500px] mx-auto rounded-2xl bg-white shadow-xl border border-gray-100 overflow-hidden">
+        <div className="max-w-[500px] mx-auto rounded-2xl bg-white shadow-premium border border-slate-200/80 overflow-hidden">
           <div className="px-6 pt-6 text-center">
             <div className="inline-block mb-3">
-              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-primary">
+              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-brand-gradient shadow-sm">
                 {l?.welcome}
               </span>
             </div>
-            <h2 className="text-3xl font-black text-primary">{l?.heading}</h2>
+            <h2 className="text-3xl font-black text-[#0F2C59]">{l?.heading}</h2>
             {callBackURL && (
               <p className="text-sm text-gray-600 mt-2">
                 {l?.redirectNote} {callBackURL}
@@ -127,7 +133,7 @@ function LoginFormInner() {
               </div>
 
               <button
-                className="bg-primary p-2.5 rounded text-white w-full hover:bg-primary/90 disabled:opacity-50 font-semibold"
+                className="bg-[#0F2C59] p-3 rounded-xl text-white w-full hover:bg-[#0A1E3C] disabled:opacity-50 font-semibold shadow-brand transition-all"
                 type="submit"
                 disabled={!canSubmit}
               >
@@ -135,9 +141,9 @@ function LoginFormInner() {
               </button>
             </form>
 
-            <div className="flex items-center justify-center gap-2 mt-4">
-              <p>{l?.noAccount}</p>
-              <Link href="/register" className="text-primary font-semibold">
+            <div className="flex items-center justify-center gap-2 mt-4 text-sm">
+              <p className="text-slate-600">{l?.noAccount}</p>
+              <Link href="/register" className="text-[#C8102E] hover:text-[#A50D26] font-semibold">
                 {l?.register}
               </Link>
             </div>

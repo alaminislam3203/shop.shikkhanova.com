@@ -212,10 +212,10 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
   return (
     <Link
       href={getProductSlug() ? `/products/${getProductSlug()}` : '#'}
-      className="group/product relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+      className="group/product relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-premium hover:border-[#0F2C59]/25"
     >
       {/* Image */}
-      <div className="relative overflow-hidden rounded-t-2xl bg-gray-50">
+      <div className="relative overflow-hidden rounded-t-2xl bg-[#F4F6F9]">
         {imgSrc ? (
           <Image
             src={imgSrc}
@@ -226,45 +226,45 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
           />
         ) : (
           <div
-            className="aspect-[7/5] bg-gray-200 flex items-center justify-center text-gray-400 text-sm"
+            className="aspect-[7/5] bg-slate-100 flex items-center justify-center text-slate-400 text-sm"
             aria-hidden
           >
             {dict.productCard?.noImage || 'No image'}
           </div>
         )}
         {calculateDiscountPercentage() > 0 && (
-          <div className="absolute top-3 left-3 rounded-full bg-primary/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm">
+          <div className="absolute top-3 left-3 rounded-full bg-[#C8102E] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
             {dict.productCard?.save || 'save'} {calculateDiscountPercentage()}%
           </div>
         )}
         <button
           onClick={handleAddProduct}
-          className="absolute top-3 right-3 inline-flex items-center justify-center rounded-full border border-gray-100 bg-white p-1.5 text-gray-700 shadow-sm transition-colors duration-150 hover:bg-primary hover:text-white"
+          className="absolute top-3 right-3 inline-flex items-center justify-center rounded-full border border-slate-200 bg-white p-1.5 text-[#0F2C59] shadow-sm transition-colors duration-150 hover:bg-[#0F2C59] hover:text-white hover:border-[#0F2C59]"
         >
           <IoCartOutline size={18} />
         </button>
       </div>
       <div className="flex flex-1 flex-col gap-2 px-3.5 pb-3.5 pt-3">
-        <h2 className="text-sm sm:text-[15px] font-semibold text-gray-900 line-clamp-2 min-h-[2.5rem]">
+        <h2 className="text-sm sm:text-[15px] font-bold text-[#1A202C] group-hover/product:text-[#0F2C59] transition-colors line-clamp-2 min-h-[2.5rem]">
           {product?.title || product?.name}
         </h2>
-        <p className="text-[11px] sm:text-xs text-gray-500 line-clamp-2 min-h-[2rem]">
+        <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-2 min-h-[2rem]">
           {productDescription || ''}
         </p>
         <div className="mt-auto flex items-end justify-between gap-2">
           <div
-            className={`flex items-center gap-1 text-primary overflow-hidden transition-all duration-200 ${
+            className={`flex items-center gap-1 text-[#0F2C59] overflow-hidden transition-all duration-200 ${
               isBuyHovered ? 'w-0 opacity-0' : 'w-auto opacity-100'
             }`}
           >
             <span className="text-[22px] sm:text-[26px] leading-none">
               <TbCurrencyTaka />
             </span>
-            <span className="text-lg sm:text-xl font-bold leading-none whitespace-nowrap">
+            <span className="text-lg sm:text-xl font-extrabold leading-none whitespace-nowrap">
               {formatteeNumber(getFinalPrice())}
             </span>
             {getOriginalPrice() > 0 && (
-              <span className="ml-1 flex items-center gap-0.5 text-[11px] sm:text-[12px] text-gray-500 whitespace-nowrap">
+              <span className="ml-1 flex items-center gap-0.5 text-[11px] sm:text-[12px] text-slate-400 whitespace-nowrap">
                 <TbCurrencyTaka size={13} />
                 <span className="line-through">
                   {formatteeNumber(getOriginalPrice())}
@@ -277,10 +277,10 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
             onClick={handleBuyNow}
             onMouseEnter={() => setIsBuyHovered(true)}
             onMouseLeave={() => setIsBuyHovered(false)}
-            className={`inline-flex items-center justify-center rounded-xs border border-primary py-1.5 text-[10px] sm:text-xs font-medium transition-all duration-200 uppercase ${
+            className={`inline-flex items-center justify-center rounded-lg border py-1.5 text-[10px] sm:text-xs font-semibold transition-all duration-200 uppercase ${
               isBuyHovered
-                ? 'w-full bg-primary text-white px-3'
-                : 'px-3 text-primary hover:bg-primary hover:text-white'
+                ? 'w-full bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-sm'
+                : 'px-3 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white'
             }`}
           >
             <span>

@@ -68,7 +68,7 @@ export default function RootLayout({
           />
         </head>
         <body
-          className={`${hindSiliguriFonts.variable} font-hindSiliguri antialiased bg-white text-black`}
+          className={`${hindSiliguriFonts.variable} font-hindSiliguri antialiased bg-[#F4F6F9] text-[#1A202C] selection:bg-[#0F2C59] selection:text-white`}
         >
           <LanguageProvider>
             <AuthProvider>

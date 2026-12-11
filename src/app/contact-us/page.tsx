@@ -148,13 +148,13 @@ const ContactUs = () => {
     {
       icon: FiPhone,
       title: d?.phoneTitle || 'ফোন',
-      content: companyInfo?.phone || '(+৮৮) ০১৩১৩৩৩৪২৭৯',
+      content: companyInfo?.phone || '০১৭১২৫৯২৫১৯',
       description: d?.phoneDesc || 'শনিবার থেকে বৃহস্পতিবার, সকাল ৯টা–সন্ধ্যা ৬টা',
     },
     {
       icon: FiMapPin,
       title: d?.addressTitle || 'ঠিকানা',
-      content: companyInfo?.branchLocation || 'সাতমাথা রোড, কামালকাছনা , রংপুর।',
+      content: companyInfo?.branchLocation || 'জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী।',
       description: d?.addressDesc || 'শোরুম এবং অফিস',
     },
     {
@@ -163,7 +163,7 @@ const ContactUs = () => {
       content: d?.whatsappContent || 'চ্যাট করুন',
       description: d?.whatsappDesc || 'তাৎক্ষণিক কথোপকথন',
       href: (() => {
-        const raw = (companyInfo?.phone || '+8801313334279').replace(/[^\d]/g, '');
+        const raw = (companyInfo?.phone || '01712592519').replace(/[^\d]/g, '');
         return `https://wa.me/88${raw}`;
       })(),
     },
@@ -172,20 +172,20 @@ const ContactUs = () => {
   return (
     <div
       ref={containerRef}
-      className="min-h-screen relative bg-white overflow-hidden"
+      className="min-h-screen relative bg-[#F4F6F9] overflow-hidden"
     >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-5 py-12 sm:py-16 md:py-24">
         {/* Header Section */}
         <div className="text-center mb-16 md:mb-20 animate-fade-in">
           <div className="inline-block mb-6">
-            <span className="text-xs font-bold tracking-widest text-primary px-4 py-2 rounded-full border border-primary/20 bg-primary/5">
+            <span className="text-xs font-bold tracking-widest text-[#0d6efd] px-4 py-2 rounded-full border border-[#0d6efd]/25 bg-[#0d6efd]/10">
               {d?.badge || 'আমাদের সাথে যোগাযোগ'}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black mb-6 leading-tight text-gray-900">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black mb-6 leading-tight text-[#0F2C59]">
             {d?.heading || 'চলুন কথা বলি'}
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
             {d?.subheading || 'আমাদের পণ্য বা সেবাসমূহ নিয়ে কোনো প্রশ্ন থাকলে নির্দ্বিধায় বার্তা দিন। আমরা দ্রুত উত্তর দেওয়ার চেষ্টা করি।'}
           </p>
         </div>
@@ -195,27 +195,27 @@ const ContactUs = () => {
             const IconComponent = item.icon;
             return (
               <ScrollAnimation key={index} delay={index * 0.1}>
-                <div className="group relative bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
-                  <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <div className="group relative bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-premium hover:-translate-y-1 transition-all duration-300 h-full">
+                  <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity text-[#0F2C59]">
                     <IconComponent size={80} />
                   </div>
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-white bg-black group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-black/20">
+                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-white bg-brand-gradient group-hover:scale-110 transition-transform duration-300 shadow-brand">
                     <IconComponent size={24} />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                  <h3 className="text-xl font-bold text-[#0F2C59] mb-3">{item.title}</h3>
                   {'href' in item && item.href ? (
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block text-base font-semibold text-gray-700 mb-2 hover:text-black transition-colors"
+                      className="inline-block text-base font-semibold text-slate-700 mb-2 hover:text-[#C8102E] transition-colors"
                     >
                       {item.content}
                     </a>
                   ) : (
-                    <p className="text-base font-semibold text-gray-700 mb-2">{item.content}</p>
+                    <p className="text-base font-semibold text-slate-700 mb-2">{item.content}</p>
                   )}
-                  <p className="text-sm text-gray-500 leading-relaxed">{item.description}</p>
+                  <p className="text-sm text-slate-500 leading-relaxed">{item.description}</p>
                 </div>
               </ScrollAnimation>
             );
@@ -230,7 +230,7 @@ const ContactUs = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">
                     {d?.nameLabel || 'পূর্ণ নাম'}
                   </label>
                   <input
@@ -242,7 +242,7 @@ const ContactUs = () => {
                     onFocus={() => setFocusedField('name')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-black focus:ring-0 transition-all duration-200 bg-gray-50/50 focus:bg-white"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
                     placeholder={d?.namePlaceholder || 'আপনার নাম'}
                   />
                 </div>
@@ -261,14 +261,14 @@ const ContactUs = () => {
                     onFocus={() => setFocusedField('email')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-black focus:ring-0 transition-all duration-200 bg-gray-50/50 focus:bg-white"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
                     placeholder={d?.emailPlaceholder || 'এখানে আপনার জিমেইল লিখুন....'}
                   />
                 </div>
 
                 {/* Subject Field */}
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="subject" className="block text-sm font-medium text-slate-700 mb-2">
                     {d?.subjectLabel || 'বিষয়'}
                   </label>
                   <input
@@ -280,14 +280,14 @@ const ContactUs = () => {
                     onFocus={() => setFocusedField('subject')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-black focus:ring-0 transition-all duration-200 bg-gray-50/50 focus:bg-white"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white"
                     placeholder={d?.subjectPlaceholder || 'কোন বিষয়ে...?'}
                   />
                 </div>
 
                 {/* Reason Field */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-4">
+                  <label className="block text-sm font-medium text-slate-700 mb-4">
                     {d?.reasonLabel || 'যোগাযোগের কারণ'}
                   </label>
                   <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
@@ -298,27 +298,27 @@ const ContactUs = () => {
                           key={reason.id}
                           onClick={() => setFormData(prev => ({ ...prev, reason: reason.id }))}
                           className={`relative cursor-pointer p-4 rounded-xl border transition-all duration-300 flex flex-col gap-3 group ${isSelected
-                              ? 'border-black bg-black text-white shadow-lg scale-[1.02] ring-1 ring-black'
-                              : 'border-gray-100 bg-white hover:border-gray-300 hover:shadow-md text-gray-600 hover:bg-gray-50'
+                              ? 'border-[#0F2C59] bg-brand-gradient text-white shadow-brand scale-[1.02] ring-1 ring-[#0F2C59]'
+                              : 'border-slate-200 bg-white hover:border-[#0d6efd]/40 hover:shadow-md text-slate-600 hover:bg-slate-50/70'
                             }`}
                         >
                           <div
                             className={`p-2.5 rounded-lg w-fit transition-colors duration-300 ${isSelected
                                 ? 'bg-white/15 text-white'
-                                : 'bg-gray-100 text-gray-600 group-hover:bg-white group-hover:shadow-sm'
+                                : 'bg-brand-50 text-[#0F2C59] group-hover:bg-white group-hover:shadow-sm'
                               }`}
                           >
                             <reason.icon size={20} />
                           </div>
                           <div>
                             <h4
-                              className={`font-semibold text-sm mb-1 transition-colors duration-300 ${isSelected ? 'text-white' : 'text-gray-900'
+                              className={`font-semibold text-sm mb-1 transition-colors duration-300 ${isSelected ? 'text-white' : 'text-[#0F2C59]'
                                 }`}
                             >
                               {reason.label}
                             </h4>
                             <p
-                              className={`text-xs transition-colors duration-300 ${isSelected ? 'text-gray-300' : 'text-gray-500'
+                              className={`text-xs transition-colors duration-300 ${isSelected ? 'text-blue-100' : 'text-slate-500'
                                 }`}
                             >
                               {reason.description}
@@ -337,7 +337,7 @@ const ContactUs = () => {
 
                 {/* Message Field */}
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">
                     {d?.messageLabel || 'বার্তা'}
                   </label>
                   <textarea
@@ -349,7 +349,7 @@ const ContactUs = () => {
                     onBlur={() => setFocusedField(null)}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-black focus:ring-0 transition-all duration-200 bg-gray-50/50 focus:bg-white resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0d6efd] focus:ring-2 focus:ring-[#0d6efd]/15 outline-none transition-all duration-200 bg-white resize-none"
                     placeholder={d?.messagePlaceholder || 'আরও বিস্তারিত লিখুন...'}
                   />
                 </div>
@@ -358,7 +358,7 @@ const ContactUs = () => {
                 <button
                   type="submit"
                   disabled={formStatus.type === 'loading'}
-                  className="w-full bg-black hover:bg-gray-800 text-white font-medium py-4 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-[#0F2C59] hover:bg-[#0A1E3C] text-white font-semibold py-4 rounded-xl shadow-brand transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {formStatus.type === 'loading' ? (
                     <>
@@ -399,7 +399,7 @@ const ContactUs = () => {
           {/* Info Section */}
           <div className="order-1 lg:order-2 h-full">
             <ScrollAnimation delay={0.2} className="h-full">
-              <div className="relative rounded-3xl p-8 sm:p-12 text-white shadow-2xl overflow-hidden h-full bg-black">
+              <div className="relative rounded-3xl p-8 sm:p-12 text-white shadow-brand overflow-hidden h-full bg-brand-gradient">
                 <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-white/5 blur-3xl" />
                 <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 rounded-full bg-white/5 blur-3xl" />
 

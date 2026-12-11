@@ -27,13 +27,13 @@ const BottomNav = () => {
 
   return (
     <>
-      <div className="md:hidden block sticky left-0 right-0 bottom-0 border-t border-gray-300 bg-white/95 backdrop-blur z-40">
+      <div className="md:hidden block sticky left-0 right-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_-6px_rgba(15,44,89,0.08)] z-40">
         <div className="w-full grid grid-cols-5 gap-1 items-center px-2">
           {/* Home */}
           <Link
             href="/"
             className={`${itemBase} ${
-              isActive("/") ? "text-primary" : "text-gray-700 hover:text-primary"
+              isActive("/") ? "text-[#0d6efd] font-semibold" : "text-slate-600 hover:text-[#C8102E]"
             }`}
           >
             <span className={iconBase}>
@@ -47,8 +47,8 @@ const BottomNav = () => {
             href="/flashSell"
             className={`${itemBase} ${
               isActive("/flashSell")
-                ? "text-primary"
-                : "text-gray-700 hover:text-primary"
+                ? "text-[#C8102E] font-semibold"
+                : "text-slate-600 hover:text-[#C8102E]"
             }`}
           >
             <span className={iconBase}>
@@ -62,8 +62,8 @@ const BottomNav = () => {
             href="/products"
             className={`${itemBase} ${
               isActive("/products")
-                ? "text-primary"
-                : "text-gray-700 hover:text-primary"
+                ? "text-[#0d6efd] font-semibold"
+                : "text-slate-600 hover:text-[#C8102E]"
             }`}
           >
             <span className={iconBase}>
@@ -77,8 +77,8 @@ const BottomNav = () => {
             href="/order-tracking"
             className={`${itemBase} ${
               isActive("/order-tracking")
-                ? "text-primary"
-                : "text-gray-700 hover:text-primary"
+                ? "text-[#0d6efd] font-semibold"
+                : "text-slate-600 hover:text-[#C8102E]"
             }`}
           >
             <span className={iconBase}>
@@ -93,8 +93,8 @@ const BottomNav = () => {
             onClick={() => setAccountDrawerOpen(true)}
             className={`${itemBase} ${
               isActive("/my-account")
-                ? "text-primary font-bold"
-                : "text-gray-700 hover:text-primary"
+                ? "text-[#0d6efd] font-bold"
+                : "text-slate-600 hover:text-[#C8102E]"
             }`}
           >
             <span className={iconBase}>

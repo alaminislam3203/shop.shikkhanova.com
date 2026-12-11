@@ -68,14 +68,14 @@ const Menu = () => {
           href={`/my-account/${item.link}`}
           key={item.id}
           className={cn(
-            "flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer hover:bg-gray-100 hover:text-primary",
-            path === item.link ? "bg-gray-100 text-primary shadow-sm" : "text-gray-700"
+            "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer hover:bg-brand-50 hover:text-[#0F2C59]",
+            path === item.link ? "bg-[#0F2C59] text-white shadow-brand font-semibold hover:bg-[#0F2C59] hover:text-white" : "text-slate-700"
           )}
         >
           <div>{item.icon}</div>
           <div className="flex-1">{item.name}</div>
           {item.badge && (
-            <span className="text-[9px] font-bold bg-amber-100 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded-full leading-tight tracking-wide">
+            <span className="text-[9px] font-bold bg-[#C8102E]/10 text-[#C8102E] border border-[#C8102E]/20 px-1.5 py-0.5 rounded-full leading-tight tracking-wide">
               {item.badge}
             </span>
           )}

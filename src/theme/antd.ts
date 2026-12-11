@@ -2,8 +2,9 @@ import { ThemeConfig } from "antd";
 
 const theme: ThemeConfig = {
   token: {
-    colorPrimary: "#000000",
-    borderRadius: 3,
+    colorPrimary: "#0F2C59",
+    colorLink: "#0d6efd",
+    borderRadius: 8,
     fontFamily: "var(--font-hindSiliguri)",
   },
   components: {
@@ -12,11 +13,11 @@ const theme: ThemeConfig = {
       headerBg: "#fff",
     },
     Checkbox: {
-      colorBorder: "gray",
+      colorBorder: "#cbd5e1",
     },
     Rate: {
       starSize: 13,
-      starColor: "#404040",
+      starColor: "#F59E0B",
     },
   },
 };

@@ -16,18 +16,18 @@
 }
 
 .btn-primary {
-  background-color: #000000;
+  background-color: #0F2C59;
   color: #ffffff;
 }
 .btn-primary:hover {
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: #0A1E3C;
 }
 
 /* SUBMIT BUTTON */
 .btn-submit,
 button[type="submit"],
 .submit-btn {
-  background-color: #000000;
+  background-color: #0F2C59;
   color: #ffffff;
   padding: 12px 16px;
   border-radius: 8px;
@@ -44,13 +44,13 @@ button[type="submit"],
 .btn-submit:hover,
 button[type="submit"]:hover,
 .submit-btn:hover {
-  background-color: rgba(0, 0, 0, 0.85);
+  background-color: #0A1E3C;
 }
 
 /* CANCEL BUTTON */
 .btn-cancel,
 .cancel-btn {
-  background-color: #dc2626;
+  background-color: #C8102E;
   color: #ffffff;
   padding: 12px 16px;
   border-radius: 8px;
@@ -66,7 +66,7 @@ button[type="submit"]:hover,
 }
 .btn-cancel:hover,
 .cancel-btn:hover {
-  background-color: #b91c1c;
+  background-color: #A50D26;
 }
 
 .input {

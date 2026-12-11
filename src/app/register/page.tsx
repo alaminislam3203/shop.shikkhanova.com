@@ -16,9 +16,9 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 
 const Input = styled.input`
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   width: 100%;
   background-color: transparent;
   outline: none;
@@ -26,8 +26,8 @@ const Input = styled.input`
     border-color 0.2s ease,
     box-shadow 0.2s ease;
   &:focus {
-    border-color: #000000;
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14);
   }
 `;
 
@@ -108,18 +108,18 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen relative bg-gradient-to-br from-white to-primary/5">
+    <div className="min-h-screen relative bg-[#F4F6F9]">
       <div className="px-5 py-8 min-h-screen flex items-center justify-center">
-        <div className="w-[500px] mx-auto rounded-2xl bg-white shadow-md border border-gray-100 overflow-hidden">
+        <div className="w-[500px] mx-auto rounded-2xl bg-white shadow-premium border border-slate-200/80 overflow-hidden">
 
           {/* Header */}
           <div className="px-6 pt-6 text-center">
             <div className="inline-block mb-3">
-              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-primary">
+              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-brand-gradient shadow-sm">
                 {r?.badge}
               </span>
             </div>
-            <h2 className="text-3xl font-black text-primary">{r?.heading}</h2>
+            <h2 className="text-3xl font-black text-[#0F2C59]">{r?.heading}</h2>
           </div>
 
           {/* Form body */}
@@ -215,7 +215,7 @@ export default function RegisterPage() {
               </div>
 
               <button
-                className="bg-primary p-2.5 rounded text-white w-full hover:bg-primary/90 disabled:opacity-50 font-semibold"
+                className="bg-[#0F2C59] p-3 rounded-xl text-white w-full hover:bg-[#0A1E3C] disabled:opacity-50 font-semibold shadow-brand transition-all"
                 type="submit"
                 disabled={!canSubmit}
               >
@@ -225,17 +225,17 @@ export default function RegisterPage() {
 
             {/* Divider */}
             <div className="flex items-center gap-3 my-4">
-              <div className="flex-1 h-px bg-gray-200" />
-              <span className="text-xs text-gray-500">{r?.orDivider}</span>
-              <div className="flex-1 h-px bg-gray-200" />
+              <div className="flex-1 h-px bg-slate-200" />
+              <span className="text-xs text-slate-500">{r?.orDivider}</span>
+              <div className="flex-1 h-px bg-slate-200" />
             </div>
 
             {/* Login link */}
-            <div className="flex items-center justify-center gap-2 mt-4">
-              <p>{r?.hasAccount}</p>
+            <div className="flex items-center justify-center gap-2 mt-4 text-sm">
+              <p className="text-slate-600">{r?.hasAccount}</p>
               <Link
                 href={`/login?callbackUrl=${encodeURIComponent(pathname || '/')}`}
-                className="text-primary font-semibold"
+                className="text-[#C8102E] hover:text-[#A50D26] font-semibold"
               >
                 {r?.login}
               </Link>

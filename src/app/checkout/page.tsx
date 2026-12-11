@@ -548,12 +548,12 @@ const CheckoutContent = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
+    <div className="min-h-screen bg-[#F4F6F9]">
       <section className="max-w-7xl mx-auto px-3 sm:px-5 py-6">
-        <div className="flex flex-col gap-3 border-b border-gray-200 pb-4 mb-5">
+        <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 mb-5">
           <div className="flex items-center gap-3">
             {companyLogo && (
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary border border-gray-100 overflow-hidden shadow-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F2C59] border border-slate-200 overflow-hidden shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={companyLogo}
@@ -563,10 +563,10 @@ const CheckoutContent = () => {
               </div>
             )}
             <div className="flex flex-col">
-              <p className="text-[10px] font-bold tracking-widest text-primary uppercase leading-tight">
+              <p className="text-[10px] font-bold tracking-widest text-[#0d6efd] uppercase leading-tight">
                 {d?.checkout || "Checkout"}
               </p>
-              <h1 className="text-lg font-bold text-gray-900 leading-tight">
+              <h1 className="text-lg font-extrabold text-[#0F2C59] leading-tight">
                 {d?.completeOrder || "অর্ডার সম্পূর্ণ করুন"}
               </h1>
             </div>

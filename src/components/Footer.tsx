@@ -81,9 +81,9 @@ const Footer = () => {
   }, [companyId]);
 
   const companyName = companyInfo?.companyName || 'Shikkha Nova Shop';
-  const branchLocation = companyInfo?.branchLocation || 'Bangladesh';
-  const phone = companyInfo?.phone || '';
-  const email = companyInfo?.email || 'shikkhanova@gmail.com';
+  const branchLocation = companyInfo?.branchLocation || 'জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী';
+  const phone = companyInfo?.phone || '01712592519';
+  const email = companyInfo?.email || 'robiulnil101@gmail.com';
 
   const fallbackCategories = [
     { name: 'Books & Guides', slug: 'books-and-guides' },
@@ -108,10 +108,10 @@ const Footer = () => {
 
   if (isLoading) {
     return (
-      <footer className="bg-black">
+      <footer className="bg-gradient-to-b from-slate-50 via-white to-slate-50 border-t border-slate-200 mt-10">
         <div className="max-w-7xl mx-auto py-16 px-5 flex items-center justify-center">
           <div
-            className="w-7 h-7 border-2 border-gray-500/30 border-t-white rounded-full animate-spin"
+            className="w-7 h-7 border-2 border-slate-300 border-t-[#0F2C59] rounded-full animate-spin"
             role="status"
             aria-label="Loading"
           />
@@ -121,22 +121,28 @@ const Footer = () => {
   }
 
   return (
-    <footer className="bg-black mt-10">
-      <div className="max-w-7xl mx-auto py-16 px-5 flex min-[910px]:flex-row flex-col gap-5">
+    <footer className="bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-700 border-t border-slate-200 mt-12 relative overflow-hidden">
+      {/* Subtle Shikkha Nova Dot Grid Overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{ backgroundImage: 'radial-gradient(#0F2C59 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+      />
+
+      <div className="relative max-w-7xl mx-auto py-14 px-5 flex min-[910px]:flex-row flex-col gap-8">
 
         {/* Brand column */}
         <div className="flex flex-col gap-3 min-[910px]:flex-[0_0_30%]">
-          <p className="text-[#ffffffe6]">
-            <strong>{companyName}</strong>
+          <p className="text-[#0F2C59] text-base font-medium leading-relaxed">
+            <strong className="text-[#0F2C59] font-extrabold text-lg">{companyName}</strong>
             {companyName ? ' – ' : ''}
-            {f?.tagline}
+            <span className="text-slate-600 text-sm">{f?.tagline}</span>
           </p>
-          <p className="text-[#ffffffe6]">{branchLocation}</p>
-          <p className="text-[#ffffffe6]">{phone}</p>
-          <div className="flex gap-2 text-white">
+          <p className="text-slate-600 text-sm">{branchLocation}</p>
+          <p className="text-[#0F2C59] font-semibold text-sm">{phone}</p>
+          <div className="flex gap-2 mt-1">
             <Link
               href={`mailto:${email}`}
-              className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#0F2C59] hover:text-white hover:border-[#0F2C59] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <MdOutlineEmail />
             </Link>
@@ -144,7 +150,7 @@ const Footer = () => {
               href="https://www.facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#0d6efd] hover:text-white hover:border-[#0d6efd] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaFacebookF />
             </Link>
@@ -152,15 +158,15 @@ const Footer = () => {
               href="https://www.youtube.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#C8102E] hover:text-white hover:border-[#C8102E] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaYoutube />
             </Link>
             <Link
-              href="https://api.whatsapp.com/send/?phone=8801313334279&text&type=phone_number&app_absent=0"
+              href="https://api.whatsapp.com/send/?phone=8801712592519&text&type=phone_number&app_absent=0"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-emerald-600 hover:text-white hover:border-emerald-600 shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaWhatsapp />
             </Link>
@@ -168,7 +174,7 @@ const Footer = () => {
               href="https://x.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"
+              className="border border-slate-200 bg-white text-slate-600 rounded-xl p-2.5 text-lg hover:bg-[#0F2C59] hover:text-white hover:border-[#0F2C59] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
             >
               <FaXTwitter />
             </Link>
@@ -176,17 +182,17 @@ const Footer = () => {
         </div>
 
         {/* Links grid */}
-        <div className="grid grid-cols-[repeat(auto-fit,_minmax(140px,_1fr))] w-full gap-2">
+        <div className="grid grid-cols-[repeat(auto-fit,_minmax(140px,_1fr))] w-full gap-6">
 
           {/* Categories */}
-          <div className="flex flex-col gap-8">
-            <h2 className="text-white font-medium text-lg">{f?.categoriesTitle}</h2>
-            <ul className="text-[#ffffffe6] flex flex-col gap-1">
+          <div className="flex flex-col gap-4">
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.categoriesTitle}</h2>
+            <ul className="text-slate-600 text-sm flex flex-col gap-2">
               {visibleCategories.slice(0, 6).map(category => (
                 <Link
                   key={category.slug || category.name}
                   href={`/products?categories=${encodeURIComponent(category.name)}`}
-                  className="transition-all ease-linear duration-150 hover:text-white"
+                  className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
                 >
                   {category.name}
                 </Link>
@@ -195,54 +201,54 @@ const Footer = () => {
           </div>
 
           {/* Useful Links */}
-          <div className="flex flex-col gap-8">
-            <h2 className="text-white font-medium text-lg">{f?.usefulLinksTitle}</h2>
-            <ul className="text-[#ffffffe6] flex flex-col gap-1">
-              <Link href="/" className="transition-all ease-linear duration-150 hover:text-white">
+          <div className="flex flex-col gap-4">
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.usefulLinksTitle}</h2>
+            <ul className="text-slate-600 text-sm flex flex-col gap-2">
+              <Link href="/" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.home}
               </Link>
-              <Link href="/products" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/products" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.collection}
               </Link>
-              <Link href="/flashSell" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/flashSell" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.offer}
               </Link>
-              <Link href="/products" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/products" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.search}
               </Link>
             </ul>
           </div>
 
           {/* Help Center */}
-          <div className="flex flex-col gap-8">
-            <h2 className="text-white font-medium text-lg">{f?.helpCenterTitle}</h2>
-            <ul className="text-[#ffffffe6] flex flex-col gap-1">
-              <Link href="/my-account/dashboard" className="transition-all ease-linear duration-150 hover:text-white">
+          <div className="flex flex-col gap-4">
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.helpCenterTitle}</h2>
+            <ul className="text-slate-600 text-sm flex flex-col gap-2">
+              <Link href="/my-account/dashboard" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.myAccount}
               </Link>
-              <Link href="/my-account/orders" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/my-account/orders" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.myOrders}
               </Link>
-              <Link href="/contact-us" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/contact-us" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.contactUs}
               </Link>
-              <Link href="/reseller" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/reseller" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.reseller || "Reseller"}
               </Link>
             </ul>
           </div>
 
           {/* Legal */}
-          <div className="flex flex-col gap-8">
-            <h2 className="text-white font-medium text-lg">{f?.legalTitle}</h2>
-            <ul className="text-[#ffffffe6] flex flex-col gap-1">
-              <Link href="/terms" className="transition-all ease-linear duration-150 hover:text-white">
+          <div className="flex flex-col gap-4">
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.legalTitle}</h2>
+            <ul className="text-slate-600 text-sm flex flex-col gap-2">
+              <Link href="/terms" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.terms}
               </Link>
-              <Link href="/privacy-policy" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/privacy-policy" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.privacyPolicy}
               </Link>
-              <Link href="/refund-and-return-policy" className="transition-all ease-linear duration-150 hover:text-white">
+              <Link href="/refund-and-return-policy" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
                 {f?.refundPolicy}
               </Link>
             </ul>
@@ -252,9 +258,9 @@ const Footer = () => {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-gray-700">
+      <div className="relative border-t border-slate-200 bg-white/80">
         <div className="max-w-7xl mx-auto px-5 sm:py-4 py-3 flex items-center justify-between gap-2 min-[700px]:flex-row flex-col">
-          <p className="text-[#ffffffe6] text-[15px]">{copyrightText}</p>
+          <p className="text-slate-600 text-sm font-medium">{copyrightText}</p>
           <Image
             src={PaymentGateway}
             alt="PaymentGateway"

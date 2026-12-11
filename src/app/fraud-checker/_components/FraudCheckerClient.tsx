@@ -126,12 +126,12 @@ const FraudCheckerClient = () => {
         </div>
 
         {/* Form */}
-        <div className="bg-white rounded-2xl shadow-[0_18px_45px_rgba(0,0,0,0.08)] border border-gray-200 p-5 sm:p-6 space-y-4">
+        <div className="bg-white rounded-2xl shadow-premium border border-slate-200/80 p-5 sm:p-6 space-y-4">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <label className="block text-sm font-medium text-slate-800">{fc?.mobileLabel}</label>
-              <div className="flex items-center gap-3 px-3 py-3 rounded-full border border-gray-300 bg-gray-100">
-                <FiPhone className="text-slate-400 text-xl" />
+              <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-[#F4F6F9] focus-within:border-[#0d6efd] focus-within:bg-white transition-all">
+                <FiPhone className="text-[#0F2C59] text-xl" />
                 <input
                   type="tel"
                   value={mobile}
@@ -143,7 +143,7 @@ const FraudCheckerClient = () => {
             </div>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center px-6 py-3 rounded-full text-sm sm:text-base font-semibold text-white bg-black hover:bg-gray-800 shadow-md shadow-gray-300/50 transition-all duration-150"
+              className="w-full inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm sm:text-base font-semibold text-white bg-[#0F2C59] hover:bg-[#0A1E3C] shadow-brand transition-all duration-150"
             >
               {fc?.checkBtn}
             </button>

@@ -30,8 +30,8 @@ const CartDrawer: React.FC = () => {
         onClick={handleClick}
         className="md:py-0 py-3 md:flex-none flex md:items-start items-center md:justify-normal justify-center group transition-all duration-150 ease-linear cursor-pointer"
       >
-        <Badge count={badgeCount} size="small">
-          <div className="text-white group-hover:text-black/80 transition-all duration-150 ease-linear text-[34px] sm:text-[32px] md:text-[26px] lg:text-[28px]">
+        <Badge count={badgeCount} size="small" color="#C8102E">
+          <div className="text-[#0F2C59] group-hover:text-[#0d6efd] transition-all duration-150 ease-linear text-[28px] sm:text-[28px] md:text-[25px] lg:text-[27px]">
             <IoCartOutline />
           </div>
         </Badge>
@@ -39,7 +39,7 @@ const CartDrawer: React.FC = () => {
       <Drawer
         closable
         destroyOnClose
-        title={<p>{d?.title || "Shopping Cart"}</p>}
+        title={<p className="font-bold text-[#0F2C59]">{d?.title || "Shopping Cart"}</p>}
         placement="right"
         open={open}
         onClose={() => setOpen(false)}
@@ -57,16 +57,22 @@ const CartDrawer: React.FC = () => {
           <div className=" flex gap-4 items-center justify-between py-4">
             <Link
               href="/view-cart"
-              className=" flex-1 text-black border-primary border text-center py-2 rounded-3xl hover:text-white hover:bg-primary transition-all duration-200 ease-linear"
+              onClick={() => setOpen(false)}
+              className=" flex-1 text-[#0F2C59] border-[#0F2C59] border text-center py-2.5 rounded-xl font-semibold hover:text-white hover:bg-[#0F2C59] transition-all duration-200 ease-linear"
             >
               {d?.viewCart || "View cart"}
             </Link>
             <button
-              onClick={() =>
-                items.length > 0 ? router.push("/checkout") : toast(d?.cartEmpty || "Your cart is empty!")
-              }
+              onClick={() => {
+                if (items.length > 0) {
+                  setOpen(false);
+                  router.push("/checkout");
+                } else {
+                  toast(d?.cartEmpty || "Your cart is empty!");
+                }
+              }}
               className={cn(
-                "flex-1 bg-primary text-white border-primary border text-center py-2 rounded-3xl cursor-pointer hover:text-black hover:bg-transparent transition-all duration-200 ease-linear"
+                "flex-1 bg-[#C8102E] text-white border-[#C8102E] border text-center py-2.5 rounded-xl font-semibold cursor-pointer hover:bg-[#A50D26] hover:border-[#A50D26] shadow-sm transition-all duration-200 ease-linear"
               )}
             >
               {d?.checkout || "Checkout"}
