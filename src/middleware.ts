@@ -8,9 +8,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check for auth token in cookies or headers
+  // Check for auth token in cookies (custom JWT or NextAuth session) or headers
   const token =
     request.cookies.get("auth_token")?.value ||
+    request.cookies.get("next-auth.session-token")?.value ||
+    request.cookies.get("__Secure-next-auth.session-token")?.value ||
     request.headers.get("authorization")?.replace("Bearer ", "");
 
   // Protected routes

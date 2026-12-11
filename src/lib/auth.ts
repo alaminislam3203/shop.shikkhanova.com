@@ -1,0 +1,89 @@
+import { NextAuthOptions } from 'next-auth';
+import GoogleProvider from 'next-auth/providers/google';
+import { loginOrCreateGoogleUser } from '@/server/modules/users/service';
+
+const companyId = process.env.NEXT_PUBLIC_COMPANY_ID || 'COMP-000001';
+
+export const authOptions: NextAuthOptions = {
+  secret: process.env.NEXTAUTH_SECRET || process.env.JWT_SECRET,
+  session: {
+    strategy: 'jwt',
+    maxAge: 7 * 24 * 60 * 60, // 7 days session lifetime
+    updateAge: 24 * 60 * 60, // refresh every 24 hours
+  },
+  jwt: {
+    maxAge: 7 * 24 * 60 * 60,
+  },
+  cookies: {
+    sessionToken: {
+      name:
+        process.env.NODE_ENV === 'production'
+          ? '__Secure-next-auth.session-token'
+          : 'next-auth.session-token',
+      options: {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: process.env.NODE_ENV === 'production',
+      },
+    },
+  },
+  pages: {
+    signIn: '/login',
+  },
+  providers: [
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          }),
+        ]
+      : []),
+  ],
+  callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider !== 'google') return true;
+      const email = user?.email?.trim().toLowerCase();
+      if (!email) return '/login?error=OAuthCallback';
+
+      try {
+        await loginOrCreateGoogleUser({
+          email,
+          name: user.name || undefined,
+          avatar: user.image || undefined,
+          companyId,
+        });
+        return true;
+      } catch (err: any) {
+        if (err?.message === 'AccountSuspended') {
+          return '/login?error=AccountSuspended';
+        }
+        console.error('Google signIn error:', err);
+        return '/login?error=OAuthCallback';
+      }
+    },
+    async jwt({ token, user, account }) {
+      if (account?.provider === 'google' && user?.email) {
+        try {
+          const result = await loginOrCreateGoogleUser({
+            email: user.email,
+            name: user.name || undefined,
+            avatar: user.image || undefined,
+            companyId,
+          });
+          (token as any).backendAccessToken = result.accessToken;
+          (token as any).backendUser = result.user;
+        } catch (err) {
+          console.error('Google jwt callback error:', err);
+        }
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      (session as any).accessToken = (token as any).backendAccessToken;
+      (session as any).backendUser = (token as any).backendUser;
+      return session;
+    },
+  },
+};

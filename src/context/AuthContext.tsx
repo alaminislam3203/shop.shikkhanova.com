@@ -8,6 +8,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import { SessionProvider, signOut, useSession } from 'next-auth/react';
 import { getApiUrl, API_CONFIG } from '../lib/api-config';
 
 // Define user session type
@@ -79,10 +80,11 @@ const clearStoredAuth = () => {
   document.cookie = 'auth_token=; path=/; max-age=0';
 };
 
-// Provider component
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
+// Provider inner component synced with both localStorage JWT and NextAuth Google session
+const AuthProviderInner = ({ children }: { children: ReactNode }) => {
+  const { data: nextAuthSession, status: nextAuthStatus } = useSession();
   const [userSession, setUserSession] = useState<UserSession | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [storageChecked, setStorageChecked] = useState(false);
 
   // Load session from storage on mount
   useEffect(() => {
@@ -94,8 +96,33 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // refresh auth cookie if missing
       document.cookie = `auth_token=${token}; path=/; max-age=${60 * 60 * 24 * 7}`;
     }
-    setLoading(false);
+    setStorageChecked(true);
   }, []);
+
+  // Sync NextAuth Google session into AuthContext + localStorage + auth_token cookie
+  useEffect(() => {
+    if (nextAuthStatus !== 'authenticated') return;
+    const accessToken = (nextAuthSession as any)?.accessToken as string | undefined;
+    const backendUser = (nextAuthSession as any)?.backendUser as UserSession['user'] | undefined;
+    if (!accessToken || !backendUser) return;
+
+    const session: UserSession = {
+      accessToken,
+      userId: Number(backendUser.id),
+      email: String(backendUser.email || ''),
+      name: backendUser.name ? String(backendUser.name) : undefined,
+      companyId: String(backendUser.companyId || API_CONFIG.companyId),
+      permissions: Array.isArray((backendUser as any).permissions)
+        ? ((backendUser as any).permissions as string[])
+        : undefined,
+      user: backendUser,
+    };
+
+    setStoredAuth(accessToken, session);
+    setUserSession(session);
+  }, [nextAuthStatus, nextAuthSession]);
+
+  const loading = !storageChecked || (!userSession && nextAuthStatus === 'loading');
 
   const login = async (
     email: string,
@@ -204,6 +231,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     clearStoredAuth();
     setUserSession(null);
+    if (nextAuthStatus === 'authenticated') {
+      void signOut({ redirect: false });
+    }
   };
 
   return (
@@ -214,6 +244,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     </AuthContext.Provider>
   );
 };
+
+export const AuthProvider = ({ children }: { children: ReactNode }) => (
+  <SessionProvider>
+    <AuthProviderInner>{children}</AuthProviderInner>
+  </SessionProvider>
+);
 
 // Custom hook
 export const useAuth = () => {

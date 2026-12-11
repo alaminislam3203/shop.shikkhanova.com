@@ -357,6 +357,78 @@ export async function loginUser(
   return { accessToken, user: safe };
 }
 
+export async function loginOrCreateGoogleUser(input: {
+  email: string;
+  name?: string;
+  avatar?: string;
+  companyId: string;
+}) {
+  const email = input.email.trim().toLowerCase();
+  const companyId = (input.companyId || '').trim();
+  if (!email) throw BadRequest('Email is required');
+  if (!companyId) throw BadRequest('CompanyId is required');
+
+  const repo = await getRepo(User);
+  let user = await repo
+    .createQueryBuilder('user')
+    .where('LOWER(user.email) = :email', { email })
+    .andWhere('user.companyId = :companyId', { companyId })
+    .getOne();
+
+  if (user) {
+    if (!user.isActive || user.isBanned) {
+      throw BadRequest('AccountSuspended');
+    }
+
+    let changed = false;
+    if (!user.name && input.name) {
+      user.name = input.name.trim();
+      changed = true;
+    }
+    if (!user.avatar && input.avatar) {
+      user.avatar = input.avatar;
+      changed = true;
+    }
+    if (changed) {
+      user = await repo.save(user);
+    }
+  } else {
+    const salt = crypto.randomBytes(16).toString('hex');
+    const randomPassword = crypto.randomBytes(32).toString('hex');
+    const hash = hashUserPassword(randomPassword, salt);
+
+    const created = repo.create({
+      name: input.name?.trim() || email.split('@')[0],
+      email,
+      avatar: input.avatar,
+      role: 'customer',
+      isActive: true,
+      companyId,
+      passwordSalt: salt,
+      passwordHash: hash,
+    });
+    user = await repo.save(created);
+    await saveNewCustomerNotification(
+      companyId,
+      user.name ?? 'Unknown',
+      user.email ?? undefined,
+    );
+  }
+
+  const payload = {
+    sub: user.id,
+    userId: user.id,
+    email: user.email,
+    name: user.name,
+    companyId: user.companyId,
+    role: user.role,
+  };
+
+  const accessToken = signJwt(payload);
+  const { passwordHash: _ph, passwordSalt: _ps, ...safe } = user as any;
+  return { accessToken, user: safe };
+}
+
 export async function requestPasswordReset(email: string, companyId: string) {
   if (!companyId) {
     throw BadRequest('CompanyId is required');

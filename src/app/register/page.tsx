@@ -14,6 +14,7 @@ import {
 import styled from 'styled-components';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
+import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 
 const Input = styled.input`
   padding: 10px;
@@ -226,9 +227,14 @@ export default function RegisterPage() {
             {/* Divider */}
             <div className="flex items-center gap-3 my-4">
               <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-xs text-slate-500">{r?.orDivider}</span>
+              <span className="text-xs text-slate-500">{r?.orDivider || 'অথবা'}</span>
               <div className="flex-1 h-px bg-slate-200" />
             </div>
+
+            <GoogleAuthButton
+              label="Google দিয়ে চালিয়ে যান"
+              callbackUrl="/my-account/dashboard"
+            />
 
             {/* Login link */}
             <div className="flex items-center justify-center gap-2 mt-4 text-sm">

@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { FiEye, FiEyeOff, FiLock, FiMail } from 'react-icons/fi';
 import styled from 'styled-components';
 import { useAuth } from '../../../context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import toast from 'react-hot-toast';
+import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 
 const Input = styled.input`
   padding: 10px;
@@ -34,6 +35,20 @@ function LoginFormInner() {
 
   const searchParams = useSearchParams();
   const callBackURL = searchParams.get('callbackUrl');
+  const authError = searchParams.get('error');
+
+  useEffect(() => {
+    if (!authError) return;
+    if (authError === 'AccountSuspended') {
+      toast.error('আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন');
+    } else if (
+      authError === 'OAuthAccountNotLinked' ||
+      authError === 'OAuthCallback' ||
+      authError === 'AccessDenied'
+    ) {
+      toast.error('Google দিয়ে লগইন সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।');
+    }
+  }, [authError]);
 
   const canSubmit = useMemo(() => {
     const validEmail = /\S+@\S+\.\S+/.test(email);
@@ -140,6 +155,18 @@ function LoginFormInner() {
                 {loading ? l?.loggingIn : l?.loginBtn}
               </button>
             </form>
+
+            {/* Divider */}
+            <div className="flex items-center gap-3 my-4">
+              <div className="flex-1 h-px bg-slate-200" />
+              <span className="text-xs text-slate-500">অথবা</span>
+              <div className="flex-1 h-px bg-slate-200" />
+            </div>
+
+            <GoogleAuthButton
+              label="Google দিয়ে চালিয়ে যান"
+              callbackUrl={callBackURL || '/my-account/dashboard'}
+            />
 
             <div className="flex items-center justify-center gap-2 mt-4 text-sm">
               <p className="text-slate-600">{l?.noAccount}</p>
