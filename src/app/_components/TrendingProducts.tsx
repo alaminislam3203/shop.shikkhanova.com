@@ -35,7 +35,7 @@ const TrendingProducts = async () => {
         {dict.trending?.title || 'Trending Products'}
       </h1>
       <div>
-        <EmblaCarousel dragFree arrowButtons>
+        <EmblaCarousel autoplay dragFree arrowButtons>
           {list.map(product => {
             const title = getProductName(product, lang);
             const desc =

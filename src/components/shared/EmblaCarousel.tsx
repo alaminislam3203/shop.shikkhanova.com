@@ -28,9 +28,17 @@ const EmblaCarousel: React.FC<PropType> = ({
   dotButtons = false,
 }) => {
   // Initialize EmblaCarousel with options
-  const plugins = autoplay ? [Autoplay()] : [];
+  const plugins = autoplay
+    ? [
+        Autoplay({
+          delay: 3200,
+          stopOnInteraction: false,
+          stopOnMouseEnter: true,
+        }),
+      ]
+    : [];
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    { dragFree, slidesToScroll: 'auto' }, // Automatically adjust slidesToScroll
+    { dragFree, loop: autoplay, slidesToScroll: 'auto' }, // Automatically adjust slidesToScroll
     plugins,
   );
 
