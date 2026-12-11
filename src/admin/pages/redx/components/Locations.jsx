@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { listAllDistricts } from "@/lib/bd-locations";
 import {
   useGetAreasQuery,
   useGetAreasByPostCodeQuery,
@@ -107,13 +108,18 @@ const Locations = () => {
             >
               <label className={labelClass}>{t("redx.districtName")}</label>
               <div className="relative">
-                <input
-                  type="text"
+                <select
                   value={districtName}
                   onChange={(e) => setDistrictName(e.target.value)}
-                  placeholder={t("redx.districtPlaceholder")}
                   className={`${inputClass} pl-11`}
-                />
+                >
+                  <option value="">{t("redx.districtPlaceholder", "Select District")}</option>
+                  {listAllDistricts().map((d) => (
+                    <option key={d.id} value={d.name}>
+                      {d.name} ({d.bn_name})
+                    </option>
+                  ))}
+                </select>
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               </div>
             </motion.div>

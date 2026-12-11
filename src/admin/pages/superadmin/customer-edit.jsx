@@ -26,6 +26,8 @@ import { useGetPackagesQuery } from "@/admin/features/package/packageApiSlice";
 import { useGetThemesQuery } from "@/admin/features/theme/themeApiSlice";
 import useImageUpload from "@/admin/hooks/useImageUpload";
 import AtomLoader from "@/admin/components/loader/AtomLoader";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
+import { formatBdLocationSummary } from "@/lib/bd-locations";
 
 const PAYMENT_STATUS_OPTIONS = [
   { label: "Paid", value: "PAID" },
@@ -469,14 +471,24 @@ const SuperAdminCustomerEditPage = () => {
                 error={errors.phone}
                 inputClassName="h-12 bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 focus:border-violet-500 dark:focus:border-violet-500 rounded-xl"
               />
-              <TextField
-                label="Branch Location"
-                placeholder="e.g., Dhaka"
-                register={register}
-                name="branchLocation"
-                error={errors.branchLocation}
-                inputClassName="h-12 bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 focus:border-violet-500 dark:focus:border-violet-500 rounded-xl"
-              />
+              <div className="md:col-span-2 space-y-3">
+                <BdLocationSelector
+                  onLocationChange={(loc) => {
+                    const summary = formatBdLocationSummary(loc, "en");
+                    if (summary) {
+                      setValue("branchLocation", summary, { shouldDirty: true });
+                    }
+                  }}
+                />
+                <TextField
+                  label="Branch Location"
+                  placeholder="e.g., Dhaka"
+                  register={register}
+                  name="branchLocation"
+                  error={errors.branchLocation}
+                  inputClassName="h-12 bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 focus:border-violet-500 dark:focus:border-violet-500 rounded-xl"
+                />
+              </div>
               <TextField
                 label="Domain Name *"
                 placeholder="https://example.com"

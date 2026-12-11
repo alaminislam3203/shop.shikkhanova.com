@@ -2,6 +2,8 @@
 
 import { IoCartOutline, IoChevronDown } from 'react-icons/io5';
 import { useLanguage } from '@/context/LanguageContext';
+import BdLocationSelector from '@/components/BdLocationSelector';
+import { isDhakaDistrict, type BdLocationValue } from '@/lib/bd-locations';
 
 interface CartItemVariant {
   itemId: number | string;
@@ -20,6 +22,7 @@ interface CustomerInfoProps {
   setAddress: (v: string) => void;
   district?: string;
   setDistrict?: (v: string) => void;
+  onLocationChange?: (loc: BdLocationValue) => void;
   deliveryType?: 'inside' | 'outside';
   setDeliveryType?: (v: 'inside' | 'outside') => void;
   paymentMethod?: 'cod' | 'prepaid';
@@ -40,6 +43,7 @@ const CustomerInfo = ({
   setAddress,
   district,
   setDistrict,
+  onLocationChange,
   deliveryType,
   setDeliveryType,
   paymentMethod,
@@ -48,7 +52,7 @@ const CustomerInfo = ({
   onSubmit,
   submitting,
 }: CustomerInfoProps) => {
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const d = dict?.customerInfo;
 
   return (
@@ -83,14 +87,19 @@ const CustomerInfo = ({
                 required
               />
             </div>
+            <BdLocationSelector
+              districtValue={district}
+              onDistrictChange={distName => {
+                setDistrict?.(distName);
+                if (distName) {
+                  setDeliveryType?.(isDhakaDistrict(distName) ? 'inside' : 'outside');
+                }
+              }}
+              onLocationChange={onLocationChange}
+              lang={lang === 'en' ? 'en' : 'bn'}
+              requiredDistrict
+            />
             <div className="grid min-[550px]:grid-cols-2 grid-cols-1 gap-3">
-              <input
-                className="border border-gray-200 outline-none rounded-lg py-2.5 px-3 text-sm focus:border-black placeholder:text-gray-400 bg-gray-50/30 focus:bg-white transition-all"
-                type="text"
-                placeholder={d?.areaPlaceholder || 'এলাকা / সিটি'}
-                value={district || ''}
-                onChange={e => setDistrict?.(e.target.value)}
-              />
               <input
                 className="border border-gray-200 outline-none rounded-lg py-2.5 px-3 text-sm focus:border-black placeholder:text-gray-400 bg-gray-50/30 focus:bg-white transition-all"
                 type="text"
@@ -99,8 +108,6 @@ const CustomerInfo = ({
                 onChange={e => setAddress(e.target.value)}
                 required
               />
-            </div>
-            <div className="grid grid-cols-1">
               <input
                 className="border border-gray-200 outline-none rounded-lg py-2.5 px-3 text-sm focus:border-black placeholder:text-gray-400 bg-gray-50/30 focus:bg-white transition-all"
                 type="text"

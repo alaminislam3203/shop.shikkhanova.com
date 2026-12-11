@@ -12,6 +12,8 @@ import { useCreateOrderMutation } from "@/admin/features/order/orderApiSlice";
 import { useGetProductsQuery } from "@/admin/features/product/productApiSlice";
 import { useGetUsersQuery } from "@/admin/features/user/userApiSlice";
 import { useSelector } from "react-redux";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
+import { formatBdLocationSummary } from "@/lib/bd-locations";
 import {
   ArrowLeft,
   User,
@@ -87,6 +89,7 @@ const CreateOrderPage = () => {
     formState: { errors },
     clearErrors,
     trigger,
+    setValue,
   } = form;
 
   // Clear validation errors and re-validate when customer selection changes
@@ -353,6 +356,18 @@ const CreateOrderPage = () => {
                           error={errors.customerPhone?.message}
                           inputClassName="bg-slate-50 dark:bg-slate-900/50 h-14 rounded-xl border-slate-200 dark:border-slate-700 focus:border-indigo-500"
                         />
+                        <div className="md:col-span-2">
+                          <BdLocationSelector
+                            onLocationChange={(loc) => {
+                              const summary = formatBdLocationSummary(loc, "en");
+                              if (summary) {
+                                setValue("customerAddress", summary, {
+                                  shouldValidate: true,
+                                });
+                              }
+                            }}
+                          />
+                        </div>
                         <TextField
                           label={t("orders.customerAddress", "Address")}
                           placeholder={t(
@@ -518,10 +533,20 @@ const CreateOrderPage = () => {
                 </Dropdown>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <label className="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">
                   {t("orders.shippingAddress", "Shipping Address")}
                 </label>
+                <BdLocationSelector
+                  onLocationChange={(loc) => {
+                    const summary = formatBdLocationSummary(loc, "en");
+                    if (summary) {
+                      setValue("shippingAddress", summary, {
+                        shouldValidate: true,
+                      });
+                    }
+                  }}
+                />
                 <textarea
                   {...register("shippingAddress")}
                   placeholder={t(

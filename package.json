@@ -45,6 +45,7 @@
     "apexcharts": "^5.3.6",
     "autoprefixer": "^10.4.24",
     "axios": "^1.7.9",
+    "bangladesh-geojson": "^1.0.0",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.0",
     "cloudinary": "^2.10.0",

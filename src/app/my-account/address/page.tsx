@@ -7,6 +7,8 @@ import { getApiUrl, getApiHeaders } from "../../../lib/api-config";
 import { FaEdit, FaSave, FaTimes } from "react-icons/fa";
 import { FiMapPin, FiPhone } from "react-icons/fi";
 import { useLanguage } from "@/context/LanguageContext";
+import BdLocationSelector from "@/components/BdLocationSelector";
+import { formatBdLocationSummary, type BdLocationValue } from "@/lib/bd-locations";
 
 interface UserProfile {
   id: number;
@@ -19,7 +21,7 @@ interface UserProfile {
 
 export default function Address() {
   const { userSession } = useAuth();
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const d = dict.addressPage;
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -30,6 +32,7 @@ export default function Address() {
     phone: "",
   });
   const [saving, setSaving] = useState(false);
+  const [bdLocation, setBdLocation] = useState<BdLocationValue | null>(null);
 
   const fetchProfile = useCallback(async () => {
     try {
@@ -182,42 +185,40 @@ export default function Address() {
 
         {isEditing ? (
           <div className="flex flex-col gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-gray-600">
-                  {d?.phoneNumber || "ফোন নম্বর"}
-                </label>
-                <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50/60 px-3 py-2">
-                  <FiPhone className="text-gray-400" size={16} />
-                  <input
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    placeholder={d?.enterPhone || "ফোন নম্বর লিখুন"}
-                    className="w-full bg-transparent text-sm outline-none"
-                  />
-                </div>
-              </div>
-              <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-gray-600">
-                  {d?.district || "জেলা"}
-                </label>
-                <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50/60 px-3 py-2">
-                  <FiMapPin className="text-gray-400" size={16} />
-                  <input
-                    type="text"
-                    value={formData.district}
-                    onChange={(e) =>
-                      setFormData({ ...formData, district: e.target.value })
-                    }
-                    placeholder={d?.enterDistrict || "জেলা লিখুন"}
-                    className="w-full bg-transparent text-sm outline-none"
-                  />
-                </div>
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-gray-600">
+                {d?.phoneNumber || "ফোন নম্বর"}
+              </label>
+              <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50/60 px-3 py-2">
+                <FiPhone className="text-gray-400" size={16} />
+                <input
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) =>
+                    setFormData({ ...formData, phone: e.target.value })
+                  }
+                  placeholder={d?.enterPhone || "ফোন নম্বর লিখুন"}
+                  className="w-full bg-transparent text-sm outline-none"
+                />
               </div>
             </div>
+            <BdLocationSelector
+              districtValue={formData.district}
+              onDistrictChange={(districtName) =>
+                setFormData((prev) => ({ ...prev, district: districtName }))
+              }
+              onLocationChange={(loc) => {
+                setBdLocation(loc);
+                const summary = formatBdLocationSummary(
+                  loc,
+                  lang === "en" ? "en" : "bn",
+                );
+                if (summary && !formData.address) {
+                  setFormData((prev) => ({ ...prev, address: summary }));
+                }
+              }}
+              lang={lang === "en" ? "en" : "bn"}
+            />
             <div className="space-y-1.5">
               <label className="block text-xs font-medium text-gray-600">
                 {d?.fullAddress || "পূর্ণ ঠিকানা"}

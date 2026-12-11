@@ -21,6 +21,8 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageSwitcher from "../../../components/shared/LanguageSwitcher";
 import Image from "next/image";
+import BdLocationSelector from "@/components/BdLocationSelector";
+import { formatBdLocationSummary } from "@/lib/bd-locations";
 
 interface UserProfile {
   id: number;
@@ -50,6 +52,7 @@ export default function AccountSettingsPage() {
   const [editData, setEditData] = useState({
     name: "",
     phone: "",
+    district: "",
     address: "",
   });
 
@@ -63,6 +66,7 @@ export default function AccountSettingsPage() {
       setEditData({
         name: userData.name || "",
         phone: userData.phone || "",
+        district: userData.district || "",
         address: userData.address || "",
       });
     } catch (error) {
@@ -322,6 +326,22 @@ export default function AccountSettingsPage() {
                   </div>
                 </div>
               </div>
+              <BdLocationSelector
+                districtValue={editData.district}
+                onDistrictChange={(districtName) =>
+                  setEditData((prev) => ({ ...prev, district: districtName }))
+                }
+                onLocationChange={(loc) => {
+                  const summary = formatBdLocationSummary(
+                    loc,
+                    lang === "en" ? "en" : "bn",
+                  );
+                  if (summary && !editData.address) {
+                    setEditData((prev) => ({ ...prev, address: summary }));
+                  }
+                }}
+                lang={lang === "en" ? "en" : "bn"}
+              />
               <div className="space-y-1.5">
                 <label className="block text-xs font-medium text-gray-600">
                   {d?.fullAddress || "Full Address"}

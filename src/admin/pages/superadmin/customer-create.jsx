@@ -27,6 +27,8 @@ import { useCreateSystemuserMutation } from "@/admin/features/systemuser/systemu
 import { useGetPackagesQuery } from "@/admin/features/package/packageApiSlice";
 import { useGetThemesQuery } from "@/admin/features/theme/themeApiSlice";
 import useImageUpload from "@/admin/hooks/useImageUpload";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
+import { formatBdLocationSummary } from "@/lib/bd-locations";
 
 const schema = yup.object().shape({
     name: yup
@@ -328,14 +330,24 @@ const CustomerCreatePage = () => {
                                 error={errors.phone}
                                 icon={<Phone className="w-5 h-5" />}
                             />
-                            <TextField
-                                label="Branch Location"
-                                placeholder="e.g., Dhaka"
-                                register={register}
-                                name="branchLocation"
-                                error={errors.branchLocation}
-                                icon={<MapPin className="w-5 h-5" />}
-                            />
+                            <div className="md:col-span-2 space-y-3">
+                                <BdLocationSelector
+                                    onLocationChange={(loc) => {
+                                        const summary = formatBdLocationSummary(loc, "en");
+                                        if (summary) {
+                                            setValue("branchLocation", summary, { shouldDirty: true });
+                                        }
+                                    }}
+                                />
+                                <TextField
+                                    label="Branch Location"
+                                    placeholder="e.g., Dhaka"
+                                    register={register}
+                                    name="branchLocation"
+                                    error={errors.branchLocation}
+                                    icon={<MapPin className="w-5 h-5" />}
+                                />
+                            </div>
                         </div>
                     </motion.div>
 

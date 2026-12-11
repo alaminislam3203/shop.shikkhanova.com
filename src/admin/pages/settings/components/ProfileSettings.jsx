@@ -8,6 +8,8 @@ import { Button } from "@/admin/components/ui/button";
 import useImageUpload from "@/admin/hooks/useImageUpload";
 import { useUpdateSystemuserMutation } from "@/admin/features/systemuser/systemuserApiSlice";
 import { motion } from "framer-motion";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
+import { formatBdLocationSummary } from "@/lib/bd-locations";
 import {
   User,
   Mail,
@@ -34,7 +36,7 @@ const ProfileSettings = ({ user: userFromApi }) => {
   const { uploadImage, isUploading } = useImageUpload();
 
   // Profile form
-  const { register, handleSubmit, reset } = useForm({
+  const { register, handleSubmit, reset, setValue } = useForm({
     defaultValues: {
       name: "",
       email: "",
@@ -252,10 +254,20 @@ const ProfileSettings = ({ user: userFromApi }) => {
                     </div>
 
                     {/* Branch Location */}
-                    <div className="space-y-2 md:col-span-2">
+                    <div className="space-y-3 md:col-span-2">
                       <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 ml-1">
                         {t("settings.branchLocationPlaceholder")}
                       </label>
+                      <BdLocationSelector
+                        onLocationChange={(loc) => {
+                          const summary = formatBdLocationSummary(loc, "en");
+                          if (summary) {
+                            setValue("branchLocation", summary, {
+                              shouldDirty: true,
+                            });
+                          }
+                        }}
+                      />
                       <div className="relative">
                         <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                         <input

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { listAllDistricts } from "@/lib/bd-locations";
 import { useForm } from "react-hook-form";
 import {
   useCreateParcelMutation,
@@ -372,13 +373,18 @@ const CreateOrder = () => {
                 <label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
                   {t("redx.districtName", "District Name")}
                 </label>
-                <input
-                  type="text"
+                <select
                   value={districtName}
                   onChange={(e) => setDistrictName(e.target.value)}
-                  placeholder={t("redx.districtPlaceholder", "e.g. Dhaka")}
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all"
-                />
+                >
+                  <option value="">{t("redx.districtPlaceholder", "Select District")}</option>
+                  {listAllDistricts().map((d) => (
+                    <option key={d.id} value={d.name}>
+                      {d.name} ({d.bn_name})
+                    </option>
+                  ))}
+                </select>
               </div>
             )}
 

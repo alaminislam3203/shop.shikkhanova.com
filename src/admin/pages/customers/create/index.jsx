@@ -23,10 +23,12 @@ import TextField from "@/admin/components/input/TextField";
 import { useCreateUserMutation } from "@/admin/features/user/userApiSlice";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import { Switch } from "@/admin/components/ui/switch"; // Assuming you have a Switch component, or I'll use a standard checkbox styled as switch
+import { Switch } from "@/admin/components/ui/switch";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
+import { formatBdLocationSummary } from "@/lib/bd-locations";
 
 function CreateCustomerPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [avatarPreview, setAvatarPreview] = useState(null);
   const [isActive, setIsActive] = useState(true);
@@ -62,6 +64,7 @@ function CreateCustomerPage() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm({
     resolver: yupResolver(customerSchema),
@@ -283,6 +286,19 @@ function CreateCustomerPage() {
                   </p>
                 </div>
               </div>
+
+              <BdLocationSelector
+                className="mb-4"
+                onLocationChange={(loc) => {
+                  const summary = formatBdLocationSummary(
+                    loc,
+                    i18n.language === "bn" ? "bn" : "en",
+                  );
+                  if (summary) {
+                    setValue("address", summary, { shouldValidate: true });
+                  }
+                }}
+              />
 
               <TextField
                 label={t("customers.completeAddress")}

@@ -17,11 +17,15 @@ import {
 } from "../../lib/api-services";
 import { API_CONFIG } from "../../lib/api-config";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  formatBdLocationSummary,
+  type BdLocationValue,
+} from "@/lib/bd-locations";
 
 const CheckoutContent = () => {
   const { userSession } = useAuth();
   const { cart, refetch } = useCart();
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const d = dict?.checkoutPage;
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -31,6 +35,7 @@ const CheckoutContent = () => {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [district, setDistrict] = useState("");
+  const [bdLocation, setBdLocation] = useState<BdLocationValue | null>(null);
   const [promoCode, setPromoCode] = useState("");
   const [promo, setPromo] = useState<PromoCode | null>(null);
   const [promoLoading, setPromoLoading] = useState(false);
@@ -498,7 +503,13 @@ const CheckoutContent = () => {
     try {
       setOrderLoading(true);
 
-      const combinedAddress = [district.trim(), address.trim()]
+      const locationSummary = bdLocation
+        ? formatBdLocationSummary(bdLocation, lang === "en" ? "en" : "bn")
+        : "";
+      const combinedAddress = [
+        locationSummary || district.trim(),
+        address.trim(),
+      ]
         .filter(Boolean)
         .join(", ");
 
@@ -593,6 +604,7 @@ const CheckoutContent = () => {
               setPhone={setPhone}
               district={district}
               setDistrict={setDistrict}
+              onLocationChange={setBdLocation}
               address={address}
               setAddress={setAddress}
               paymentMethod={paymentMethod}
@@ -640,7 +652,7 @@ const CheckoutContent = () => {
 };
 
 const Checkout = () => {
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const d = dict?.checkoutPage;
   return (
     <Suspense
