@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 node_modules
+
+# Google Cloud / Service Account credentials
+credentials/
+google-service-account.json
+gen-lang-client-*.json
