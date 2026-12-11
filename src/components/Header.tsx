@@ -5,7 +5,7 @@ import { Suspense, useState, useEffect, useMemo, useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { CiSearch } from 'react-icons/ci';
 import { FaBars, FaRegUser, FaXmark } from 'react-icons/fa6';
-import { IoLogInOutline, IoClose, IoHeartOutline, IoCallOutline, IoLocationOutline } from 'react-icons/io5';
+import { IoLogInOutline, IoClose, IoHeartOutline } from 'react-icons/io5';
 import { FiLogIn, FiUserPlus } from 'react-icons/fi';
 import { cn } from '../utils/cn';
 import ProfileDropDown from './drop down/PrfofileDropDown';
@@ -179,22 +179,7 @@ const HeaderContent = () => {
         className={`hidden md:block bg-[#0d6efd] text-white transition-all duration-300 overflow-hidden ${showTopBar ? 'max-h-12 opacity-100' : 'max-h-0 opacity-0'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-5 py-1.5 flex items-center justify-between text-xs font-medium">
-          <div className="flex items-center gap-4 text-white/95">
-            <span className="inline-flex items-center gap-1.5">
-              <IoLocationOutline className="text-sm shrink-0" />
-              জুম্মাপাড়া, নীলফামারী সদর
-            </span>
-            <span className="text-white/40">|</span>
-            <a
-              href="tel:01712592519"
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <IoCallOutline className="text-sm shrink-0" />
-              হেল্পলাইন: ০১৭১২৫৯২৫১৯
-            </a>
-          </div>
-
+        <div className="max-w-7xl mx-auto px-5 py-1.5 flex items-center justify-center relative text-xs font-medium">
           <ul className="flex items-center gap-2">
             {navItems.map(item => {
               const active = isNavActive(item.href);
@@ -215,7 +200,7 @@ const HeaderContent = () => {
             })}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="absolute right-5 flex items-center gap-3">
             <LanguageSwitcher />
           </div>
         </div>
