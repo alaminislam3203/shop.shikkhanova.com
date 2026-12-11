@@ -60,7 +60,16 @@
     "copyFailed": "Failed to copy",
     "select": "Select",
     "back": "Back",
-    "backToReviews": "Back to Reviews"
+    "backToReviews": "Back to Reviews",
+    "backToList": "Back to List",
+    "title": "Title",
+    "description": "Description",
+    "order": "Order",
+    "image": "Image",
+    "date": "Date",
+    "print": "Print",
+    "unknown": "Unknown",
+    "sending": "Sending..."
   },
   "resellers": {
     "title": "Resellers Overview",
@@ -126,6 +135,27 @@
   },
 
   "topProducts": {
+    "title": "Top Products Section",
+    "subtitle": "Manage top products banner images and carousel items.",
+    "totalItems": "Total Items",
+    "activeItems": "Active Items",
+    "inactiveItems": "Inactive Items",
+    "provideImage": "Please provide an image URL or upload an image.",
+    "sectionUpdated": "Top products section updated successfully",
+    "sectionImages": "Section Images",
+    "leftImage": "Left Image",
+    "noImage": "No image",
+    "uploadLeft": "Upload Left Image",
+    "leftImageUrl": "Left Image URL",
+    "rightImage": "Right Image",
+    "uploadRight": "Upload Right Image",
+    "rightImageUrl": "Right Image URL",
+    "items": "Carousel Items",
+    "itemCreated": "Item created successfully",
+    "itemDeleted": "Item deleted successfully",
+    "deleteItem": "Delete Item",
+    "deleteItemDesc": "Are you sure you want to delete this item?",
+    "toggleDesc": "Toggle item visibility on storefront",
     "addItem": "Add Top Product Item",
     "addItemSubtitle": "Create a new item for the Top Products carousel.",
     "editItem": "Edit Top Product Item",
@@ -209,7 +239,9 @@
     "noResults": "No results found for \"{{term}}\"",
     "orders": "Orders",
     "products": "Products",
-    "customers": "Customers"
+    "customers": "Customers",
+    "notifications": "Notifications",
+    "startTyping": "Start typing to search..."
   },
   "notifications": {
     "markAllRead": "Mark All as Read",
@@ -258,7 +290,11 @@
     "noneTitle": "No notifications found",
     "noneForFilter": "You don't have any {{filter}} notifications at the moment.",
     "viewAll": "View all notifications",
-    "markAsRead": "Mark as read"
+    "markAsRead": "Mark as read",
+    "all": "All",
+    "urgent": "Urgent",
+    "normal": "Normal",
+    "resolved": "Resolved"
   },
   "dashboard": {
     "welcomeBack": "Welcome Back, {{name}}!",
@@ -715,7 +751,8 @@
       "providerMax": "Provider name must be less than 100 characters",
       "amountRequired": "Amount is required",
       "amountPositive": "Amount must be greater than 0",
-      "amountNumber": "Amount must be a number"
+      "amountNumber": "Amount must be a number",
+      "amountExceedsRemaining": "Amount exceeds remaining balance"
     },
     "paymentSummary": "Payment Summary",
     "partialAmount": "Amount",
@@ -723,7 +760,32 @@
     "remaining": "Remaining",
     "recordPayment": "Record Payment",
     "partialPaymentRecorded": "Partial payment recorded",
-    "partialPaymentFailed": "Failed to record partial payment"
+    "partialPaymentFailed": "Failed to record partial payment",
+    "customerDetails": "Customer Details",
+    "customerDetailsDesc": "Enter customer information for this order",
+    "products": "Products",
+    "productsDesc": "Select products and quantities for this order",
+    "paymentAndShipping": "Payment & Shipping",
+    "totalQuantity": "Total Quantity",
+    "backToOrders": "Back to Orders",
+    "order": "Order",
+    "itemsIncluded": "Items Included",
+    "shippingCost": "Shipping Cost",
+    "discount": "Discount",
+    "grandTotal": "Grand Total",
+    "contactInfo": "Contact Information",
+    "customerID": "Customer ID",
+    "shippingInfo": "Shipping Information",
+    "deliveryDetails": "Delivery Details",
+    "deliveryAddress": "Delivery Address",
+    "paymentInfo": "Payment Information",
+    "billingDetails": "Billing Details",
+    "status": "Status",
+    "amountPaid": "Amount Paid",
+    "orderInfo": "Order Info",
+    "additionalDetails": "Additional Details",
+    "asProcessing": "as Processing",
+    "confirm": "Confirm"
   },
   "creditNotes": {
     "title": "Refunds & Cancelled Orders",

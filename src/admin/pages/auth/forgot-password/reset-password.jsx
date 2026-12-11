@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -15,6 +16,7 @@ import { useResetPasswordMutation } from "@/admin/features/auth/authApiSlice";
 import { password } from "@/admin/assets/icons/svgIcons";
 
 const ResetPasswordPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -29,18 +31,18 @@ const ResetPasswordPage = () => {
   const onSubmit = async (data) => {
     const res = await resetPassword({ userId, token, bodyData: data });
     if (res && res?.data?.success) {
-      toast.success(res?.data?.message || "Reset password success!");
+      toast.success(res?.data?.message || t("authPages.resetSuccess", "Reset password success!"));
       navigate("/sign-in");
     } else {
-      toast.error(res?.error?.data?.message || "Reset password failed!");
+      toast.error(res?.error?.data?.message || t("authPages.resetFailed", "Reset password failed!"));
     }
   };
 
   return (
-    <AuthPage title="Reset Password">
+    <AuthPage title={t("authPages.resetPasswordTitle", "Reset Password")}>
       <>
         <p className="text-sm text-center text-black/40 dark:text-white/50">
-          Set A New Password
+          {t("authPages.setNewPassword", "Set A New Password")}
         </p>
 
         <form
@@ -48,7 +50,7 @@ const ResetPasswordPage = () => {
           className="flex flex-col gap-5 mt-8"
         >
           <TextField
-            placeholder="Type a New Password"
+            placeholder={t("authPages.newPasswordPlaceholder", "Type a New Password")}
             register={register}
             name="password"
             type="password"
@@ -56,7 +58,7 @@ const ResetPasswordPage = () => {
             disabled={isLoading}
           />
           <TextField
-            placeholder="Confirm your Password"
+            placeholder={t("authPages.confirmPasswordCapPlaceholder", "Confirm your Password")}
             register={register}
             name="confirmPassword"
             type="password"
@@ -65,13 +67,13 @@ const ResetPasswordPage = () => {
           />
 
           <SubmitButton isLoading={isLoading} disabled={isLoading}>
-            {isLoading ? "Password resetting..." : "Confirm Changes"}
+            {isLoading ? t("authPages.passwordResetting", "Password resetting...") : t("authPages.confirmChanges", "Confirm Changes")}
           </SubmitButton>
         </form>
         <p className="mt-8 text-sm text-center text-black/50 dark:text-white/50">
-          Want to open a New Account?{" "}
+          {t("authPages.wantNewAccount", "Want to open a New Account?")}{" "}
           <Link to="/create-account" className="text-primary">
-            Sign Up
+            {t("authPages.signUp", "Sign Up")}
           </Link>
         </p>
       </>

@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/admin/components/ui/dropdown-menu";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const Dropdown = ({
   children,
@@ -18,6 +19,7 @@ const Dropdown = ({
   className,
   triggerClassName,
 }) => {
+  const { t } = useTranslation();
   return (
     <DropdownMenu className={(e) => e.stopPropagation()}>
       <DropdownMenuTrigger
@@ -41,7 +43,7 @@ const Dropdown = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel className="font-medium">
-          Select {name}
+          {t("common.select", "Select")} {name}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {options?.map((option, index) => (

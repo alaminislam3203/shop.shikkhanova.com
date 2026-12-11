@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -19,6 +20,7 @@ import { useSuperadminLoginMutation } from '@/admin/features/superadminAuth/supe
 import { letter, password } from '@/admin/assets/icons/svgIcons';
 
 const SuperAdminLoginPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { handleSubmit, register } = useForm();
@@ -42,14 +44,14 @@ const SuperAdminLoginPage = () => {
             user: result.user || null,
           }),
         );
-        toast.success('Super Admin Login Successful!');
+        toast.success(t('authPages.superadminLoginSuccess', 'Super Admin Login Successful!'));
         navigate('/superadmin');
       } else {
-        toast.error('Login failed: Invalid response from server.');
+        toast.error(t('authPages.invalidServerResponse', 'Login failed: Invalid response from server.'));
       }
     } catch (error) {
       // Handle different error formats
-      let errorMessage = 'Invalid name or password!';
+      let errorMessage = t('authPages.invalidNameOrPassword', 'Invalid name or password!');
 
       if (error?.data?.message) {
         errorMessage = error.data.message;
@@ -98,10 +100,10 @@ const SuperAdminLoginPage = () => {
               <FooterLogo />
             </div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white text-center">
-              Super Admin
+              {t('superadmin.superAdminRole', 'Super Admin')}
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 text-center">
-              Enter your credentials to access the panel
+              {t('authPages.superadminSubtitle', 'Enter your credentials to access the panel')}
             </p>
           </div>
 
@@ -110,7 +112,7 @@ const SuperAdminLoginPage = () => {
             className="flex flex-col gap-5"
           >
             <TextField
-              placeholder="Your Name"
+              placeholder={t('authPages.yourNamePlaceholder', 'Your Name')}
               type="text"
               register={register}
               name="email"
@@ -120,7 +122,7 @@ const SuperAdminLoginPage = () => {
               className="bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 focus:border-violet-500 dark:focus:border-violet-500 rounded-xl"
             />
             <TextField
-              placeholder="Type your Password"
+              placeholder={t('authPages.passwordPlaceholder', 'Type your Password')}
               register={register}
               name="password"
               type="password"
@@ -135,13 +137,13 @@ const SuperAdminLoginPage = () => {
               disabled={isLoading}
               className="mt-4 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white rounded-xl h-12 shadow-lg shadow-violet-500/25 transition-all duration-300 transform hover:scale-[1.02]"
             >
-              {isLoading ? 'Logging In...' : 'Login to Dashboard'}
+              {isLoading ? t('auth.loggingIn', 'Logging In...') : t('authPages.loginToDashboard', 'Login to Dashboard')}
             </SubmitButton>
           </form>
 
           <div className="mt-8 text-center">
             <p className="text-xs text-slate-400 dark:text-slate-500">
-              Secured by Shikkha Nova Shop Admin
+              {t('authPages.securedByAdmin', 'Secured by Shikkha Nova Shop Admin')}
             </p>
           </div>
         </div>

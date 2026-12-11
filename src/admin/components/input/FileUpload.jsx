@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Upload, X, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/admin/components/ui/button";
 
 const FileUpload = ({
-  placeholder = "Choose a file",
+  placeholder,
   label,
   className,
   register,
@@ -14,6 +15,8 @@ const FileUpload = ({
   previewContainerClassName,
   imageClassName,
 }) => {
+  const { t } = useTranslation();
+  const resolvedPlaceholder = placeholder || t("common.chooseFile", "Choose a file");
   const [preview, setPreview] = useState(value || null);
   const [fileName, setFileName] = useState("");
   const fileInputRef = useRef(null);
@@ -89,7 +92,7 @@ const FileUpload = ({
               <Upload className="h-5 w-5" />
             </div>
             <span className="text-gray-600 dark:text-gray-300 font-medium text-sm flex-1">
-              {fileName || placeholder}
+              {fileName || resolvedPlaceholder}
             </span>
           </label>
         </div>
@@ -113,7 +116,7 @@ const FileUpload = ({
                 size="icon"
                 onClick={handleRemove}
                 className="absolute top-3 right-3 bg-white/90 dark:bg-black/90 hover:bg-white dark:hover:bg-black text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 h-8 w-8 rounded-lg shadow-sm backdrop-blur-sm transition-all duration-200"
-                title="Remove image"
+                title={t("common.removeImage", "Remove image")}
               >
                 <X className="h-4 w-4" />
               </Button>

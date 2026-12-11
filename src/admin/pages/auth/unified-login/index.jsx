@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -20,6 +21,7 @@ import { decodeJWT } from '@/admin/utils/jwt-decoder';
 import { letter, password } from '@/admin/assets/icons/svgIcons';
 
 const UnifiedLoginPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { handleSubmit, register } = useForm();
@@ -64,7 +66,7 @@ const UnifiedLoginPage = () => {
                 user: superadminResult.user || null,
               }),
             );
-            toast.success('Super Admin Login Successful!');
+            toast.success(t('authPages.superadminLoginSuccess', 'Super Admin Login Successful!'));
             window.location.href = '/admin/superadmin';
             setIsLoading(false);
             return;
@@ -89,7 +91,7 @@ const UnifiedLoginPage = () => {
           responseData?.refreshToken || responseData?.data?.refreshToken;
 
         if (!accessToken) {
-          toast.error('Login failed: Access token is missing.');
+          toast.error(t('authPages.accessTokenMissing', 'Login failed: Access token is missing.'));
           setIsLoading(false);
           return;
         }
@@ -108,23 +110,23 @@ const UnifiedLoginPage = () => {
               companyId: payload.companyId, // ← এটা add করুন
             }),
           );
-          toast.success('Login Successful!');
+          toast.success(t('authPages.loginSuccess', 'Login Successful!'));
           window.location.href = '/admin';
         } else {
-          toast.error('Invalid user role. Access denied.');
+          toast.error(t('authPages.invalidRole', 'Invalid user role. Access denied.'));
         }
       } else if (systemuserResult?.error) {
         toast.error(
           systemuserResult?.error?.data?.message ||
             systemuserResult?.error?.message ||
-            'Invalid email or password!',
+            t('authPages.invalidEmailOrPassword', 'Invalid email or password!'),
         );
       } else {
-        toast.error('Login failed. Please check your credentials.');
+        toast.error(t('authPages.loginFailedCheck', 'Login failed. Please check your credentials.'));
       }
     } catch (error) {
       console.error('Login error:', error);
-      let errorMessage = 'Invalid credentials!';
+      let errorMessage = t('authPages.invalidCredentials', 'Invalid credentials!');
 
       if (error?.data?.message) {
         errorMessage = error.data.message;
@@ -144,8 +146,8 @@ const UnifiedLoginPage = () => {
 
   return (
     <AuthPage
-      title="Login"
-      subtitle="Enter your credentials to access your dashboard"
+      title={t('authPages.loginTitle', 'Login')}
+      subtitle={t('authPages.loginSubtitle', 'Enter your credentials to access your dashboard')}
     >
       <>
         <form
@@ -153,7 +155,7 @@ const UnifiedLoginPage = () => {
           className="flex flex-col gap-5 mt-8"
         >
           <TextField
-            placeholder="Your Email or Name"
+            placeholder={t('authPages.emailOrNamePlaceholder', 'Your Email or Name')}
             type="text"
             register={register}
             name="email"
@@ -162,7 +164,7 @@ const UnifiedLoginPage = () => {
             required
           />
           <TextField
-            placeholder="Type your Password"
+            placeholder={t('authPages.passwordPlaceholder', 'Type your Password')}
             register={register}
             name="password"
             type="password"
@@ -176,7 +178,7 @@ const UnifiedLoginPage = () => {
             disabled={isLoading}
             className="mt-4"
           >
-            {isLoading ? 'Logging In...' : 'Login'}
+            {isLoading ? t('auth.loggingIn', 'Logging In...') : t('authPages.loginTitle', 'Login')}
           </SubmitButton>
         </form>
       </>

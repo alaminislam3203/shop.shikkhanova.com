@@ -482,7 +482,7 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
                                   <div className="flex items-center justify-between">
                                     <div>
                                       <p className="font-medium text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-500 transition-colors">
-                                        Order #{o.id}
+                                        {t('orders.order')} #{o.id}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-0.5">
                                         {o.customer?.name ??
@@ -523,8 +523,8 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
                                         {p.name ?? p.title ?? '-'}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-0.5">
-                                        SKU: {p.sku || '-'}{' '}
-                                        <span className="mx-1">•</span> Stock:{' '}
+                                        {t('products.sku', 'SKU')}: {p.sku || '-'}{' '}
+                                        <span className="mx-1">•</span> {t('products.stock', 'Stock')}:{' '}
                                         {p.stock || 0}
                                       </p>
                                     </div>
@@ -584,14 +584,14 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
             <ThemeToggle
               variant="compact"
               className="!bg-gray-100/50 dark:!bg-white/5 !text-gray-700 dark:!text-gray-300 hover:!bg-gray-200 dark:hover:!bg-white/10 border-0 p-2 rounded-lg transition-all duration-200"
-              title="Toggle theme"
+              title={t('common.toggleTheme', 'Toggle theme')}
             />
 
             {/* Language Switcher - Always Visible */}
             <LanguageSwitcher
               variant="compact"
               className="!bg-gray-100/50 dark:!bg-white/5 !text-gray-700 dark:!text-gray-300 hover:!bg-gray-200 dark:hover:!bg-white/10 border-0 p-2 rounded-lg transition-all duration-200"
-              title="Switch language (English/Bangla)"
+              title={t('common.switchLanguage', 'Switch language (English/Bangla)')}
             />
 
             <div className="h-6 w-px bg-gray-200 dark:bg-white/10"></div>
@@ -623,7 +623,7 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
                         className="text-xs text-gray-500 hover:text-gray-900 dark:hover:text-gray-300 transition-colors font-medium"
                       >
                         {isMarkingAll
-                          ? 'Processing...'
+                          ? t('common.processing')
                           : t('notifications.markAllRead')}
                       </button>
                     )}
@@ -690,7 +690,7 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
                         items.length > 0 && (
                           <React.Fragment key={group}>
                             <div className="px-4 py-2 text-xs font-medium text-gray-500 bg-gray-50/50 dark:bg-white/5 sticky top-0 backdrop-blur-sm z-10">
-                              {group}
+                              {t(`notifications.group.${group.toLowerCase()}`, group)}
                             </div>
                             {items.map(notification => {
                               const IconComponent = notification.icon;
@@ -834,21 +834,21 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
               {/* Tabs */}
               <div className="flex items-center gap-1 p-2 border-b border-gray-100 dark:border-gray-800 overflow-x-auto no-scrollbar">
                 {[
-                  { id: 'all', label: t('notifications.all'), short: 'All' },
+                  { id: 'all', label: t('notifications.all'), short: t('notifications.all') },
                   {
                     id: 'urgent',
                     label: t('notifications.urgent'),
-                    short: 'Urg',
+                    short: t('notifications.urgent'),
                   },
                   {
                     id: 'normal',
                     label: t('notifications.normal'),
-                    short: 'Norm',
+                    short: t('notifications.normal'),
                   },
                   {
                     id: 'resolved',
                     label: t('notifications.resolved'),
-                    short: 'Res',
+                    short: t('notifications.resolved'),
                   },
                 ].map(tab => (
                   <button
@@ -880,7 +880,7 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
                       items.length > 0 && (
                         <React.Fragment key={group}>
                           <div className="px-3 py-2 text-xs font-medium text-gray-500 bg-gray-50/50 dark:bg-white/5 sticky top-0 backdrop-blur-sm z-10">
-                            {group}
+                            {t(`notifications.group.${group.toLowerCase()}`, group)}
                           </div>
                           {items.map(notification => {
                             const IconComponent = notification.icon;
@@ -1011,7 +1011,7 @@ const TopNavbar = ({ setIsMobileMenuOpen }) => {
                               className="p-3 rounded-lg bg-gray-50 dark:bg-white/5 active:bg-gray-100 dark:active:bg-white/10 cursor-pointer transition-colors"
                             >
                               <p className="font-medium text-sm text-gray-900 dark:text-gray-100">
-                                Order #{o.id}
+                                {t('orders.order')} #{o.id}
                               </p>
                               <p className="text-xs text-gray-500 mt-1">
                                 {o.customer?.name ?? o.customerName ?? '-'}

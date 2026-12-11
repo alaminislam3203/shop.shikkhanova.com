@@ -84,7 +84,7 @@ const SuperAdminSideNav = ({ onLinkClick }) => {
             Shikkha Nova Shop
           </span>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
-            Super Admin
+            {t('superadmin.superAdminRole', 'Super Admin')}
           </span>
         </div>
       </div>

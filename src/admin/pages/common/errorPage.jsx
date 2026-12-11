@@ -1,9 +1,11 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ShoppingCart, Search, ArrowRight } from 'lucide-react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 
 const ErrorPage = () => {
+  const { t } = useTranslation();
   // Parallax effect
   const ref = useRef(null);
   const x = useMotionValue(0);
@@ -104,11 +106,10 @@ const ErrorPage = () => {
           className="relative z-20 mt-[-40px] xs:mt-[-50px] sm:mt-[-80px] lg:mt-[-120px] space-y-6 px-4 text-center max-w-2xl mx-auto"
         >
           <h2 className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight">
-            Page not found
+            {t('errorPage.title', 'Page not found')}
           </h2>
           <p className="text-slate-600 text-base sm:text-lg lg:text-xl px-4">
-            The page you are looking for might have been removed, had its name
-            changed, or is temporarily unavailable.
+            {t('errorPage.subtitle', 'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.')}
           </p>
 
           {/* Search Bar - Premium Feature */}
@@ -120,7 +121,7 @@ const ErrorPage = () => {
               </div>
               <input
                 type="text"
-                placeholder="Search for pages..."
+                placeholder={t('errorPage.searchPlaceholder', 'Search for pages...')}
                 className="w-full px-4 py-3 outline-none text-slate-600 placeholder:text-slate-400 bg-transparent text-sm sm:text-base"
               />
               <button className="bg-slate-900 hover:bg-indigo-600 text-white p-2.5 rounded-full transition-colors duration-300">
@@ -134,13 +135,13 @@ const ErrorPage = () => {
               to="/"
               className="inline-flex items-center justify-center px-8 py-3.5 bg-slate-900 text-white text-sm font-semibold rounded-full hover:bg-indigo-600 transition-all shadow-xl shadow-slate-200 hover:shadow-indigo-200 hover:-translate-y-0.5 w-full sm:w-auto"
             >
-              Back to Home
+              {t('errorPage.backToHome', 'Back to Home')}
             </Link>
             <button
               onClick={() => window.history.back()}
               className="inline-flex items-center justify-center px-8 py-3.5 bg-white text-slate-700 border border-slate-200 text-sm font-semibold rounded-full hover:bg-slate-50 hover:border-slate-300 transition-all hover:-translate-y-0.5 w-full sm:w-auto"
             >
-              Go Back
+              {t('errorPage.goBack', 'Go Back')}
             </button>
           </div>
         </motion.div>

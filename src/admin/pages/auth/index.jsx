@@ -1,8 +1,11 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { FooterLogo } from "@/admin/components/logo/nav-logo";
 import ThemeToggle from "@/admin/components/theme/ThemeToggle";
 
-const AuthPage = ({ children, title = "Welcome Back!", subtitle = "" }) => {
+const AuthPage = ({ children, title, subtitle = "" }) => {
+  const { t } = useTranslation();
+  const displayTitle = title ?? t("authPages.welcomeBack", "Welcome Back!");
   return (
     <div className="min-h-screen w-screen flex items-center justify-center relative overflow-hidden dark:bg-gradient-to-br dark:from-gray-900 dark:via-black dark:to-gray-900 bg-gradient-to-br from-gray-50 via-white to-gray-100 p-4 sm:p-10">
       {/* Theme Toggle - top right */}
@@ -34,9 +37,9 @@ const AuthPage = ({ children, title = "Welcome Back!", subtitle = "" }) => {
             </div>
 
             {/* Title and Subtitle (only shown if provided) */}
-            {title && (
+            {displayTitle && (
               <h2 className="text-2xl font-bold text-center dark:text-white text-gray-800 mt-3">
-                {title}
+                {displayTitle}
               </h2>
             )}
             {subtitle && (

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import {
   Link,
@@ -17,6 +18,7 @@ import AuthPage from "..";
 import { letter, password, soundwave, user } from "@/admin/assets/icons/svgIcons";
 
 const RegisterPage = () => {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
 
   const campaign = searchParams.get("campaign");
@@ -39,20 +41,20 @@ const RegisterPage = () => {
     const res = await userRegister(bodyData);
     if (res && res.data?.success) {
       toast.success(
-        res.data?.data?.message || "You are Successfully Registered."
+        res.data?.data?.message || t("authPages.registerSuccess", "You are Successfully Registered.")
       );
       navigate("/create-account/verify-email");
     } else {
       toast.error(
-        res?.error?.data?.message || "Sorry! A Network Error Occured!"
+        res?.error?.data?.message || t("authPages.networkError", "Sorry! A Network Error Occured!")
       );
     }
   };
   return (
-    <AuthPage title="Let's Get Started">
+    <AuthPage title={t("authPages.letsGetStarted", "Let's Get Started")}>
       <>
         <p className="text-sm text-center text-black/40 dark:text-white/50">
-          Create a Account
+          {t("authPages.createAccountSubtitle", "Create a Account")}
         </p>
 
         <form
@@ -60,33 +62,33 @@ const RegisterPage = () => {
           className="flex flex-col gap-5 mt-8"
         >
           <TextField
-            placeholder="Your Full Name"
+            placeholder={t("authPages.fullNamePlaceholder", "Your Full Name")}
             register={register}
             name="fullName"
             icon={user}
           />
           <TextField
-            placeholder="username"
+            placeholder={t("authPages.usernamePlaceholder", "username")}
             register={register}
             name="userName"
             icon={soundwave}
           />
           <TextField
-            placeholder="Your Email Address"
+            placeholder={t("authPages.emailPlaceholder", "Your Email Address")}
             type="email"
             register={register}
             name="email"
             icon={letter}
           />
           <TextField
-            placeholder="Type a strong password"
+            placeholder={t("authPages.strongPasswordPlaceholder", "Type a strong password")}
             type="password"
             register={register}
             name="password"
             icon={password}
           />
           <TextField
-            placeholder="Confirm your password"
+            placeholder={t("authPages.confirmPasswordPlaceholder", "Confirm your password")}
             type="password"
             register={register}
             name="confirmPassword"
@@ -100,16 +102,16 @@ const RegisterPage = () => {
               setValue={setAcceptedPolicy}
             ></Checkbox>
             <div className="mt-0.5 dark:text-white/75">
-              Please Accept the{" "}
+              {t("authPages.pleaseAccept", "Please Accept the")}{" "}
               <Link to="/privacy-policy" className="text-primary underline">
-                Privacy Policy
+                {t("nav.privacyPolicy", "Privacy Policy")}
               </Link>{" "}
-              and{" "}
+              {t("authPages.and", "and")}{" "}
               <Link
                 to="/terms-of-conditions"
                 className="text-primary underline"
               >
-                Terms of Conditions
+                {t("nav.termsConditions", "Terms of Conditions")}
               </Link>
             </div>
           </div>
@@ -119,13 +121,15 @@ const RegisterPage = () => {
             disabled={!acceptedPolicy || isLoading}
             className={!acceptedPolicy ? "opacity-40" : ""}
           >
-            {isLoading ? "Creating your Account..." : "Create Account"}
+            {isLoading
+              ? t("authPages.creatingAccount", "Creating your Account...")
+              : t("authPages.createAccount", "Create Account")}
           </SubmitButton>
         </form>
         <p className="mt-6 text-sm text-center text-black/40 dark:text-white/50">
-          Already have an account?{" "}
+          {t("authPages.alreadyHaveAccount", "Already have an account?")}{" "}
           <Link to="/sign-in" className="text-primary">
-            Sign In
+            {t("authPages.signIn", "Sign In")}
           </Link>
         </p>
       </>

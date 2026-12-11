@@ -174,14 +174,13 @@ const LoginPage = () => {
       <div className="hidden md:flex md:w-1/2 bg-white flex-col relative px-12 py-12 justify-between border-r border-gray-50">
         <div className="flex-1 flex flex-col justify-center max-w-lg mx-auto w-full">
           <h1 className="text-2xl lg:text-4xl font-bold text-gray-800 leading-tight mb-2 tracking-tight">
-            Seamlessly Manage Your
+            {t('authPages.seamlesslyManage', 'Seamlessly Manage Your')}
           </h1>
           <h1 className="text-4xl lg:text-5xl font-bold text-[#7c3aed] leading-tight mb-4 tracking-tight">
-            Enterprise Operations
+            {t('authPages.enterpriseOperations', 'Enterprise Operations')}
           </h1>
           <p className="text-gray-500 text-lg mb-8 max-w-md leading-relaxed">
-            Streamline your supply chain, optimize inventory, and scale your
-            business with our next-gen admin console.
+            {t('authPages.streamlineDesc', 'Streamline your supply chain, optimize inventory, and scale your business with our next-gen admin console.')}
           </p>
 
           <div className="relative w-full aspect-square max-w-7xl mx-auto flex items-center justify-center">
@@ -193,7 +192,7 @@ const LoginPage = () => {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-gray-300">
-                Loading animation...
+                {t('authPages.loadingAnimation', 'Loading animation...')}
               </div>
             )}
           </div>
@@ -216,11 +215,11 @@ const LoginPage = () => {
               <Lock size={24} />
             </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-2 tracking-tight">
-              Welcome Back <br />
-              <span className="text-[#7c3aed]">Shikkha Nova Shop Admin</span>
+              {t('authPages.welcomeBackPlain', 'Welcome Back')} <br />
+              <span className="text-[#7c3aed]">{t('authPages.adminBrand', 'Shikkha Nova Shop Admin')}</span>
             </h2>
             <p className="text-gray-500 text-sm">
-              Please enter your details to sign in
+              {t('authPages.enterDetailsSignIn', 'Please enter your details to sign in')}
             </p>
           </div>
 
@@ -228,10 +227,10 @@ const LoginPage = () => {
             <div className="space-y-5">
               <div className="space-y-2">
                 <label className="block text-xs font-bold text-gray-600 uppercase tracking-widest ml-1">
-                  Email Address
+                  {t('authPages.emailAddress', 'Email Address')}
                 </label>
                 <TextField
-                  placeholder="Enter your email address"
+                  placeholder={t('authPages.enterEmailAddress', 'Enter your email address')}
                   type="email"
                   register={register}
                   name="email"
@@ -245,10 +244,10 @@ const LoginPage = () => {
               <div className="space-y-2">
                 <div className="relative">
                   <label className="block text-xs font-bold text-gray-600 uppercase tracking-widest ml-1">
-                    Password
+                    {t('authPages.passwordLabel', 'Password')}
                   </label>
                   <TextField
-                    placeholder="Enter password"
+                    placeholder={t('authPages.enterPassword', 'Enter password')}
                     register={register}
                     name="password"
                     type="password"
@@ -263,7 +262,7 @@ const LoginPage = () => {
                       to="/forgot-password"
                       className="text-xs text-[#7c3aed] hover:text-[#6d28d9] font-bold transition-colors"
                     >
-                      Forgot Password?
+                      {t('authPages.forgotPasswordLink', 'Forgot Password?')}
                     </Link>
                   </div>
                 </div>
@@ -275,12 +274,12 @@ const LoginPage = () => {
               disabled={isLoading}
               className="w-full !bg-gradient-to-r !from-[#7c3aed] !to-[#6d28d9] hover:!from-[#6d28d9] hover:!to-[#5b21b6] !text-white !font-bold !py-4 !rounded-xl !mt-4 shadow-indigo-500/30 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 transition-all duration-300"
             >
-              {isLoading ? t('auth.loggingIn') : 'Sign In to Admin'}
+              {isLoading ? t('auth.loggingIn') : t('authPages.signInToAdmin', 'Sign In to Admin')}
             </SubmitButton>
 
             <div className="mt-8 text-center">
               <p className="text-xs text-gray-400 font-medium">
-                © 2026 Shikkha Nova Shop. All rights reserved.
+                {t('authPages.copyright', '© 2026 Shikkha Nova Shop. All rights reserved.')}
               </p>
             </div>
           </form>
