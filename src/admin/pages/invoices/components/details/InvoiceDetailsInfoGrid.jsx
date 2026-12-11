@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 
 export default function InvoiceDetailsInfoGrid({
@@ -8,25 +9,26 @@ export default function InvoiceDetailsInfoGrid({
   phone,
   email,
 }) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div className="space-y-4">
-        <h4 className="text-gray-900 dark:text-white font-bold text-base">Invoice Details</h4>
+        <h4 className="text-gray-900 dark:text-white font-bold text-base">{t("invoices.invoiceDetails", "Invoice Details")}</h4>
         <div className="space-y-1 text-sm">
           <div className="flex gap-2">
-            <span className="text-gray-500">Invoice number :</span>
+            <span className="text-gray-500">{t("invoices.invoiceNumberLabel", "Invoice number :")}</span>
             <span className="font-bold text-gray-800 dark:text-gray-200">
               {invoice.invoiceNumber}
             </span>
           </div>
           <div className="flex gap-2">
-            <span className="text-gray-500">Issued On :</span>
+            <span className="text-gray-500">{t("invoices.issuedOnLabel", "Issued On :")}</span>
             <span className="font-bold text-gray-800 dark:text-gray-200">
               {format(new Date(invoice.createdAt), "dd MMM yyyy")}
             </span>
           </div>
           <div className="flex gap-2">
-            <span className="text-gray-500">Due Date :</span>
+            <span className="text-gray-500">{t("invoices.dueDateLabel", "Due Date :")}</span>
             <span className="font-bold text-gray-800 dark:text-gray-200">
               {invoice.dueDate
                 ? format(new Date(invoice.dueDate), "dd MMM yyyy")
@@ -35,7 +37,7 @@ export default function InvoiceDetailsInfoGrid({
           </div>
           {invoice.recurring && (
             <div className="flex gap-2">
-              <span className="text-gray-500">Recurring Invoice :</span>
+              <span className="text-gray-500">{t("invoices.recurringInvoiceLabel", "Recurring Invoice :")}</span>
               <span className="font-bold text-gray-800 dark:text-gray-200">
                 {invoice.recurringInterval || "Monthly"}
               </span>
@@ -43,24 +45,24 @@ export default function InvoiceDetailsInfoGrid({
           )}
           <div className="mt-2">
             <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">
-              Due in 8 days
+              {t("invoices.dueInDays", "Due in 8 days")}
             </span>
           </div>
         </div>
       </div>
 
       <div className="space-y-4">
-        <h4 className="text-gray-900 dark:text-white font-bold text-base">Billing From</h4>
+        <h4 className="text-gray-900 dark:text-white font-bold text-base">{t("invoices.billingFrom", "Billing From")}</h4>
         <div className="space-y-1 text-sm">
           <p className="font-bold text-gray-800 dark:text-gray-200">{companyName || "-"}</p>
           <p className="text-gray-500">{branchLocation || "-"}</p>
-          {phone && <p className="text-gray-500">Phone : {phone}</p>}
-          {email && <p className="text-gray-500">Email : {email}</p>}
+          {phone && <p className="text-gray-500">{t("invoices.phoneLabel", "Phone :")} {phone}</p>}
+          {email && <p className="text-gray-500">{t("invoices.emailLabel", "Email :")} {email}</p>}
         </div>
       </div>
 
       <div className="space-y-4">
-        <h4 className="text-gray-900 dark:text-white font-bold text-base">Billing To</h4>
+        <h4 className="text-gray-900 dark:text-white font-bold text-base">{t("invoices.billingTo", "Billing To")}</h4>
         <div className="bg-gray-50 dark:bg-black/20 rounded-xl p-4 border border-gray-100 dark:border-gray-800 flex items-start gap-4">
           <div className="w-10 h-10 rounded-lg bg-[#1a1f26] text-white flex items-center justify-center font-bold text-lg shrink-0">
             {(invoice.customer?.name || "C").charAt(0).toUpperCase()}

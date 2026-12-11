@@ -1,9 +1,11 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export default function InvoiceDetailsBottomSection({
   invoice,
   formatCurrency,
 }) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div className="space-y-6">
@@ -11,35 +13,35 @@ export default function InvoiceDetailsBottomSection({
           <div className="p-2 bg-white dark:bg-white/10 rounded-lg border border-gray-100 dark:border-gray-800 shrink-0">
             <div className="w-24 h-24 bg-gray-50 dark:bg-black/40 flex items-center justify-center border border-dashed border-gray-300 dark:border-gray-700">
               <div className="text-[10px] text-gray-400 font-bold uppercase text-center px-1">
-                Scan to the pay
+                {t("invoices.scanToPay", "Scan to the pay")}
               </div>
             </div>
           </div>
           <div className="flex-1 space-y-4 pt-2">
             <h4 className="text-gray-900 dark:text-white font-bold text-sm uppercase tracking-wider">
-              Bank Details
+              {t("invoices.bankDetails", "Bank Details")}
             </h4>
             <div className="grid grid-cols-1 gap-2 text-xs">
               <div className="flex gap-2">
-                <span className="text-gray-400">Bank Name :</span>
+                <span className="text-gray-400">{t("invoices.bankNameLabel", "Bank Name :")}</span>
                 <span className="font-bold text-gray-700 dark:text-gray-300">
                   {invoice.bankDetails?.bankName || "-"}
                 </span>
               </div>
               <div className="flex gap-2">
-                <span className="text-gray-400">Account Number :</span>
+                <span className="text-gray-400">{t("invoices.accountNumberLabel", "Account Number :")}</span>
                 <span className="font-bold text-gray-700 dark:text-gray-300">
                   {invoice.bankDetails?.accountNumber || "-"}
                 </span>
               </div>
               <div className="flex gap-2">
-                <span className="text-gray-400">IFSC Code :</span>
+                <span className="text-gray-400">{t("invoices.ifscCodeLabel", "IFSC Code :")}</span>
                 <span className="font-bold text-gray-700 dark:text-gray-300">
                   {invoice.bankDetails?.ifscCode || "-"}
                 </span>
               </div>
               <div className="flex gap-2">
-                <span className="text-gray-400">Payment Reference :</span>
+                <span className="text-gray-400">{t("invoices.paymentRefLabel", "Payment Reference :")}</span>
                 <span className="font-bold text-gray-700 dark:text-gray-300">
                   {invoice.bankDetails?.paymentReference || invoice.invoiceNumber || "-"}
                 </span>
@@ -51,17 +53,17 @@ export default function InvoiceDetailsBottomSection({
         <div className="space-y-6 pt-6">
           <div className="space-y-2">
             <p className="text-xs font-bold text-gray-900 dark:text-white uppercase">
-              Terms and Conditions
+              {t("invoices.termsAndConditions", "Terms and Conditions")}
             </p>
             <p className="text-[11px] text-gray-500 leading-relaxed italic">
-              {invoice.termsAndConditions || "The Payment must be returned in the same condition."}
+              {invoice.termsAndConditions || t("invoices.defaultTerms", "The Payment must be returned in the same condition.")}
             </p>
           </div>
           <div className="space-y-2">
-            <p className="text-xs font-bold text-gray-900 dark:text-white uppercase">Notes</p>
+            <p className="text-xs font-bold text-gray-900 dark:text-white uppercase">{t("invoices.notes", "Notes")}</p>
             <p className="text-[11px] text-gray-500 leading-relaxed italic">
               {invoice.notes ||
-                "All charges are final and include applicable taxes, fees, and additional costs"}
+                t("invoices.defaultNotes", "All charges are final and include applicable taxes, fees, and additional costs")}
             </p>
           </div>
         </div>

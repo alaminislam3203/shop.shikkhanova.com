@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Calendar, Filter } from "lucide-react";
 import { Button } from "@/admin/components/ui/button";
 
@@ -8,6 +9,7 @@ export default function InvoicesTabsFilters({
   setStatusFilter,
   statusCounts,
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-4">
       {/* Tabs */}
@@ -46,7 +48,7 @@ export default function InvoicesTabsFilters({
             className="h-9 border-gray-200 dark:border-gray-700"
           >
             <Calendar className="w-4 h-4 mr-2 text-gray-500" />
-            <span className="text-sm">This Week</span>
+            <span className="text-sm">{t("invoices.thisWeek", "This Week")}</span>
           </Button>
           <Button
             variant="outline"
@@ -54,7 +56,7 @@ export default function InvoicesTabsFilters({
             className="h-9 border-gray-200 dark:border-gray-700"
           >
             <Filter className="w-4 h-4 mr-2 text-gray-500" />
-            <span className="text-sm">Filter</span>
+            <span className="text-sm">{t("invoices.filter", "Filter")}</span>
           </Button>
         </div>
       </div>

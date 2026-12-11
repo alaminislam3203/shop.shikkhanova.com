@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function InvoiceDetailsTopBanner({
   companyName,
@@ -8,6 +9,7 @@ export default function InvoiceDetailsTopBanner({
   logoWidth,
   logoHeight,
 }) {
+  const { t } = useTranslation();
   const isPaid = status?.toLowerCase() === 'paid';
 
   return (
@@ -44,7 +46,7 @@ export default function InvoiceDetailsTopBanner({
 
       <div className="absolute top-0 left-0 p-12">
         <h1 className="text-4xl font-black text-gray-800 dark:text-white uppercase tracking-tight">
-          Invoice
+          {t('invoices.invoice', 'Invoice')}
         </h1>
         <p className="text-gray-900 dark:text-gray-300 font-bold mt-2">
           {companyName || 'Shikkha Nova Shop'}
@@ -54,8 +56,8 @@ export default function InvoiceDetailsTopBanner({
 
       {!isPaid && (
         <div className="absolute top-12 left-1/2 -ml-16 transform -rotate-12 border-4 border-red-500/30 text-red-500/40 text-xs font-black px-4 py-1 rounded-lg uppercase tracking-widest flex flex-col items-center">
-          <span>NOT</span>
-          <span>PAID</span>
+          <span>{t('invoices.notPaidTop', 'NOT')}</span>
+          <span>{t('invoices.notPaidBottom', 'PAID')}</span>
           <div className="absolute inset-x-0 bottom-0 h-px bg-red-500/20" />
         </div>
       )}

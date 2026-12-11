@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { toast } from "react-hot-toast";
@@ -53,6 +54,7 @@ import { Button } from "@/admin/components/ui/button";
 import ReusableTable from "@/admin/components/table/reusable-table";
 
 const RecurringInvoicesPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const authUser = useSelector((state) => state.auth.user);
 
@@ -172,7 +174,7 @@ const RecurringInvoicesPage = () => {
 
     return [
       {
-        label: "Total Recurring Invoices",
+        label: t("recurringInvoices.totalRecurring", "Total Recurring Invoices"),
         value: total,
         trend: `${totalTrend > 0 ? "+" : ""}${totalTrend.toFixed(1)}%`,
         trendDir: totalTrend >= 0 ? "up" : "down",
@@ -182,7 +184,7 @@ const RecurringInvoicesPage = () => {
         wave: "text-blue-500",
       },
       {
-        label: "Total Revenue",
+        label: t("recurringInvoices.totalRevenue", "Total Revenue"),
         value: new Intl.NumberFormat("en-US", {
           style: "currency",
           currency: "BDT",
@@ -196,7 +198,7 @@ const RecurringInvoicesPage = () => {
         wave: "text-emerald-500",
       },
       {
-        label: "Pending Invoices",
+        label: t("recurringInvoices.pendingInvoices", "Pending Invoices"),
         value: pendingCount,
         trend: `${pendingTrend > 0 ? "+" : ""}${pendingTrend.toFixed(1)}%`,
         trendDir: pendingTrend >= 0 ? "up" : "down",
@@ -206,7 +208,7 @@ const RecurringInvoicesPage = () => {
         wave: "text-orange-500",
       },
       {
-        label: "Expired Invoices",
+        label: t("recurringInvoices.expiredInvoices", "Expired Invoices"),
         value: expiredCount,
         trend: `${expiredTrend > 0 ? "+" : ""}${expiredTrend.toFixed(1)}%`,
         trendDir: expiredTrend >= 0 ? "up" : "down",
@@ -216,7 +218,7 @@ const RecurringInvoicesPage = () => {
         wave: "text-red-500",
       },
     ];
-  }, [recurringInvoices]);
+  }, [recurringInvoices, t]);
 
   // Format Currency
   const formatCurrency = (amount) => {
@@ -228,7 +230,14 @@ const RecurringInvoicesPage = () => {
   };
 
   // Status Tabs
-  const tabs = ["All", "Paid", "Draft", "Sent", "Overdue", "Cancelled"];
+  const tabs = [
+    { key: "All", label: t("common.all", "All") },
+    { key: "Paid", label: t("orders.paid", "Paid") },
+    { key: "Draft", label: t("invoices.draft", "Draft") },
+    { key: "Sent", label: t("invoices.sent", "Sent") },
+    { key: "Overdue", label: t("invoices.overdue", "Overdue") },
+    { key: "Cancelled", label: t("common.cancelled", "Cancelled") },
+  ];
 
   // Filter Data
   const filteredData = useMemo(() => {
@@ -325,22 +334,22 @@ const RecurringInvoicesPage = () => {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
+              <span className="sr-only">{t("common.openMenu", "Open menu")}</span>
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("common.actions", "Actions")}</DropdownMenuLabel>
             <DropdownMenuItem
               onClick={() => navigate(`/invoices/${invoice.id}`)}
               className="cursor-pointer"
             >
               <Eye className="mr-2 h-4 w-4" />
-              View Details
+              {t("common.viewDetails", "View Details")}
             </DropdownMenuItem>
             <DropdownMenuItem className="cursor-pointer">
               <Download className="mr-2 h-4 w-4" />
-              Download PDF
+              {t("invoices.downloadPdf", "Download PDF")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -351,25 +360,25 @@ const RecurringInvoicesPage = () => {
               }}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              Delete
+              {t("common.delete", "Delete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       ),
     }));
-  }, [filteredData, navigate]);
+  }, [filteredData, navigate, t]);
 
   const headers = [
-    { header: "ID", field: "id", sortable: true },
-    { header: "CUSTOMER", field: "customer", sortable: true },
-    { header: "CREATED ON", field: "created", sortable: true },
-    { header: "CYCLE", field: "cycle" },
-    { header: "ISSUE DATE", field: "issueDate" },
-    { header: "DUE DATE", field: "dueDate" },
-    { header: "PAID", field: "paid", sortable: true },
-    { header: "DUE AMOUNT", field: "due", sortable: true },
-    { header: "STATUS", field: "status", sortable: true },
-    { header: "ACTIONS", field: "actions", sortable: false },
+    { header: t("orders.id", "ID"), field: "id", sortable: true },
+    { header: t("orders.customer", "CUSTOMER"), field: "customer", sortable: true },
+    { header: t("invoices.createdOn", "CREATED ON"), field: "created", sortable: true },
+    { header: t("recurringInvoices.cycle", "CYCLE"), field: "cycle" },
+    { header: t("invoices.issueDate", "ISSUE DATE"), field: "issueDate" },
+    { header: t("invoices.dueDate", "DUE DATE"), field: "dueDate" },
+    { header: t("orders.paid", "PAID"), field: "paid", sortable: true },
+    { header: t("invoices.dueAmount", "DUE AMOUNT"), field: "due", sortable: true },
+    { header: t("common.status", "STATUS"), field: "status", sortable: true },
+    { header: t("common.actions", "ACTIONS"), field: "actions", sortable: false },
   ];
 
   return (
@@ -384,11 +393,10 @@ const RecurringInvoicesPage = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="min-w-0">
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">
-                  Recurring Invoices
+                  {t("nav.recurringInvoices", "Recurring Invoices")}
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 max-w-2xl">
-                  Automate your billing cycles and manage subscription-based
-                  payments efficiently.
+                  {t("recurringInvoices.subtitle", "Automate your billing cycles and manage subscription-based payments efficiently.")}
                 </p>
               </div>
 
@@ -397,7 +405,7 @@ const RecurringInvoicesPage = () => {
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-indigo-500 transition-colors pointer-events-none" />
                   <input
                     type="text"
-                    placeholder="Search recurring invoices..."
+                    placeholder={t("recurringInvoices.searchPlaceholder", "Search recurring invoices...")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full h-11 pl-11 pr-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all text-sm font-medium shadow-sm hover:shadow-md text-slate-700 dark:text-slate-200 placeholder:text-slate-400"
@@ -454,7 +462,7 @@ const RecurringInvoicesPage = () => {
                   {stat.trend}
                 </span>
                 <span className="text-xs text-gray-400 font-medium">
-                  vs last month
+                  {t("creditNotes.vsLastMonth", "vs last month")}
                 </span>
               </div>
             </div>
@@ -484,15 +492,15 @@ const RecurringInvoicesPage = () => {
           <div className="flex items-center gap-1 bg-gray-50 dark:bg-white/5 p-1 rounded-xl w-full md:w-auto overflow-x-auto">
             {tabs.map((tab) => (
               <button
-                key={tab}
-                onClick={() => setStatusFilter(tab)}
+                key={tab.key}
+                onClick={() => setStatusFilter(tab.key)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
-                  statusFilter === tab
+                  statusFilter === tab.key
                     ? "bg-white dark:bg-[#2c3036] text-[#7c3aed] shadow-sm"
                     : "text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
                 }`}
               >
-                {tab}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -506,7 +514,7 @@ const RecurringInvoicesPage = () => {
                 className="h-9 border-gray-200 dark:border-gray-700"
               >
                 <Calendar className="w-4 h-4 mr-2 text-gray-500" />
-                <span className="text-sm">This Week</span>
+                <span className="text-sm">{t("invoices.thisWeek", "This Week")}</span>
               </Button>
               <Button
                 variant="outline"
@@ -514,7 +522,7 @@ const RecurringInvoicesPage = () => {
                 className="h-9 border-gray-200 dark:border-gray-700"
               >
                 <Filter className="w-4 h-4 mr-2 text-gray-500" />
-                <span className="text-sm">Filter</span>
+                <span className="text-sm">{t("invoices.filter", "Filter")}</span>
               </Button>
             </div>
           </div>
@@ -534,18 +542,18 @@ const RecurringInvoicesPage = () => {
       <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Recurring Invoice</DialogTitle>
+            <DialogTitle>{t("recurringInvoices.deleteTitle", "Delete Recurring Invoice")}</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete invoice{" "}
+              {t("invoices.deleteInvoiceConfirm", "Are you sure you want to delete invoice")}{" "}
               <span className="font-bold text-gray-900 dark:text-white">
                 #{invoiceToDelete?.invoiceNumber || invoiceToDelete?.id}
               </span>
-              ? This action cannot be undone.
+              ? {t("invoices.cannotBeUndone", "This action cannot be undone.")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-0">
             <Button variant="outline" onClick={() => setDeleteModalOpen(false)}>
-              Cancel
+              {t("common.cancel", "Cancel")}
             </Button>
             <Button
               variant="destructive"
@@ -557,15 +565,15 @@ const RecurringInvoicesPage = () => {
                     id: invoiceToDelete.id,
                     companyId: authUser?.companyId,
                   }).unwrap();
-                  toast.success("Recurring invoice deleted successfully");
+                  toast.success(t("recurringInvoices.deletedSuccess", "Recurring invoice deleted successfully"));
                   setDeleteModalOpen(false);
                   setInvoiceToDelete(null);
                 } catch (err) {
-                  toast.error(err?.data?.message || "Failed to delete invoice");
+                  toast.error(err?.data?.message || t("invoices.deleteFailed", "Failed to delete invoice"));
                 }
               }}
             >
-              {isDeleting ? "Deleting..." : "Delete Invoice"}
+              {isDeleting ? t("common.deleting", "Deleting...") : t("invoices.deleteInvoice", "Delete Invoice")}
             </Button>
           </DialogFooter>
         </DialogContent>

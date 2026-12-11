@@ -1,10 +1,12 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export default function InvoiceDetailsItemsTable({ items, formatCurrency }) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
       <h4 className="text-gray-900 dark:text-white font-bold text-base">
-        Product / Service Items
+        {t("invoices.productServiceItems", "Product / Service Items")}
       </h4>
       <div className="overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800">
         <table className="w-full">
@@ -14,25 +16,25 @@ export default function InvoiceDetailsItemsTable({ items, formatCurrency }) {
                 #
               </th>
               <th className="py-4 px-4 text-left text-xs font-bold text-white uppercase">
-                Product/Service
+                {t("invoices.productService", "Product/Service")}
               </th>
               <th className="py-4 px-4 text-center text-xs font-bold text-white uppercase">
-                Quantity
+                {t("invoices.quantity", "Quantity")}
               </th>
               <th className="py-4 px-4 text-center text-xs font-bold text-white uppercase">
-                Unit
+                {t("invoices.unit", "Unit")}
               </th>
               <th className="py-4 px-4 text-right text-xs font-bold text-white uppercase">
-                Rate
+                {t("invoices.rate", "Rate")}
               </th>
               <th className="py-4 px-4 text-right text-xs font-bold text-white uppercase">
-                Discount
+                {t("orders.discount", "Discount")}
               </th>
               <th className="py-4 px-4 text-right text-xs font-bold text-white uppercase">
-                Tax
+                {t("invoices.tax", "Tax")}
               </th>
               <th className="py-4 px-4 text-right text-xs font-bold text-white uppercase">
-                Amount
+                {t("creditNotes.amount", "Amount")}
               </th>
             </tr>
           </thead>

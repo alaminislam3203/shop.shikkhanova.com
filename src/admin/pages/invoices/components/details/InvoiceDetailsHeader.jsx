@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronLeft, Download, Mail, Printer, Edit3, Loader2 } from "lucide-react";
 import { Button } from "@/admin/components/ui/button";
 
@@ -11,6 +12,7 @@ export default function InvoiceDetailsHeader({
   isSendingEmail,
   hasCustomerEmail,
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
       <div className="flex items-center gap-4">
@@ -24,7 +26,7 @@ export default function InvoiceDetailsHeader({
         </Button>
         <div>
           <h1 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-            Invoice (Admin)
+            {t("invoices.invoiceAdmin", "Invoice (Admin)")}
           </h1>
         </div>
       </div>
@@ -37,7 +39,7 @@ export default function InvoiceDetailsHeader({
           onClick={onDownload}
         >
           <Download className="w-4 h-4 mr-2" />
-          Download PDF
+          {t("invoices.downloadPdf", "Download PDF")}
         </Button>
         <Button
           variant="outline"
@@ -51,7 +53,7 @@ export default function InvoiceDetailsHeader({
           ) : (
             <Mail className="w-4 h-4 mr-2" />
           )}
-          Send Email
+          {t("invoices.sendEmail", "Send Email")}
         </Button>
         <Button
           variant="outline"
@@ -60,7 +62,7 @@ export default function InvoiceDetailsHeader({
           onClick={onPrint}
         >
           <Printer className="w-4 h-4 mr-2" />
-          Print
+          {t("common.print", "Print")}
         </Button>
         <Button
           className="bg-[#7c3aed] hover:bg-[#6d28d9] text-white"

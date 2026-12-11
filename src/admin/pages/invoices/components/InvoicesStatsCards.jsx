@@ -1,8 +1,10 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 export default function InvoicesStatsCards({ stats }) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {stats.map((stat, idx) => (
@@ -48,7 +50,7 @@ export default function InvoicesStatsCards({ stats }) {
                 {stat.trend}
               </span>
               <span className="text-xs text-gray-400 font-medium">
-                vs last month
+                {t("creditNotes.vsLastMonth", "vs last month")}
               </span>
             </div>
           </div>
