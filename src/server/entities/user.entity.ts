@@ -8,7 +8,7 @@ import {
   OneToMany,
   Index,
 } from 'typeorm';
-import { Order } from './order.entity';
+import type { Order } from './order.entity';
 
 @Entity('tbl_users')
 @Index(['email', 'companyId'], { unique: true })
@@ -40,7 +40,7 @@ export class User {
   @Column({ type: 'varchar', default: 'customer' })
   role!: 'customer' | 'admin';
 
-  @OneToMany(() => Order, (order) => order.customer)
+  @OneToMany('orders', (order: Order) => order.customer)
   orders!: Order[];
 
   @Column({ type: 'int', default: 0 })

@@ -9,7 +9,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { SystemUser } from './systemuser.entity';
+import type { SystemUser } from './systemuser.entity';
 import { Theme } from './theme.entity';
 import { FeaturePermission } from './enums';
 
@@ -43,7 +43,7 @@ export class Package {
   @JoinColumn({ name: 'themeId' })
   theme?: Theme;
 
-  @OneToMany(() => SystemUser, (systemUser) => systemUser.package)
+  @OneToMany('system_users', (systemUser: SystemUser) => systemUser.package)
   systemUsers!: SystemUser[];
 
   @CreateDateColumn()
