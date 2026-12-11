@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { 
   ChevronLeft, 
@@ -25,6 +26,7 @@ import { useSelector } from "react-redux";
  * Form to create a new Sales Return / Credit Note.
  */
 const CreateCreditNotePage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const authUser = useSelector((state) => state.auth.user);
   
@@ -51,7 +53,7 @@ const CreateCreditNotePage = () => {
     e.preventDefault();
     
     if (!formData.customerId || !formData.amount) {
-      toast.error("Please fill in the required fields");
+      toast.error(t("creditNotes.fillRequired", "Please fill in the required fields"));
       return;
     }
 
@@ -65,10 +67,10 @@ const CreateCreditNotePage = () => {
       };
 
       await createCreditNote(payload).unwrap();
-      toast.success("Credit note created successfully");
+      toast.success(t("creditNotes.createdSuccess", "Credit note created successfully"));
       navigate("/credit-notes");
     } catch (err) {
-      toast.error(err?.data?.message || "Failed to create credit note");
+      toast.error(err?.data?.message || t("creditNotes.createFailed", "Failed to create credit note"));
     }
   };
 
@@ -86,8 +88,8 @@ const CreateCreditNotePage = () => {
             <ChevronLeft className="w-5 h-5 text-gray-600 dark:text-gray-300" />
           </Button>
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">New Credit Note</h1>
-            <p className="text-sm text-gray-500 font-medium mt-1">Create a sales return record for tracking</p>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{t("creditNotes.newCreditNote", "New Credit Note")}</h1>
+            <p className="text-sm text-gray-500 font-medium mt-1">{t("creditNotes.newCreditNoteDesc", "Create a sales return record for tracking")}</p>
           </div>
         </div>
       </div>
@@ -106,8 +108,8 @@ const CreateCreditNotePage = () => {
                   <FileText className="w-5 h-5 text-[#976DF7]" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">Basic Information</h3>
-                  <p className="text-xs text-gray-500 font-medium">Customer details and reference numbers</p>
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t("creditNotes.basicInfo", "Basic Information")}</h3>
+                  <p className="text-xs text-gray-500 font-medium">{t("creditNotes.basicInfoDesc", "Customer details and reference numbers")}</p>
                 </div>
               </div>
 
@@ -115,7 +117,7 @@ const CreateCreditNotePage = () => {
                 {/* Credit Note ID (Read-only) */}
                 <div className="space-y-2 group">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    Credit Note Number
+                    {t("creditNotes.creditNoteNumber", "Credit Note Number")}
                   </label>
                   <div className="relative">
                     <input 
@@ -124,7 +126,7 @@ const CreateCreditNotePage = () => {
                       className="w-full pl-4 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/20 text-gray-500 font-bold focus:outline-none cursor-not-allowed"
                     />
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-[#976DF7] bg-[#976DF7]/10 px-2 py-1 rounded-md">
-                      AUTO
+                      {t("creditNotes.auto", "AUTO")}
                     </div>
                   </div>
                 </div>
@@ -132,7 +134,7 @@ const CreateCreditNotePage = () => {
                 {/* Customer Selection */}
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    Customer <span className="text-[#976DF7]">*</span>
+                    {t("creditNotes.customer", "Customer")} <span className="text-[#976DF7]">*</span>
                   </label>
                   <div className="relative group">
                     <UserIcon className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${formData.customerId ? 'text-[#976DF7]' : 'text-gray-400'}`} />
@@ -142,7 +144,7 @@ const CreateCreditNotePage = () => {
                       onChange={(e) => setFormData({...formData, customerId: e.target.value})}
                       required
                     >
-                      <option value="" className="text-gray-500 bg-white dark:bg-[#1a1f26]">Select Customer</option>
+                      <option value="" className="text-gray-500 bg-white dark:bg-[#1a1f26]">{t("creditNotes.selectCustomer", "Select Customer")}</option>
                       {users?.map(u => (
                         <option key={u.id} value={u.id} className="text-gray-900 dark:text-gray-200 bg-white dark:bg-[#1a1f26]">{u.name} ({u.email || u.phone})</option>
                       ))}
@@ -155,7 +157,7 @@ const CreateCreditNotePage = () => {
 
                 {/* Related Invoice (Optional) */}
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300">Related Invoice</label>
+                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300">{t("creditNotes.relatedInvoice", "Related Invoice")}</label>
                   <div className="relative group">
                     <FileText className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${formData.invoiceId ? 'text-[#976DF7]' : 'text-gray-400'}`} />
                     <select 
@@ -163,7 +165,7 @@ const CreateCreditNotePage = () => {
                       value={formData.invoiceId}
                       onChange={(e) => setFormData({...formData, invoiceId: e.target.value})}
                     >
-                      <option value="" className="text-gray-500 bg-white dark:bg-[#1a1f26]">Select Invoice (Optional)</option>
+                      <option value="" className="text-gray-500 bg-white dark:bg-[#1a1f26]">{t("creditNotes.selectInvoiceOptional", "Select Invoice (Optional)")}</option>
                       {invoices?.map(inv => (
                         <option key={inv.id} value={inv.id} className="text-gray-900 dark:text-gray-200 bg-white dark:bg-[#1a1f26]">{inv.invoiceNumber}</option>
                       ))}
@@ -183,8 +185,8 @@ const CreateCreditNotePage = () => {
                   <DollarSign className="w-5 h-5 text-[#976DF7]" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">Financial Details</h3>
-                  <p className="text-xs text-gray-500 font-medium">Amount and payment status</p>
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t("creditNotes.financialDetails", "Financial Details")}</h3>
+                  <p className="text-xs text-gray-500 font-medium">{t("creditNotes.financialDetailsDesc", "Amount and payment status")}</p>
                 </div>
               </div>
 
@@ -192,7 +194,7 @@ const CreateCreditNotePage = () => {
                 {/* Amount */}
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    Refund Amount <span className="text-[#976DF7]">*</span>
+                    {t("creditNotes.refundAmount", "Refund Amount")} <span className="text-[#976DF7]">*</span>
                   </label>
                   <div className="relative group">
                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold group-focus-within:text-[#976DF7] transition-colors">৳</span>
@@ -209,7 +211,7 @@ const CreateCreditNotePage = () => {
 
                 {/* Payment Mode */}
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300">Payment Mode</label>
+                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300">{t("creditNotes.paymentMode", "Payment Mode")}</label>
                   <div className="relative group">
                     <CreditCard className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${formData.paymentMode ? 'text-[#976DF7]' : 'text-gray-400'}`} />
                     <select 
@@ -217,9 +219,9 @@ const CreateCreditNotePage = () => {
                       value={formData.paymentMode}
                       onChange={(e) => setFormData({...formData, paymentMode: e.target.value})}
                     >
-                      <option value="Cash" className="bg-white dark:bg-[#1a1f26]">Cash</option>
-                      <option value="Cheque" className="bg-white dark:bg-[#1a1f26]">Cheque</option>
-                      <option value="Bank Transfer" className="bg-white dark:bg-[#1a1f26]">Bank Transfer</option>
+                      <option value="Cash" className="bg-white dark:bg-[#1a1f26]">{t("creditNotes.cash", "Cash")}</option>
+                      <option value="Cheque" className="bg-white dark:bg-[#1a1f26]">{t("creditNotes.cheque", "Cheque")}</option>
+                      <option value="Bank Transfer" className="bg-white dark:bg-[#1a1f26]">{t("creditNotes.bankTransfer", "Bank Transfer")}</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-transform group-hover:translate-x-0.5">
                       <ChevronLeft className="w-4 h-4 text-gray-400 -rotate-90" />
@@ -229,7 +231,7 @@ const CreateCreditNotePage = () => {
 
                 {/* Status */}
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300">Initial Status</label>
+                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300">{t("creditNotes.initialStatus", "Initial Status")}</label>
                   <div className="relative group">
                     <Activity className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${formData.status ? 'text-[#976DF7]' : 'text-gray-400'}`} />
                     <select 
@@ -237,9 +239,9 @@ const CreateCreditNotePage = () => {
                       value={formData.status}
                       onChange={(e) => setFormData({...formData, status: e.target.value})}
                     >
-                      <option value="Pending" className="bg-white dark:bg-[#1a1f26]">Pending</option>
-                      <option value="Paid" className="bg-white dark:bg-[#1a1f26]">Paid</option>
-                      <option value="Cancelled" className="bg-white dark:bg-[#1a1f26]">Cancelled</option>
+                      <option value="Pending" className="bg-white dark:bg-[#1a1f26]">{t("common.pending", "Pending")}</option>
+                      <option value="Paid" className="bg-white dark:bg-[#1a1f26]">{t("orders.paid", "Paid")}</option>
+                      <option value="Cancelled" className="bg-white dark:bg-[#1a1f26]">{t("common.cancelled", "Cancelled")}</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-transform group-hover:translate-x-0.5">
                       <ChevronLeft className="w-4 h-4 text-gray-400 -rotate-90" />
@@ -251,10 +253,10 @@ const CreateCreditNotePage = () => {
               {/* Reason / Notes */}
               <div className="space-y-2">
                 <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                   Reason for Return
+                   {t("creditNotes.reasonForReturn", "Reason for Return")}
                 </label>
                 <textarea 
-                  placeholder="Explain the reason for this credit note..."
+                  placeholder={t("creditNotes.reasonPlaceholder", "Explain the reason for this credit note...")}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#1a1f26] focus:ring-2 focus:ring-[#976DF7]/20 focus:border-[#976DF7] focus:outline-none transition-all h-32 resize-none font-medium text-gray-700 dark:text-gray-200"
                   value={formData.reason}
                   onChange={(e) => setFormData({...formData, reason: e.target.value})}
@@ -271,7 +273,7 @@ const CreateCreditNotePage = () => {
                className="px-8 h-12 border-gray-200 dark:border-gray-800 hover:bg-white hover:text-red-500 hover:border-red-200 dark:hover:bg-white/5 font-bold transition-all"
                onClick={() => navigate(-1)}
              >
-                Cancel
+                {t("common.cancel", "Cancel")}
              </Button>
              <Button 
                type="submit"
@@ -283,7 +285,7 @@ const CreateCreditNotePage = () => {
                 ) : (
                   <Save className="w-4 h-4 mr-2" />
                 )}
-                Save Credit Note
+                {t("creditNotes.saveCreditNote", "Save Credit Note")}
              </Button>
           </div>
         </form>

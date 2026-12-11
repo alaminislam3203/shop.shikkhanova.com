@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Calendar, PlusCircle } from "lucide-react";
 import { Switch } from "@/admin/components/ui/switch";
 
@@ -6,15 +7,16 @@ export default function InvoiceDetailsSection({
   invoiceData,
   setInvoiceData,
 }) {
+  const { t } = useTranslation();
   return (
     <div className="lg:col-span-8 space-y-6">
       <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-        Invoice Details
+        {t("invoices.invoiceDetails", "Invoice Details")}
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
           <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-            Invoice Number
+            {t("invoices.invoiceNumber", "Invoice Number")}
           </label>
           <input
             value={invoiceData.invoiceNumber}
@@ -24,10 +26,10 @@ export default function InvoiceDetailsSection({
         </div>
         <div className="space-y-2">
           <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-            Reference Number
+            {t("invoices.referenceNumber", "Reference Number")}
           </label>
           <input
-            placeholder="Enter Reference Number"
+            placeholder={t("invoices.enterReferenceNumber", "Enter Reference Number")}
             value={invoiceData.referenceNumber}
             className="flex h-10 w-full rounded-md border border-gray-200 bg-transparent px-3 py-2 text-sm dark:border-gray-800"
             onChange={(e) =>
@@ -40,7 +42,7 @@ export default function InvoiceDetailsSection({
         </div>
         <div className="space-y-2">
           <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-            Invoice Date
+            {t("invoices.invoiceDate", "Invoice Date")}
           </label>
           <div className="relative">
             <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 font-bold" />
@@ -60,7 +62,7 @@ export default function InvoiceDetailsSection({
         <div className="flex items-center gap-2 pt-8">
           <PlusCircle className="w-4 h-4 text-[#7c3aed]" />
           <span className="text-sm font-medium text-[#7c3aed] cursor-pointer">
-            Add Due Date
+            {t("invoices.addDueDate", "Add Due Date")}
           </span>
         </div>
       </div>
@@ -78,7 +80,7 @@ export default function InvoiceDetailsSection({
             htmlFor="recurring"
             className="text-sm font-medium leading-none"
           >
-            Recurring
+            {t("invoices.recurring", "Recurring")}
           </label>
         </div>
         {invoiceData.recurring && (
@@ -93,9 +95,9 @@ export default function InvoiceDetailsSection({
                 })
               }
             >
-              <option value="Weekly">Weekly</option>
-              <option value="Monthly">Monthly</option>
-              <option value="Yearly">Yearly</option>
+              <option value="Weekly">{t("common.weekly", "Weekly")}</option>
+              <option value="Monthly">{t("common.monthly", "Monthly")}</option>
+              <option value="Yearly">{t("common.yearly", "Yearly")}</option>
             </select>
             <select
               className="flex h-10 w-[140px] rounded-md border border-gray-200 bg-transparent px-3 py-2 text-sm dark:border-gray-800"

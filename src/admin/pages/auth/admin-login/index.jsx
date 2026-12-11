@@ -157,10 +157,10 @@ const AdminLoginPage = () => {
                 </svg>
               </div>
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                Get Started
+                {t('authPages.getStarted', 'Get Started')}
               </h1>
               <p className="text-gray-600">
-                Welcome - Let's create your account
+                {t('authPages.welcomeCreateAccount', "Welcome - Let's create your account")}
               </p>
             </div>
 
@@ -169,11 +169,11 @@ const AdminLoginPage = () => {
               {/* Email Field */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
-                  Email
+                  {t('authPages.emailLabel', 'Email')}
                 </label>
                 <input
                   type="email"
-                  placeholder="hi@filianta.com"
+                  placeholder="hi@shikkhanova.com"
                   {...register('email')}
                   className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500"
                 />
@@ -183,13 +183,13 @@ const AdminLoginPage = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="block text-sm font-medium text-gray-700">
-                    Password
+                    {t('authPages.passwordLabel', 'Password')}
                   </label>
                   <a
                     href="/forgot-password"
                     className="text-sm text-emerald-600 hover:text-emerald-700 font-medium transition-colors"
                   >
-                    Forgot?
+                    {t('authPages.forgotShort', 'Forgot?')}
                   </a>
                 </div>
                 <input
@@ -213,7 +213,7 @@ const AdminLoginPage = () => {
                   htmlFor="rememberMe"
                   className="ml-2 text-sm text-gray-600"
                 >
-                  Remember me
+                  {t('authPages.rememberMe', 'Remember me')}
                 </label>
               </div>
 
@@ -225,17 +225,17 @@ const AdminLoginPage = () => {
                 disabled={isLoading}
                 className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
               >
-                {isLoading ? t('auth.signingIn') : 'Sign up'}
+                {isLoading ? t('auth.signingIn') : t('authPages.signUp', 'Sign up')}
               </motion.button>
 
               {/* Login Link */}
               <div className="text-center">
-                <span className="text-gray-600">Already have an account? </span>
+                <span className="text-gray-600">{t('authPages.alreadyHaveAccount', 'Already have an account?')} </span>
                 <a
                   href="/login"
                   className="text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
                 >
-                  Log in
+                  {t('authPages.logIn', 'Log in')}
                 </a>
               </div>
             </form>
@@ -243,7 +243,7 @@ const AdminLoginPage = () => {
             {/* Footer */}
             <div className="mt-8 pt-6 border-t border-gray-200">
               <p className="text-xs text-gray-500 text-center">
-                © {new Date().getFullYear()} Acme, All right Reserved
+                © {new Date().getFullYear()} Shikkha Nova Shop, {t('authPages.allRightsReserved', 'All right Reserved')}
               </p>
             </div>
           </motion.div>
@@ -267,7 +267,7 @@ const AdminLoginPage = () => {
                 transition={{ delay: 0.4 }}
               >
                 <h2 className="text-5xl font-bold leading-tight mb-6">
-                  Enter the Future of Payments, today
+                  {t('authPages.futureOfPayments', 'Enter the Future of Payments, today')}
                 </h2>
               </motion.div>
             </div>
@@ -292,7 +292,7 @@ const AdminLoginPage = () => {
                   <div className="text-right">
                     <p className="text-3xl font-bold">12,347.23 $</p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Combined balance
+                      {t('authPages.combinedBalance', 'Combined balance')}
                     </p>
                   </div>
                 </div>
@@ -300,7 +300,7 @@ const AdminLoginPage = () => {
                 {/* Card details */}
                 <div className="space-y-6">
                   <div>
-                    <p className="text-xs text-gray-500 mb-2">Primary Card</p>
+                    <p className="text-xs text-gray-500 mb-2">{t('authPages.primaryCard', 'Primary Card')}</p>
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-semibold">2,546.64$</p>
@@ -315,7 +315,7 @@ const AdminLoginPage = () => {
                   </div>
 
                   <button className="w-full text-right text-sm text-emerald-600 hover:text-emerald-700 font-semibold transition-colors">
-                    View All →
+                    {t('common.viewAll', 'View All')} →
                   </button>
                 </div>
               </div>
@@ -329,7 +329,7 @@ const AdminLoginPage = () => {
               className="relative z-10 mt-8"
             >
               <p className="text-sm text-white/70">
-                The simplest way to manage your workforce
+                {t('authPages.simplestWorkforce', 'The simplest way to manage your workforce')}
               </p>
             </motion.div>
           </motion.div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   Dialog,
   DialogContent,
@@ -16,17 +17,18 @@ export default function InvoiceDeleteModal({
   onConfirm,
   isDeleting,
 }) {
+  const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete Invoice</DialogTitle>
+          <DialogTitle>{t("invoices.deleteInvoice", "Delete Invoice")}</DialogTitle>
           <DialogDescription>
-            Are you sure you want to delete invoice{" "}
+            {t("invoices.deleteInvoiceConfirm", "Are you sure you want to delete invoice")}{" "}
             <span className="font-bold text-gray-900 dark:text-white">
               #{invoiceToDelete?.id}
             </span>
-            ? This action cannot be undone.
+            ? {t("invoices.cannotBeUndone", "This action cannot be undone.")}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2 sm:gap-0">
@@ -35,10 +37,10 @@ export default function InvoiceDeleteModal({
             onClick={() => onOpenChange(false)}
             disabled={isDeleting}
           >
-            Cancel
+            {t("common.cancel", "Cancel")}
           </Button>
           <Button variant="destructive" disabled={isDeleting} onClick={onConfirm}>
-            {isDeleting ? "Deleting..." : "Delete Invoice"}
+            {isDeleting ? t("common.deleting", "Deleting...") : t("invoices.deleteInvoice", "Delete Invoice")}
           </Button>
         </DialogFooter>
       </DialogContent>

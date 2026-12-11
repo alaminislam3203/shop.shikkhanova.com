@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Settings, Upload, X, Image as ImageIcon } from "lucide-react";
 import { Switch } from "@/admin/components/ui/switch";
 import { Button } from "@/admin/components/ui/button";
@@ -9,6 +10,7 @@ export default function InvoiceSidebar({
   onLogoUpload,
   isUploadingLogo,
 }) {
+  const { t } = useTranslation();
   const fileInputRef = useRef(null);
 
   const handleFileChange = async (e) => {
@@ -30,7 +32,7 @@ export default function InvoiceSidebar({
       {/* Logo Upload Section */}
       <div className="w-full space-y-4">
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Invoice Logo
+          {t("invoices.invoiceLogo", "Invoice Logo")}
         </label>
         
         {invoiceData.logoImage ? (
@@ -67,7 +69,7 @@ export default function InvoiceSidebar({
               )}
             </div>
             <span className="text-sm font-medium text-gray-500 group-hover:text-[#7c3aed] transition-colors">
-              Click to upload logo
+              {t("invoices.clickToUploadLogo", "Click to upload logo")}
             </span>
             <input
               type="file"
@@ -83,7 +85,7 @@ export default function InvoiceSidebar({
         {invoiceData.logoImage && (
           <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2">
             <div className="space-y-2">
-              <label className="text-xs font-medium text-gray-500">Width (px)</label>
+              <label className="text-xs font-medium text-gray-500">{t("invoices.widthPx", "Width (px)")}</label>
               <input
                 type="number"
                 value={invoiceData.logoWidth || 120}
@@ -97,7 +99,7 @@ export default function InvoiceSidebar({
               />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-medium text-gray-500">Height (px)</label>
+              <label className="text-xs font-medium text-gray-500">{t("invoices.heightPx", "Height (px)")}</label>
               <input
                 type="number"
                 value={invoiceData.logoHeight || 120}
