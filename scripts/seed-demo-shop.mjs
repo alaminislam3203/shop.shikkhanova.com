@@ -72,6 +72,16 @@ const IMAGE_FILES = [
     title: 'Shikkha Nova Mega Flash Sale Banner',
     source: 'C:\\Users\\AL AMIN\\.gemini\\antigravity\\brain\\59bb72c4-a66a-443d-9def-e09a78bc8c99\\hero_banner_2_1796977475647.jpg',
   },
+  {
+    target: 'hero-banner-3.jpg',
+    title: 'Shikkha Nova Stationery & Notebook Banner',
+    source: 'C:\\Users\\AL AMIN\\.gemini\\antigravity\\brain\\59bb72c4-a66a-443d-9def-e09a78bc8c99\\hero_banner_3_1796978917102.jpg',
+  },
+  {
+    target: 'hero-banner-4.jpg',
+    title: 'Shikkha Nova Campus & Study Gear Banner',
+    source: 'C:\\Users\\AL AMIN\\.gemini\\antigravity\\brain\\59bb72c4-a66a-443d-9def-e09a78bc8c99\\hero_banner_4_1796978934083.jpg',
+  },
 ];
 
 function loadEnv(filePath) {
@@ -507,7 +517,7 @@ async function main() {
       );
     }
 
-    // 3. Seed 2 Hero Banners
+    // 3. Seed 4 Hero Banners
     const banners = [
       {
         title: 'Shikkha Nova Shop – বই ও শিক্ষা সামগ্রী',
@@ -524,6 +534,22 @@ async function main() {
         buttonText: 'অফার দেখুন',
         buttonLink: '/flashSell',
         order: 2,
+      },
+      {
+        title: 'প্রিমিয়াম স্টেশনারি ও নোটবুক কালেকশন',
+        subtitle: 'মানসম্মত নোটবুক, কলম ও জ্যামিতি সেটে পড়াশোনা হোক আরও গুছানো',
+        imageUrl: '/images/demo/hero-banner-3.jpg',
+        buttonText: 'কালেকশন দেখুন',
+        buttonLink: '/products?categories=Stationery%20%26%20Pens',
+        order: 3,
+      },
+      {
+        title: 'স্মার্ট ক্যাম্পাস ও স্টাডি গিয়ার',
+        subtitle: 'ল্যাপটপ ব্যাকপ্যাক, আই-কেয়ার ডেস্ক ল্যাম্প ও ডেইলি এসেনশিয়ালস একসাথে',
+        imageUrl: '/images/demo/hero-banner-4.jpg',
+        buttonText: 'শপিং করুন',
+        buttonLink: '/products?categories=Study%20Gadgets',
+        order: 4,
       },
     ];
 
