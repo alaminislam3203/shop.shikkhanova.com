@@ -81,6 +81,58 @@ const routes: RouteDef[] = [
   },
   {
     method: 'POST',
+    path: '/users/verify-reset-otp',
+    status: 200,
+    handler: async (ctx) => {
+      const body = await ctx.body<{
+        email: string;
+        code: string;
+        companyId?: string;
+      }>();
+      const companyId = body.companyId || ctx.query.get('companyId') || undefined;
+      if (!companyId) throw BadRequest('CompanyId is required');
+      const result = await usersService.verifyResetOtp(
+        body.email,
+        body.code,
+        companyId,
+      );
+      return {
+        statusCode: 200,
+        message: result.message,
+        data: result,
+      };
+    },
+  },
+  {
+    method: 'POST',
+    path: '/users/reset-password-otp',
+    status: 200,
+    handler: async (ctx) => {
+      const body = await ctx.body<{
+        email: string;
+        code: string;
+        password: string;
+        confirmPassword: string;
+        companyId?: string;
+      }>();
+      const companyId = body.companyId || ctx.query.get('companyId') || undefined;
+      if (!companyId) throw BadRequest('CompanyId is required');
+      const result = await usersService.resetPasswordWithOtp(
+        body.email,
+        body.code,
+        body.password,
+        body.confirmPassword,
+        companyId,
+      );
+      return {
+        statusCode: 200,
+        message: result.message,
+        data: result,
+      };
+    },
+  },
+  {
+    method: 'POST',
     path: '/users/reset-password/:userId/:token',
     status: 200,
     handler: async (ctx) => {

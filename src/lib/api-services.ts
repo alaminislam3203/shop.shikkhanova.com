@@ -955,6 +955,59 @@ export async function requestPasswordReset(
   }
 }
 
+export async function verifyResetOtp(
+  email: string,
+  code: string,
+): Promise<{ success: boolean; message: string }> {
+  const rawCompanyId = API_CONFIG.companyId?.trim();
+  const url = getApiUrl(
+    `/users/verify-reset-otp${rawCompanyId ? `?companyId=${rawCompanyId}` : ''}`,
+  );
+  try {
+    const response = await axios.post(url, { email, code }, { timeout: 20000 });
+    const payload = response.data as any;
+    return payload?.data || { success: true, message: payload?.message || 'কোড যাচাই হয়েছে!' };
+  } catch (error: any) {
+    const errData = error?.response?.data as any;
+    return {
+      success: false,
+      message: errData?.message || 'কোড যাচাই করা যায়নি।',
+    };
+  }
+}
+
+export async function resetPasswordWithOtp(
+  email: string,
+  code: string,
+  password: string,
+  confirmPassword: string,
+): Promise<{ success: boolean; message: string }> {
+  const rawCompanyId = API_CONFIG.companyId?.trim();
+  const url = getApiUrl(
+    `/users/reset-password-otp${rawCompanyId ? `?companyId=${rawCompanyId}` : ''}`,
+  );
+  try {
+    const response = await axios.post(
+      url,
+      { email, code, password, confirmPassword },
+      { timeout: 20000 },
+    );
+    const payload = response.data as any;
+    return (
+      payload?.data || {
+        success: true,
+        message: payload?.message || 'পাসওয়ার্ড সফলভাবে রিসেট হয়েছে!',
+      }
+    );
+  } catch (error: any) {
+    const errData = error?.response?.data as any;
+    return {
+      success: false,
+      message: errData?.message || 'পাসওয়ার্ড রিসেট করতে সমস্যা হয়েছে।',
+    };
+  }
+}
+
 /**
  * Auth: reset password using token (supports both customer + systemuser links)
  *

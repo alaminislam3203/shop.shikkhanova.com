@@ -11,7 +11,12 @@ import {
 import { signJwt } from '@/server/auth/jwt';
 import { BadRequest, InternalError, NotFound } from '@/server/http/errors';
 import { sendMail } from '@/server/mailer/mailer';
-import { escapeHtml, renderBrandCardEmail } from '@/server/mailer/brandLayout';
+import {
+  escapeHtml,
+  getSiteUrl,
+  renderBrandCardEmail,
+  renderOtpSecurityEmail,
+} from '@/server/mailer/brandLayout';
 
 export interface CreateUserInput {
   name: string;
@@ -446,82 +451,218 @@ export async function requestPasswordReset(email: string, companyId: string) {
   if (!companyId) {
     throw BadRequest('CompanyId is required');
   }
-
-  const repo = await getRepo(User);
-  const user = await repo.findOne({
-    where: { email, companyId },
-  });
-
-  if (!user) {
-    return {
-      success: true,
-      message: 'If the email exists, a password reset link has been sent.',
-    };
+  const cleanEmail = email?.trim().toLowerCase();
+  if (!cleanEmail || !cleanEmail.includes('@')) {
+    throw BadRequest('অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা প্রদান করুন।');
   }
 
-  const resetToken = crypto.randomBytes(32).toString('hex');
-  const resetTokenHash = crypto
-    .createHash('sha256')
-    .update(resetToken)
-    .digest('hex');
+  const repo = await getRepo(User);
+  const user = await repo
+    .createQueryBuilder('user')
+    .where('LOWER(user.email) = LOWER(:email)', { email: cleanEmail })
+    .andWhere('user.companyId = :companyId', { companyId })
+    .getOne();
 
-  const resetTokenExpiry = new Date();
-  resetTokenExpiry.setHours(resetTokenExpiry.getHours() + 1);
+  if (!user) {
+    throw NotFound('এই ইমেইল ঠিকানায় কোনো নিবন্ধিত অ্যাকাউন্ট পাওয়া যায়নি।');
+  }
 
-  user.resetPasswordToken = resetTokenHash;
+  const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+  const otpHash = crypto.createHash('sha256').update(otpCode).digest('hex');
+
+  const resetTokenExpiry = new Date(Date.now() + 2 * 60 * 1000);
+
+  user.resetPasswordToken = otpHash;
   user.resetPasswordExpires = resetTokenExpiry;
   await repo.save(user);
 
-  const frontendUrl =
-    process.env.STOREFRONT_URL ||
-    process.env.FRONTEND_URL ||
-    'http://localhost:3000';
-  const resetLink = `${frontendUrl}/reset-password?id=${user.id}&token=${resetToken}&type=customer`;
+  const recipientName = user.name || user.email;
 
   try {
-    const safeName = escapeHtml(user.name || user.email);
-    const bodyHtml = `
-      <p style="margin:0 0 12px;font-size:15.5px;color:#0f172a;">
-        প্রিয় <strong>${safeName}</strong>,
-      </p>
-      <p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.7;">
-        আমরা আপনার অ্যাকাউন্টের পাসওয়ার্ড রিসেট করার একটি অনুরোধ পেয়েছি। নতুন পাসওয়ার্ড সেট করতে নিচের বাটনে ক্লিক করুন। নিরাপত্তার স্বার্থে এই লিংকটি <strong>১ ঘণ্টা</strong> পর মেয়াদোত্তীর্ণ হবে।
-      </p>
-      <p style="margin:0;font-size:13px;color:#64748b;line-height:1.6;background-color:#fef2f2;border-left:4px solid #C8102E;padding:12px 16px;border-radius:8px;">
-        আপনি যদি এই অনুরোধ না করে থাকেন, তবে অনুগ্রহ করে এই ইমেইলটি এড়িয়ে যান। আপনার অ্যাকাউন্ট সম্পূর্ণ নিরাপদ রয়েছে।
-      </p>
-    `;
-
-    const html = renderBrandCardEmail({
-      title: 'পাসওয়ার্ড রিসেট অনুরোধ',
-      badgeText: 'অ্যাকাউন্ট সিকিউরিটি',
-      badgeBg: '#f0f4fa',
-      badgeBorder: '#bdd0eb',
-      badgeColor: '#0F2C59',
-      subtitle: 'নতুন পাসওয়ার্ড সেট করতে নিচের বাটনে ক্লিক করুন।',
-      bodyHtml,
-      ctaPrimary: {
-        label: 'পাসওয়ার্ড রিসেট করুন',
-        url: resetLink,
-      },
+    const html = renderOtpSecurityEmail({
+      title: 'পাসওয়ার্ড রিসেট ভেরিফিকেশন',
+      badgeText: 'Account Recovery',
+      recipientName,
+      introText:
+        'আপনার শিক্ষানোভা শপ অ্যাকাউন্টের পাসওয়ার্ড রিসেট করার অনুরোধ পাওয়া গেছে। পাসওয়ার্ড পরিবর্তন সম্পন্ন করতে নিচের ৬ ডিজিটের ভেরিফিকেশন কোডটি ব্যবহার করুন:',
+      code: otpCode,
+      expiryMinutes: 2,
+      footerWarning:
+        'আপনি যদি পাসওয়ার্ড রিসেটের অনুরোধ না করে থাকেন, তবে অনুগ্রহ করে এই ইমেইলটি এড়িয়ে যান। আপনার পাসওয়ার্ড অপরিবর্তিত থাকবে এবং অ্যাকাউন্ট নিরাপদ আছে।',
     });
 
-    await sendMail({
+    const sent = await sendMail({
       to: user.email,
-      subject: 'পাসওয়ার্ড রিসেট অনুরোধ — Shikkha Nova Shop',
+      subject: `${otpCode} হলো আপনার শিক্ষানোভা শপ পাসওয়ার্ড রিসেট ভেরিফিকেশন কোড`,
+      text: `প্রিয় ${recipientName},\n\nআপনার পাসওয়ার্ড রিসেট কোড: ${otpCode}\n\nএই কোডটি ২ মিনিট পর মেয়াদোত্তীর্ণ হবে।`,
       html,
     });
 
+    if (!sent) {
+      throw BadRequest(
+        'ইমেইল সার্ভিস কনফিগার করা নেই অথবা কোড পাঠানো যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
+      );
+    }
+
     return {
       success: true,
-      message: 'Password reset link has been sent to your email.',
+      message: 'আপনার ইমেইলে ৬ ডিজিটের ভেরিফিকেশন কোড (OTP) পাঠানো হয়েছে।',
     };
   } catch (error) {
-    console.error('Failed to send customer password reset email:', error);
+    console.error('Failed to send customer password reset OTP email:', error);
     throw BadRequest(
-      'Failed to send password reset email. Please try again later.',
+      'ভেরিফিকেশন কোড পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
     );
   }
+}
+
+export async function verifyResetOtp(
+  email: string,
+  code: string,
+  companyId: string,
+) {
+  if (!companyId) {
+    throw BadRequest('CompanyId is required');
+  }
+  const cleanEmail = email?.trim().toLowerCase();
+  const cleanCode = code?.trim();
+  if (!cleanEmail || !cleanEmail.includes('@')) {
+    throw BadRequest('সঠিক ইমেইল ঠিকানা প্রদান করুন।');
+  }
+  if (!cleanCode || cleanCode.length !== 6) {
+    throw BadRequest('৬ ডিজিটের সঠিক ভেরিফিকেশন কোডটি প্রদান করুন।');
+  }
+
+  const otpHash = crypto.createHash('sha256').update(cleanCode).digest('hex');
+  const repo = await getRepo(User);
+  const user = await repo
+    .createQueryBuilder('user')
+    .where('LOWER(user.email) = LOWER(:email)', { email: cleanEmail })
+    .andWhere('user.companyId = :companyId', { companyId })
+    .andWhere('user.resetPasswordToken = :token', { token: otpHash })
+    .getOne();
+
+  if (
+    !user ||
+    !user.resetPasswordExpires ||
+    user.resetPasswordExpires < new Date()
+  ) {
+    throw BadRequest(
+      'কোডটি সঠিক নয় অথবা মেয়াদ শেষ হয়ে গেছে। অনুগ্রহ করে নতুন কোড নিয়ে আবার চেষ্টা করুন।',
+    );
+  }
+
+  return {
+    success: true,
+    message: 'কোড সফলভাবে যাচাই হয়েছে!',
+  };
+}
+
+export async function resetPasswordWithOtp(
+  email: string,
+  code: string,
+  password: string,
+  confirmPassword: string,
+  companyId: string,
+) {
+  if (!companyId) {
+    throw BadRequest('CompanyId is required');
+  }
+  const cleanEmail = email?.trim().toLowerCase();
+  const cleanCode = code?.trim();
+  if (!cleanEmail || !cleanEmail.includes('@')) {
+    throw BadRequest('সঠিক ইমেইল ঠিকানা প্রদান করুন।');
+  }
+  if (!cleanCode || cleanCode.length !== 6) {
+    throw BadRequest('৬ ডিজিটের ভেরিফিকেশন কোডটি প্রদান করুন।');
+  }
+  if (!password || password.length < 6) {
+    throw BadRequest('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+  }
+  if (password !== confirmPassword) {
+    throw BadRequest('দুইটি পাসওয়ার্ড মেলেনি।');
+  }
+
+  const otpHash = crypto.createHash('sha256').update(cleanCode).digest('hex');
+  const repo = await getRepo(User);
+  const user = await repo
+    .createQueryBuilder('user')
+    .where('LOWER(user.email) = LOWER(:email)', { email: cleanEmail })
+    .andWhere('user.companyId = :companyId', { companyId })
+    .andWhere('user.resetPasswordToken = :token', { token: otpHash })
+    .getOne();
+
+  if (
+    !user ||
+    !user.resetPasswordExpires ||
+    user.resetPasswordExpires < new Date()
+  ) {
+    throw BadRequest(
+      'কোডটি সঠিক নয় অথবা মেয়াদ শেষ হয়ে গেছে। অনুগ্রহ করে নতুন কোড নিয়ে আবার চেষ্টা করুন।',
+    );
+  }
+
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = hashUserPassword(password, salt);
+  user.passwordSalt = salt;
+  user.passwordHash = hash;
+  user.resetPasswordToken = null;
+  user.resetPasswordExpires = null;
+  await repo.save(user);
+
+  const nowStr = new Date().toLocaleString('bn-BD', {
+    timeZone: 'Asia/Dhaka',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  const siteUrl = getSiteUrl();
+  const safeName = escapeHtml(user.name || user.email);
+
+  sendMail({
+    to: user.email,
+    subject: 'আপনার শিক্ষানোভা শপ অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে রিসেট হয়েছে',
+    text: `প্রিয় ${user.name || user.email},\n\nআপনার শিক্ষানোভা শপ অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে।`,
+    html: renderBrandCardEmail({
+      title: 'পাসওয়ার্ড সফলভাবে আপডেট হয়েছে',
+      badgeText: 'Security Update',
+      badgeBg: '#ecfdf5',
+      badgeBorder: '#a7f3d0',
+      badgeColor: '#059669',
+      subtitle: 'আপনার অ্যাকাউন্টের পাসওয়ার্ড সংক্রান্ত নিরাপত্তা আপডেট।',
+      bodyHtml: `
+        <p style="margin:0 0 12px;font-size:15.5px;color:#0f172a;">
+          প্রিয় <strong>${safeName}</strong>,
+        </p>
+        <p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.7;">
+          আপনার শিক্ষানোভা শপ অ্যাকাউন্ট (<span style="font-family:'Courier New',Courier,monospace;color:#0F2C59;font-weight:700;">${escapeHtml(user.email)}</span>)-এর পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে।
+        </p>
+        <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;margin-bottom:18px;">
+          <tr>
+            <td style="font-size:13px;color:#475569;line-height:1.7;">
+              <div><strong>কার্যক্রম:</strong> OTP ভেরিফিকেশনের মাধ্যমে পাসওয়ার্ড রিসেট</div>
+              <div><strong>সময়:</strong> ${escapeHtml(nowStr)}</div>
+              <div><strong>স্ট্যাটাস:</strong> <span style="color:#059669;font-weight:700;">সুরক্ষিত ও সম্পন্ন</span></div>
+            </td>
+          </tr>
+        </table>
+        <p style="margin:0;font-size:13px;color:#64748b;line-height:1.6;background-color:#fef2f2;border-left:4px solid #C8102E;padding:12px 16px;border-radius:8px;">
+          আপনি নিজে এই পরিবর্তন না করে থাকলে অবিলম্বে আমাদের হেল্পলাইনে যোগাযোগ করুন।
+        </p>
+      `,
+      ctaPrimary: {
+        label: 'নতুন পাসওয়ার্ড দিয়ে লগইন করুন',
+        url: `${siteUrl}/login`,
+      },
+    }),
+  }).catch((err) =>
+    console.warn('Password reset confirmation email warning:', err),
+  );
+
+  return {
+    success: true,
+    message:
+      'পাসওয়ার্ড সফলভাবে রিসেট হয়েছে! এখন নতুন পাসওয়ার্ড দিয়ে লগইন করতে পারেন।',
+  };
 }
 
 export async function resetPassword(

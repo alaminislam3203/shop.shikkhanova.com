@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import PaymentGateway from '../../public/images/payment-gateway.webp';
-import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
-import { API_CONFIG } from '../lib/api-config';
-import { getCategories, getSystemUserByCompanyId } from '../lib/api-services';
-import { Category } from '../types/category';
-import { SystemUser } from '../types/system-user';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import PaymentGateway from "../../public/images/payment-gateway.webp";
+import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
+import { API_CONFIG } from "../lib/api-config";
+import { getCategories, getSystemUserByCompanyId } from "../lib/api-services";
+import { Category } from "../types/category";
+import { SystemUser } from "../types/system-user";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import {
   FaFacebookF,
   FaInstagram,
@@ -18,8 +18,8 @@ import {
   FaWhatsapp,
   FaXTwitter,
   FaYoutube,
-} from 'react-icons/fa6';
-import { MdOutlineEmail } from 'react-icons/md';
+} from "react-icons/fa6";
+import { MdOutlineEmail } from "react-icons/md";
 
 const Footer = () => {
   const { userSession } = useAuth();
@@ -55,7 +55,9 @@ const Footer = () => {
       }
     };
     loadCompanyInfo();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, [companyId]);
 
   useEffect(() => {
@@ -77,34 +79,39 @@ const Footer = () => {
       }
     };
     loadCategories();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, [companyId]);
 
-  const companyName = companyInfo?.companyName || 'Shikkha Nova Shop';
-  const branchLocation = companyInfo?.branchLocation || 'জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী';
-  const phone = companyInfo?.phone || '01712592519';
-  const email = companyInfo?.email || 'robiulnil101@gmail.com';
+  const companyName = companyInfo?.companyName || "Shikkha Nova Shop";
+  const branchLocation =
+    companyInfo?.branchLocation || "জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী";
+  const phone = companyInfo?.phone || "01712592519";
+  const email = companyInfo?.email || "robiulnil101@gmail.com";
 
   const fallbackCategories = [
-    { name: 'Books & Guides', slug: 'books-and-guides' },
-    { name: 'Stationery', slug: 'stationery' },
-    { name: 'Study Essentials', slug: 'study-essentials' },
-    { name: 'Notebooks & Pens', slug: 'notebooks-and-pens' },
-    { name: 'Electronics & Gadgets', slug: 'electronics-and-gadgets' },
-    { name: 'Fashion & Lifestyle', slug: 'fashion-and-lifestyle' },
-    { name: 'Home & Living', slug: 'home-and-living' },
-    { name: 'Gift Items', slug: 'gift-items' },
-    { name: 'Accessories', slug: 'accessories' },
-    { name: 'Daily Essentials', slug: 'daily-essentials' },
+    { name: "Books & Guides", slug: "books-and-guides" },
+    { name: "Stationery", slug: "stationery" },
+    { name: "Study Essentials", slug: "study-essentials" },
+    { name: "Notebooks & Pens", slug: "notebooks-and-pens" },
+    { name: "Electronics & Gadgets", slug: "electronics-and-gadgets" },
+    { name: "Fashion & Lifestyle", slug: "fashion-and-lifestyle" },
+    { name: "Home & Living", slug: "home-and-living" },
+    { name: "Gift Items", slug: "gift-items" },
+    { name: "Accessories", slug: "accessories" },
+    { name: "Daily Essentials", slug: "daily-essentials" },
   ];
 
   const isLoading = isCompanyLoading || isCategoriesLoading;
   const visibleCategories = categories.length ? categories : fallbackCategories;
 
   // Build copyright string
-  const copyrightText = (f?.copyright ?? 'Copyright © {year} {company} All rights reserved.')
-    .replace('{year}', String(new Date().getFullYear()))
-    .replace('{company}', companyName);
+  const copyrightText = (
+    f?.copyright ?? "Copyright © {year} {company} All rights reserved."
+  )
+    .replace("{year}", String(new Date().getFullYear()))
+    .replace("{company}", companyName);
 
   if (isLoading) {
     return (
@@ -125,16 +132,20 @@ const Footer = () => {
       {/* Subtle Shikkha Nova Dot Grid Overlay */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage: 'radial-gradient(#0F2C59 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+        style={{
+          backgroundImage: "radial-gradient(#0F2C59 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
       />
 
       <div className="relative max-w-7xl mx-auto py-14 px-5 flex min-[910px]:flex-row flex-col gap-8">
-
         {/* Brand column */}
         <div className="flex flex-col gap-3 min-[910px]:flex-[0_0_30%]">
           <p className="text-[#0F2C59] text-base font-medium leading-relaxed">
-            <strong className="text-[#0F2C59] font-extrabold text-lg">{companyName}</strong>
-            {companyName ? ' – ' : ''}
+            <strong className="text-[#0F2C59] font-extrabold text-lg">
+              {companyName}
+            </strong>
+            {companyName ? " – " : ""}
             <span className="text-slate-600 text-sm">{f?.tagline}</span>
           </p>
           <p className="text-slate-600 text-sm">{branchLocation}</p>
@@ -147,7 +158,7 @@ const Footer = () => {
               <MdOutlineEmail />
             </Link>
             <Link
-              href="https://www.facebook.com/ShikkhaNova"
+              href="https://www.facebook.com/shikkhanova1"
               target="_blank"
               rel="noopener noreferrer"
               className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-[#0d6efd] hover:text-white hover:border-[#0d6efd] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
@@ -164,8 +175,10 @@ const Footer = () => {
             </Link>
             <Link
               href={(() => {
-                const digits = (phone || '01712592519').replace(/[^\d]/g, '');
-                const waNumber = digits.startsWith('88') ? digits : `88${digits}`;
+                const digits = (phone || "01712592519").replace(/[^\d]/g, "");
+                const waNumber = digits.startsWith("88")
+                  ? digits
+                  : `88${digits}`;
                 return `https://api.whatsapp.com/send/?phone=${waNumber}&text&type=phone_number&app_absent=0`;
               })()}
               target="_blank"
@@ -187,12 +200,13 @@ const Footer = () => {
 
         {/* Links grid */}
         <div className="grid grid-cols-[repeat(auto-fit,_minmax(140px,_1fr))] w-full gap-6">
-
           {/* Categories */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.categoriesTitle}</h2>
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">
+              {f?.categoriesTitle}
+            </h2>
             <ul className="text-slate-600 text-sm flex flex-col gap-2">
-              {visibleCategories.slice(0, 6).map(category => (
+              {visibleCategories.slice(0, 6).map((category) => (
                 <Link
                   key={category.slug || category.name}
                   href={`/products?categories=${encodeURIComponent(category.name)}`}
@@ -206,18 +220,32 @@ const Footer = () => {
 
           {/* Useful Links */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.usefulLinksTitle}</h2>
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">
+              {f?.usefulLinksTitle}
+            </h2>
             <ul className="text-slate-600 text-sm flex flex-col gap-2">
-              <Link href="/" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.home}
               </Link>
-              <Link href="/products" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/products"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.collection}
               </Link>
-              <Link href="/flashSell" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/flashSell"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.offer}
               </Link>
-              <Link href="/products" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/products"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.search}
               </Link>
             </ul>
@@ -225,18 +253,32 @@ const Footer = () => {
 
           {/* Help Center */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.helpCenterTitle}</h2>
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">
+              {f?.helpCenterTitle}
+            </h2>
             <ul className="text-slate-600 text-sm flex flex-col gap-2">
-              <Link href="/my-account/dashboard" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/my-account/dashboard"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.myAccount}
               </Link>
-              <Link href="/my-account/orders" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/my-account/orders"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.myOrders}
               </Link>
-              <Link href="/contact-us" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/contact-us"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.contactUs}
               </Link>
-              <Link href="/reseller" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/reseller"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.reseller || "Reseller"}
               </Link>
             </ul>
@@ -244,20 +286,30 @@ const Footer = () => {
 
           {/* Legal */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">{f?.legalTitle}</h2>
+            <h2 className="text-[#0F2C59] font-bold text-base uppercase tracking-wide">
+              {f?.legalTitle}
+            </h2>
             <ul className="text-slate-600 text-sm flex flex-col gap-2">
-              <Link href="/terms" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/terms"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.terms}
               </Link>
-              <Link href="/privacy-policy" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/privacy-policy"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.privacyPolicy}
               </Link>
-              <Link href="/refund-and-return-policy" className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5">
+              <Link
+                href="/refund-and-return-policy"
+                className="transition-all ease-linear duration-150 hover:text-[#C8102E] hover:translate-x-0.5"
+              >
                 {f?.refundPolicy}
               </Link>
             </ul>
           </div>
-
         </div>
       </div>
 
@@ -278,4 +330,3 @@ const Footer = () => {
 };
 
 export default Footer;
-
