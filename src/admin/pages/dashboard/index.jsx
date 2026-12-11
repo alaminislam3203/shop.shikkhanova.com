@@ -38,7 +38,7 @@ const DashboardPage = () => {
     authUser?.company?.name ||
     authUser?.storeName ||
     authUser?.name ||
-    'Merxo-Hub';
+    'Shikkha Nova Shop';
 
   const { data: dashboardData, isLoading } = useGetDashboardQuery(
     { companyId: authUser?.companyId },

@@ -227,7 +227,7 @@ export async function provisionSubdomainInRailway(userId: number) {
   const repo = await getRepo(SystemUser);
   const user = await repo.findOne({ where: { id: userId } });
   if (!user?.subdomain) return;
-  const mainDomain = process.env.MAIN_DOMAIN || 'console.innowavecart.app';
+  const mainDomain = process.env.MAIN_DOMAIN || 'shikkhanovashop.com';
   console.log(`Subdomain "${user.subdomain}.${mainDomain}" ready`);
 }
 
@@ -243,7 +243,7 @@ export async function sendInvoicePaidStoreReadyEmail(userId: number) {
   const user = await repo.findOne({ where: { id: userId } });
   if (!user || !user.subdomain) return;
 
-  const mainDomain = process.env.MAIN_DOMAIN || 'console.innowavecart.app';
+  const mainDomain = process.env.MAIN_DOMAIN || 'shikkhanovashop.com';
   const subdomainUrl = `https://${user.subdomain}.${mainDomain}`;
   const tempPassword = crypto.randomBytes(8).toString('hex');
   const salt = crypto.randomBytes(16).toString('hex');

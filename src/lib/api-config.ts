@@ -53,7 +53,7 @@ export const API_CONFIG = {
   baseURL: finalBaseURL,
   baseUrl: finalBaseURL,
   socketUrl: directBackendURL,
-  companyId: process.env.NEXT_PUBLIC_COMPANY_ID || 'merxo-hub',
+  companyId: process.env.NEXT_PUBLIC_COMPANY_ID || 'shikkha-nova-shop',
 };
 
 /**

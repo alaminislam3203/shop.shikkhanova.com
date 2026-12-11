@@ -23,7 +23,7 @@ i18n
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
-      lookupLocalStorage: 'MerxoHub_lang',
+      lookupLocalStorage: 'ShikkhaNovaShop_lang',
     },
   });
 

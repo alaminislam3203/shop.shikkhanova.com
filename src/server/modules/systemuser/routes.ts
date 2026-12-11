@@ -413,7 +413,7 @@ const routes: RouteDef[] = [
         .catch((err) => console.error('provisionCustomDomainInRailway:', err));
 
       const cnameTarget =
-        process.env.MAIN_DOMAIN || 'console.innowavecart.app';
+        process.env.MAIN_DOMAIN || 'shikkhanovashop.com';
 
       return {
         success: true,
@@ -442,7 +442,7 @@ const routes: RouteDef[] = [
     handler: async (ctx) => {
       const auth = await authGuard(ctx);
       const user = await systemuserService.findOneSystemuser(auth.userId);
-      const mainDomain = process.env.MAIN_DOMAIN || 'console.innowavecart.app';
+      const mainDomain = process.env.MAIN_DOMAIN || 'shikkhanovashop.com';
       const platformSubdomain = user.subdomain
         ? `${user.subdomain}.${mainDomain}`
         : null;

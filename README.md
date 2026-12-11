@@ -1,14 +1,14 @@
 <div align="center">
 
-# 🛒 MERXO HUB - E-COMMERCE CLIENT
+# 🛒 SHIKKHA NOVA SHOP - FULL-STACK E-COMMERCE PLATFORM
 
-### *A Premium, Next-Generation Multi-Vendor & Retail E-Commerce Platform*
+### *A Premium Next.js Full-Stack Storefront, Admin Panel & API for Books, Educational Supplies & Everyday Online Shopping*
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.0.0-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![Deployment](https://img.shields.io/badge/Vercel-Production-000000?style=for-the-badge&logo=vercel)](https://merxohub.pro.bd)
+[![Deployment](https://img.shields.io/badge/Vercel-Production-000000?style=for-the-badge&logo=vercel)](https://shikkhanovashop.com)
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 🌟 Overview
 
-**Merxo Hub Client** is a state-of-the-art, feature-packed e-commerce web application engineered for extreme performance, fluid responsiveness, and premium user experience. Built with **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS**, it features full internationalization (Bangla & English), interactive product discovery, flash sales countdowns, order tracking, and a comprehensive user dashboard.
+**Shikkha Nova Shop** is a unified full-stack Next.js 16 e-commerce application combining the **Storefront** (`/`), built-in **Backend REST API** (`/api/backend/*` with TypeORM & PostgreSQL), and **Admin / Reseller / SuperAdmin Panel** (`/admin/*`). Designed for books, educational supplies, stationery, and everyday online shopping, it features Bangla & English internationalization, flash sales, order tracking, courier integrations, and customer/admin dashboards.
 
 ---
 
@@ -63,7 +63,7 @@
 ## 📁 Project Structure
 
 ```bash
-merxo-hub-e-commerse-client/
+shikkha-nova-shop/
 ├── src/
 │   ├── app/                      # Next.js 16 App Router Pages
 │   │   ├── _components/          # Homepage Hero & Category components
@@ -102,10 +102,10 @@ Clone the repository and install project dependencies:
 
 ```bash
 # Clone the repository
-git clone https://github.com/alaminislam3203/merxo-hub.git
+git clone https://github.com/alaminislam3203/shikkha-nova-shop.git
 
 # Navigate into the project folder
-cd Merxo-Hub-E-Commerse-Client
+cd Shikkha-Nova-Shop
 
 # Install dependencies
 npm install
@@ -154,8 +154,6 @@ This application is optimized for seamless deployment on **Vercel**:
 
 <div align="center">
 
-Designed & Developed with ❤️ by **Al Amin Islam & Merxo Team**
-
-© 2026 **Merxo Hub**. All rights reserved.
+© 2026 **Shikkha Nova Shop**. All rights reserved.
 
 </div>

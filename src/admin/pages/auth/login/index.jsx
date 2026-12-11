@@ -217,7 +217,7 @@ const LoginPage = () => {
             </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-2 tracking-tight">
               Welcome Back <br />
-              <span className="text-[#7c3aed]">Your Company Console</span>
+              <span className="text-[#7c3aed]">Shikkha Nova Shop Admin</span>
             </h2>
             <p className="text-gray-500 text-sm">
               Please enter your details to sign in
@@ -275,12 +275,12 @@ const LoginPage = () => {
               disabled={isLoading}
               className="w-full !bg-gradient-to-r !from-[#7c3aed] !to-[#6d28d9] hover:!from-[#6d28d9] hover:!to-[#5b21b6] !text-white !font-bold !py-4 !rounded-xl !mt-4 shadow-indigo-500/30 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 transition-all duration-300"
             >
-              {isLoading ? t('auth.loggingIn') : 'Sign In to Console'}
+              {isLoading ? t('auth.loggingIn') : 'Sign In to Admin'}
             </SubmitButton>
 
             <div className="mt-8 text-center">
               <p className="text-xs text-gray-400 font-medium">
-                © 2026 Merxodevsollutions. All rights reserved.
+                © 2026 Shikkha Nova Shop. All rights reserved.
               </p>
             </div>
           </form>

@@ -99,7 +99,7 @@ export default function ResellerRegisterForm() {
               <h1 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-gray-900">
                 {r?.heading}{' '}
                 <span className="bg-gradient-to-r from-slate-900 to-slate-500 bg-clip-text text-transparent">
-                  {company?.companyName || 'Merxo Hub'}
+                  {company?.companyName || 'Shikkha Nova Shop'}
                 </span>
               </h1>
               <p className="mt-3 text-sm sm:text-base text-gray-600 max-w-xl">

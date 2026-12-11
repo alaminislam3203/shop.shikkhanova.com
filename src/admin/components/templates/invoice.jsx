@@ -88,8 +88,8 @@ const InvoiceDownload = ({
       doc.setPage(i);
       doc.setFontSize(8);
       doc.setTextColor("#666666");
-      // Bottom left: "restro-fx" at 14mm from left
-      doc.text("restro-fx", 14, 287);
+      // Bottom left: "Shikkha Nova Shop" at 14mm from left
+      doc.text("Shikkha Nova Shop", 14, 287);
       // Bottom right: Page number at 190mm from left with right alignment
       doc.text(`Page ${i} of ${pageCount}`, 190, 287, { align: "right" });
     }

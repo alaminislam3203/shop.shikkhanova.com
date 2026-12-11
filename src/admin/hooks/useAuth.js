@@ -18,12 +18,12 @@ const useAuth = () => {
   useEffect(() => {
     if (!isAuthenticated) {
       setAuthChecked(true);
-      document.title = 'Merxo-Hub Console';
+      document.title = 'Shikkha Nova Shop Admin';
       return;
     }
 
     if (isLoading && !data) {
-      document.title = 'Loading... - Merxo-Hub Console';
+      document.title = 'Loading... - Shikkha Nova Shop Admin';
       return;
     }
 
@@ -31,16 +31,16 @@ const useAuth = () => {
 
     if (data) {
       dispatch(userDetailsFetched(data));
-      const companyName = data.companyName || data.name || 'Merxo-Hub';
+      const companyName = data.companyName || data.name || 'Shikkha Nova Shop';
       const companyId = data.companyId || '';
 
       if (companyId) {
-        document.title = `${companyName} (${companyId}) - Merxo-Hub Console`;
+        document.title = `${companyName} (${companyId}) - Shikkha Nova Shop Admin`;
       } else {
-        document.title = `${companyName} - Merxo-Hub Console`;
+        document.title = `${companyName} - Shikkha Nova Shop Admin`;
       }
     } else {
-      document.title = 'Merxo-Hub Console';
+      document.title = 'Shikkha Nova Shop Admin';
     }
   }, [isSuccess, data, dispatch, isAuthenticated, isLoading]);
 

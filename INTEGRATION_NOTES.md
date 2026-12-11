@@ -3,7 +3,7 @@
 ## Completed Integration
 
 ### 1. Environment Configuration
-- Created `.env.example` with `COMPANY_ID=merxo-hub`
+- Created `.env.example` with `COMPANY_ID=shikkha-nova-shop`
 - Created API configuration utility (`src/lib/api-config.ts`)
 - Backend API URL: `http://localhost:8000` (configurable via `NEXT_PUBLIC_API_URL`)
 

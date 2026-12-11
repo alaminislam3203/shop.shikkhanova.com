@@ -363,7 +363,7 @@ export default function SideNav({ isMobileMenuOpen, setIsMobileMenuOpen }) {
     user?.company?.name ||
     user?.storeName ||
     user?.name ||
-    'Merxo Hub';
+    'Shikkha Nova Shop';
   const companyLogo = user?.companyLogo || user?.company?.logo || user?.logo;
 
   const toggleSidebar = () => {

@@ -178,6 +178,6 @@ export function resolveCompanyId(
     req.headers.get('x-company-id') ||
     url.searchParams.get('companyId') ||
     process.env.NEXT_PUBLIC_COMPANY_ID ||
-    'merxo-hub'
+    'shikkha-nova-shop'
   );
 }

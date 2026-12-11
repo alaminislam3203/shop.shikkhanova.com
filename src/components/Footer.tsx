@@ -80,22 +80,22 @@ const Footer = () => {
     return () => { mounted = false; };
   }, [companyId]);
 
-  const companyName = companyInfo?.companyName || '';
-  const branchLocation = companyInfo?.branchLocation || '।';
+  const companyName = companyInfo?.companyName || 'Shikkha Nova Shop';
+  const branchLocation = companyInfo?.branchLocation || 'Bangladesh';
   const phone = companyInfo?.phone || '';
-  const email = companyInfo?.email || '';
+  const email = companyInfo?.email || 'shikkhanova@gmail.com';
 
   const fallbackCategories = [
-    { name: 'Shirt', slug: 'shirt' },
-    { name: 'T-Shirt', slug: 't-shirt' },
-    { name: 'Mug', slug: 'mug' },
-    { name: 'Pen', slug: 'pen' },
-    { name: ' Keychain', slug: 'keychain' },
-    { name: 'Badge', slug: 'badge' },
-    { name: 'Promo Items', slug: 'promo-items' },
+    { name: 'Books & Guides', slug: 'books-and-guides' },
+    { name: 'Stationery', slug: 'stationery' },
+    { name: 'Study Essentials', slug: 'study-essentials' },
+    { name: 'Notebooks & Pens', slug: 'notebooks-and-pens' },
+    { name: 'Electronics & Gadgets', slug: 'electronics-and-gadgets' },
+    { name: 'Fashion & Lifestyle', slug: 'fashion-and-lifestyle' },
+    { name: 'Home & Living', slug: 'home-and-living' },
     { name: 'Gift Items', slug: 'gift-items' },
     { name: 'Accessories', slug: 'accessories' },
-    { name: 'Custom Products', slug: 'custom-products' },
+    { name: 'Daily Essentials', slug: 'daily-essentials' },
   ];
 
   const isLoading = isCompanyLoading || isCategoriesLoading;
@@ -141,7 +141,7 @@ const Footer = () => {
               <MdOutlineEmail />
             </Link>
             <Link
-              href="https://www.facebook.com/merxodevsolutions"
+              href="https://www.facebook.com"
               target="_blank"
               rel="noopener noreferrer"
               className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"
@@ -149,7 +149,7 @@ const Footer = () => {
               <FaFacebookF />
             </Link>
             <Link
-              href="https://youtube.com/@merxodevsolutions?si=PJqjqCJvb1ukXmH4"
+              href="https://www.youtube.com"
               target="_blank"
               rel="noopener noreferrer"
               className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"
@@ -165,7 +165,7 @@ const Footer = () => {
               <FaWhatsapp />
             </Link>
             <Link
-              href="https://x.com/merxodev"
+              href="https://x.com"
               target="_blank"
               rel="noopener noreferrer"
               className="border border-gray-500 rounded-lg p-2 text-lg hover:border-white hover:text-white transition-all duration-200 ease-linear cursor-pointer"

@@ -142,7 +142,7 @@ const ContactUs = () => {
     {
       icon: FiMail,
       title: d?.emailTitle || 'ইমেইল',
-      content: companyInfo?.email || 'merxodevsolutions@gmail.com',
+      content: companyInfo?.email || 'shikkhanova@gmail.com',
       description: d?.emailDesc || 'সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর',
     },
     {

@@ -306,7 +306,7 @@ export default function ConnectedAppsPage() {
       name: 'Loom',
       url: 'https://loom.com',
       description:
-        'Connect Merxo Hub with Loom to automatically capture, transcribe, and organize video messages.',
+        'Connect Shikkha Nova Shop with Loom to automatically capture, transcribe, and organize video messages.',
       icon: <BrandIcons.Loom className="w-6 h-6" />,
       status: true,
     },
@@ -315,7 +315,7 @@ export default function ConnectedAppsPage() {
       name: 'Dropbox',
       url: 'https://dropbox.com',
       description:
-        'Connect Merxo Hub with Dropbox to capture, transcribe, and organize video insights automatically',
+        'Connect Shikkha Nova Shop with Dropbox to capture, transcribe, and organize video insights automatically',
       icon: <BrandIcons.Dropbox className="w-6 h-6" />,
       status: false,
     },
@@ -324,7 +324,7 @@ export default function ConnectedAppsPage() {
       name: 'Zapier',
       url: 'https://zapier.com',
       description:
-        'Connect Merxo Hub with Zapier to automate workflows between Merxo Hub and thousands of apps, enabling seamless data',
+        'Connect Shikkha Nova Shop with Zapier to automate workflows between Shikkha Nova Shop and thousands of apps, enabling seamless data',
       icon: <BrandIcons.Zapier className="w-6 h-6" />,
       status: true,
     },
@@ -333,7 +333,7 @@ export default function ConnectedAppsPage() {
       name: 'Github',
       url: 'https://github.com',
       description:
-        'Connect Merxo Hub with Github to track repositories, pull requests, and commits, allowing Merxo Hub to',
+        'Connect Shikkha Nova Shop with Github to track repositories, pull requests, and commits, allowing Shikkha Nova Shop to',
       icon: (
         <BrandIcons.Github className="w-6 h-6 text-gray-900 dark:text-white" />
       ),
@@ -344,7 +344,7 @@ export default function ConnectedAppsPage() {
       name: 'Jira',
       url: 'https://jira.atlassian.com',
       description:
-        'Connect Merxo Hub with Jira to sync issues, tickets, and project updates, giving Merxo Hub full context to analyze progress',
+        'Connect Shikkha Nova Shop with Jira to sync issues, tickets, and project updates, giving Shikkha Nova Shop full context to analyze progress',
       icon: <BrandIcons.Jira className="w-6 h-6" />,
       status: false,
     },
@@ -353,7 +353,7 @@ export default function ConnectedAppsPage() {
       name: 'Confluence',
       url: 'https://confluence.atlassian.com',
       description:
-        'Connect Merxo Hub with Confluence to centralize documentation, sync knowledge, and enhance',
+        'Connect Shikkha Nova Shop with Confluence to centralize documentation, sync knowledge, and enhance',
       icon: <BrandIcons.Confluence className="w-6 h-6" />,
       status: false,
     },
@@ -365,7 +365,7 @@ export default function ConnectedAppsPage() {
       name: 'Gitlab',
       url: 'https://gitlab.com',
       description:
-        'Integrate Merxo Hub with GitLab to seamlessly sync your repositories and manage issues more effectively.',
+        'Integrate Shikkha Nova Shop with GitLab to seamlessly sync your repositories and manage issues more effectively.',
       icon: <BrandIcons.Gitlab className="w-5 h-5" />,
       rating: 5.0,
       connectedCount: '100K+',
@@ -375,7 +375,7 @@ export default function ConnectedAppsPage() {
       name: 'Notion',
       url: 'https://notion.com',
       description:
-        'Integrate Merxo Hub with Notion to effectively centralize all your notes and tasks in one convenient location.',
+        'Integrate Shikkha Nova Shop with Notion to effectively centralize all your notes and tasks in one convenient location.',
       icon: (
         <BrandIcons.Notion className="w-5 h-5 text-gray-900 dark:text-white" />
       ),
@@ -387,7 +387,7 @@ export default function ConnectedAppsPage() {
       name: 'Gmail',
       url: 'https://gmail.com',
       description:
-        'Integrate Merxo Hub with your Gmail account to seamlessly extract valuable insights and actionable items.',
+        'Integrate Shikkha Nova Shop with your Gmail account to seamlessly extract valuable insights and actionable items.',
       icon: <BrandIcons.Gmail className="w-5 h-5" />,
       rating: 4.9,
       connectedCount: '1M+',
@@ -550,7 +550,7 @@ export default function ConnectedAppsPage() {
               Your Integrations
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              View, connect, and manage your integrations with Merxo Hub.
+              View, connect, and manage your integrations with Shikkha Nova Shop.
             </p>
           </div>
           <Button variant="ghost" size="icon" className="text-gray-400">

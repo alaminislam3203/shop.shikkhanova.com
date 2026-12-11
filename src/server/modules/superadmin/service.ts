@@ -54,8 +54,8 @@ export async function createSuperadmin(dto: CreateSuperadminInput) {
     try {
       await sendMail({
         to: dto.email,
-        subject: 'Your Merxo-Hub Super Admin account',
-        text: `Your Merxo-Hub Super Admin account is ready.\nEmail: ${dto.email}\nPassword: ${dto.password}\nLogin: ${loginUrl}`,
+        subject: 'Your Shikkha Nova Shop Super Admin account',
+        text: `Your Shikkha Nova Shop Super Admin account is ready.\nEmail: ${dto.email}\nPassword: ${dto.password}\nLogin: ${loginUrl}`,
         html: `<p>Hi <strong>${dto.name}</strong>, your Super Admin account is ready.</p><p>Email: ${dto.email}<br/>Temporary password: ${dto.password}</p><p><a href="${loginUrl}">Go to Login</a></p>`,
       });
     } catch (err) {
@@ -170,7 +170,7 @@ export async function setupWildcardDomain() {
   const railwayServiceId = process.env.RAILWAY_SERVICE_ID ?? null;
   const railwayServiceDomain =
     process.env.RAILWAY_SERVICE_DOMAIN ?? process.env.RAILWAY_DOMAIN ?? null;
-  const mainDomain = process.env.MAIN_DOMAIN ?? 'console.innowavecart.app';
+  const mainDomain = process.env.MAIN_DOMAIN ?? 'shikkhanovashop.com';
 
   if (
     !zoneId ||

@@ -1,6 +1,6 @@
 export const EmailTemplates = {
   getWelcomeEmailTemplate(user: any, password: string): string {
-    const companyName = user?.companyName || 'Merxo-Hub';
+    const companyName = user?.companyName || 'Shikkha Nova Shop';
     const loginUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
     return `
 <!DOCTYPE html>
@@ -18,7 +18,7 @@ export const EmailTemplates = {
   },
 
   getUserUpdateTemplate(user: any, newPassword?: string): string {
-    const companyName = user?.companyName || 'Merxo-Hub';
+    const companyName = user?.companyName || 'Shikkha Nova Shop';
     return `
 <!DOCTYPE html>
 <html>
@@ -53,7 +53,7 @@ export const EmailTemplates = {
     tempPassword: string,
     subdomainUrl: string,
   ): string {
-    const companyName = user?.companyName || 'Merxo-Hub';
+    const companyName = user?.companyName || 'Shikkha Nova Shop';
     return `
 <!DOCTYPE html>
 <html>

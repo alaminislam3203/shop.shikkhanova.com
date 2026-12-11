@@ -87,7 +87,7 @@ export async function uploadMediaFile(
     try {
       const result = await new Promise<any>((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream(
-          { folder: 'merxo-hub', resource_type: 'image' },
+          { folder: 'shikkha-nova-shop', resource_type: 'image' },
           (error, res) => {
             if (error) reject(error);
             else resolve(res);

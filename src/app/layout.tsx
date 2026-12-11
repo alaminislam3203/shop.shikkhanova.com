@@ -15,33 +15,34 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Merxo Hub - E-commerse',
-    template: '%s | MerxoHub',
+    default: 'Shikkha Nova Shop - Books, Educational Supplies & Online Shopping',
+    template: '%s | Shikkha Nova Shop',
   },
   description:
-    'FreeStyle - Premium T-shirt brand. Shop quality menswear and stylish apparel.',
+    'Shikkha Nova Shop - Your trusted online store for books, educational supplies, stationery, gadgets, fashion, and everyday essentials across Bangladesh.',
   keywords: [
-    't-shirt',
-    'menswear',
-    'apparel',
-    'FreeStyle',
-    'Merxo-Hub',
-    'fashion',
-    'clothing',
+    'Shikkha Nova Shop',
+    'Shikkha Nova',
+    'books',
+    'educational supplies',
+    'stationery',
+    'online shopping',
+    'ecommerce',
+    'Bangladesh',
   ],
-  authors: [{ name: 'Merxo-Hub' }],
-  creator: 'Merxo-Hub',
+  authors: [{ name: 'Shikkha Nova Shop' }],
+  creator: 'Shikkha Nova Shop',
   openGraph: {
-    title: 'Merxo Hub - E-commerse',
+    title: 'Shikkha Nova Shop - Books, Educational Supplies & Online Shopping',
     description:
-      'Merxo Hub - Premium T-shirt brand. Shop quality menswear and stylish apparel.',
+      'Shikkha Nova Shop - Shop books, educational supplies, stationery, gadgets, fashion, and everyday essentials online.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Merxo Hub - E-commerse',
+    title: 'Shikkha Nova Shop - Books, Educational Supplies & Online Shopping',
     description:
-      'Merxo Hub - Premium T-shirt brand. Shop quality menswear and stylish apparel.',
+      'Shikkha Nova Shop - Shop books, educational supplies, stationery, gadgets, fashion, and everyday essentials online.',
   },
   robots: {
     index: true,
