@@ -147,7 +147,7 @@ const Footer = () => {
               <MdOutlineEmail />
             </Link>
             <Link
-              href="https://www.facebook.com"
+              href="https://www.facebook.com/ShikkhaNova"
               target="_blank"
               rel="noopener noreferrer"
               className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-[#0d6efd] hover:text-white hover:border-[#0d6efd] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
@@ -155,7 +155,7 @@ const Footer = () => {
               <FaFacebookF />
             </Link>
             <Link
-              href="https://www.youtube.com"
+              href="https://www.youtube.com/@shikkhanova"
               target="_blank"
               rel="noopener noreferrer"
               className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-[#C8102E] hover:text-white hover:border-[#C8102E] shadow-sm transition-all duration-200 ease-linear cursor-pointer"
@@ -163,7 +163,11 @@ const Footer = () => {
               <FaYoutube />
             </Link>
             <Link
-              href="https://api.whatsapp.com/send/?phone=8801712592519&text&type=phone_number&app_absent=0"
+              href={(() => {
+                const digits = (phone || '01712592519').replace(/[^\d]/g, '');
+                const waNumber = digits.startsWith('88') ? digits : `88${digits}`;
+                return `https://api.whatsapp.com/send/?phone=${waNumber}&text&type=phone_number&app_absent=0`;
+              })()}
               target="_blank"
               rel="noopener noreferrer"
               className="border border-slate-200 bg-white text-slate-600 rounded-lg p-2 text-lg hover:bg-emerald-600 hover:text-white hover:border-emerald-600 shadow-sm transition-all duration-200 ease-linear cursor-pointer"

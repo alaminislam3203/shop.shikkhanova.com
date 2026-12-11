@@ -204,7 +204,7 @@ export async function setupWildcardDomain() {
     const records = listRes.data?.result ?? [];
     const zoneApex = mainDomain.includes('.')
       ? mainDomain.split('.').slice(-2).join('.')
-      : 'innowavecart.app';
+      : 'shikkhanova.com';
     const wildcardFqdn = `${wildcardName}.${zoneApex}`;
     const existing = Array.isArray(records)
       ? records.find((r: any) => r.name === wildcardFqdn)

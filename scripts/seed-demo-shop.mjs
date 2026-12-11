@@ -650,11 +650,86 @@ async function main() {
       }
     }
 
+    // 6. Seed Storefront Policies (Terms, Privacy Policy, Refund & Return Policy)
+    const policyDocs = [
+      {
+        table: 'tbl_terms_conditions',
+        content: `
+          <h2>১. একাউন্ট তৈরি ও গুগল সাইন-ইন</h2>
+          <p><strong>Shikkha Nova Shop (শিক্ষা নোভা শপ)</strong>-এ একাউন্ট তৈরি বা Google Sign-In ব্যবহার করার সময় সঠিক ও হালনাগাদ তথ্য প্রদান করুন। লগইন তথ্য নিরাপদ রাখা আপনার দায়িত্ব।</p>
+          <h2>২. অর্ডার, প্রাইস ও স্টক</h2>
+          <p>সাইটে প্রদর্শিত মূল্য, ফ্ল্যাশ সেল ও স্টক তথ্য পরিবর্তনশীল। অর্ডার কনফার্মেশন SMS, ইমেইল বা ড্যাশবোর্ডের মাধ্যমে জানানো হবে।</p>
+          <h2>৩. পেমেন্ট ও ডেলিভারি</h2>
+          <p>ক্যাশ অন ডেলিভারি (COD), বিকাশ, নগদ ও অনুমোদিত অনলাইন পেমেন্ট গেটওয়ে সমর্থিত। নীলফামারী সদরসহ সারাদেশে ২৪–৭২ ঘণ্টা থেকে ২–৫ কর্মদিবসের মধ্যে ডেলিভারি করা হয়।</p>
+          <h2>৪. রিটার্ন, রিফান্ড ও বই/গ্যাজেট শর্ত</h2>
+          <p>বইয়ের প্রিন্টিং ত্রুটি, ভুল এডিশন বা ক্ষতিগ্রস্ত গ্যাজেটের ক্ষেত্রে ডেলিভারির ৩–৭ কর্মদিবসের মধ্যে রিটার্ন ও রিপ্লেসমেন্ট/রিফান্ড সুবিধা প্রযোজ্য।</p>
+          <h2>৫. যোগাযোগ</h2>
+          <p><strong>Shikkha Nova Shop</strong> — জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী | হেল্পলাইন: ০১৭১২৫৯২৫১৯ | ইমেইল: shikkhanova@gmail.com</p>
+        `.trim(),
+      },
+      {
+        table: 'tbl_privacy_policy',
+        content: `
+          <h2>১. সংগৃহীত তথ্য ও Google Sign-In</h2>
+          <p><strong>Shikkha Nova Shop</strong> অর্ডার ডেলিভারি ও অ্যাকাউন্ট পরিচালনার জন্য আপনার নাম, মোবাইল নম্বর, ইমেইল ও ডেলিভারি ঠিকানা সংগ্রহ করে। Google Sign-In ব্যবহার করলে শুধুমাত্র আপনার নাম, ইমেইল ও প্রোফাইল ছবি নেওয়া হয়।</p>
+          <h2>২. পেমেন্ট ও ডেটা সিকিউরিটি</h2>
+          <p>আমরা কখনোই কার্ড নম্বর বা ব্যাংকিং পিন সার্ভারে সংরক্ষণ করি না। সব অনলাইন পেমেন্ট HTTPS/SSL সুরক্ষিত সার্টিফায়েড গেটওয়ের মাধ্যমে সম্পন্ন হয়।</p>
+          <h2>৩. থার্ড-পার্টি শেয়ারিং ও ডেলিভারি</h2>
+          <p>শুধুমাত্র পণ্য ডেলিভারির জন্য কুরিয়ার পার্টনারের (Steadfast / Pathao / RedX) সাথে আপনার নাম, ফোন ও ঠিকানা শেয়ার করা হয়।</p>
+          <h2>৪. ডেটা আপডেট ও ডিলিট অনুরোধ</h2>
+          <p>আপনার তথ্য আপডেট বা ডিলিট করতে চাইলে যোগাযোগ করুন: <strong>০১৭১২৫৯২৫১৯</strong> অথবা <strong>shikkhanova@gmail.com</strong> (জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী)।</p>
+        `.trim(),
+      },
+      {
+        table: 'tbl_refund_policy',
+        content: `
+          <h2>১. রিটার্ন সময়সীমা (৩–৭ কর্মদিবস)</h2>
+          <p><strong>Shikkha Nova Shop</strong> থেকে পণ্য ডেলিভারি পাওয়ার ৩–৭ কর্মদিবসের মধ্যে ভুল পণ্য, প্রিন্টিং ত্রুটি বা ড্যামেজড আইটেমের জন্য রিটার্ন/রিপ্লেসমেন্ট আবেদন করা যাবে।</p>
+          <h2>২. ক্যাটাগরি অনুযায়ী শর্ত</h2>
+          <ul>
+            <li><strong>বই ও একাডেমিক গাইড:</strong> পৃষ্ঠা ছেঁড়া, প্রিন্টিং ত্রুটি বা ভুল এডিশনে ফ্রি রিপ্লেসমেন্ট। বইয়ে লেখা বা দাগ থাকলে প্রযোজ্য নয়।</li>
+            <li><strong>স্টেশনারি ও স্টাডি কিট:</strong> অক্ষত সিল ও অব্যবহৃত অবস্থায় রিটার্নযোগ্য।</li>
+            <li><strong>স্টাডি গ্যাজেট ও ইলেকট্রনিক্স:</strong> অরিজিনাল বক্স, কেবল ও ওয়ারেন্টি কার্ডসহ ডিফেক্টিভ আইটেমে রিপ্লেস/রিফান্ড।</li>
+          </ul>
+          <h2>৩. রিফান্ড প্রক্রিয়া (৭–১০ কর্মদিবস)</h2>
+          <p>পণ্য যাচাইয়ের পর ৭–১০ কর্মদিবসের মধ্যে বিকাশ, নগদ, ব্যাংক বা মূল পেমেন্ট মেথডে রিফান্ড সম্পন্ন হয়। সহায়তার জন্য: <strong>০১৭১২৫৯২৫১৯</strong> | <strong>shikkhanova@gmail.com</strong>।</p>
+        `.trim(),
+      },
+    ];
+
+    for (const pDoc of policyDocs) {
+      const existing = await client.query(
+        `SELECT "id" FROM "${pDoc.table}" WHERE "companyId" = $1 AND "deletedAt" IS NULL ORDER BY "id" DESC LIMIT 1`,
+        [companyId],
+      );
+      if (existing.rows.length > 0) {
+        await client.query(
+          `UPDATE "${pDoc.table}" SET "content" = $1, "updatedAt" = NOW() WHERE "id" = $2`,
+          [pDoc.content, existing.rows[0].id],
+        );
+      } else {
+        await client.query(
+          `INSERT INTO "${pDoc.table}" ("content", "companyId", "createdAt", "updatedAt") VALUES ($1, $2, NOW(), NOW())`,
+          [pDoc.content, companyId],
+        );
+      }
+    }
+
+    // 7. Ensure Store SystemUser has Shikkha Nova Shop phone & location
+    await client.query(
+      `UPDATE "tbl_system_users"
+       SET "phone" = COALESCE(NULLIF("phone", ''), '01712592519'),
+           "branchLocation" = COALESCE(NULLIF("branchLocation", ''), 'জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী'),
+           "updatedAt" = NOW()
+       WHERE "companyId" = $1`,
+      [companyId],
+    );
+
     await client.query('COMMIT');
     console.log('Seed completed successfully!');
     const flashSaleCount = products.filter((p) => p.isFlashSell).length;
     console.log(
-      `Summary for ${companyId}: ${categories.length} categories, ${products.length} products (${flashSaleCount} Flash Sale), ${banners.length} banners, ${topItems.length} top product slides, ${mediaMeta.length} media items.`,
+      `Summary for ${companyId}: ${categories.length} categories, ${products.length} products (${flashSaleCount} Flash Sale), ${banners.length} banners, ${topItems.length} top product slides, ${mediaMeta.length} media items, 3 Shikkha Nova Shop policies.`,
     );
   } catch (err) {
     await client.query('ROLLBACK');

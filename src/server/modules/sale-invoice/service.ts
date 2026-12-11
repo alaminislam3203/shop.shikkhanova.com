@@ -114,7 +114,7 @@ export async function sendSaleInvoiceEmail(
   if (!customerEmail) throw BadRequest('Customer has no email address');
 
   const fromAddress =
-    process.env.SMTP_FROM ?? process.env.SMTP_USER ?? 'squadlog.studio@gmail.com';
+    process.env.SMTP_FROM ?? process.env.SMTP_USER ?? 'shikkhanova@gmail.com';
 
   let companyName = '';
   try {

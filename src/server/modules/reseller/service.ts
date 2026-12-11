@@ -203,7 +203,7 @@ export async function resellerMarkPayoutPaid(
     const adminEmail =
       process.env.RESELLER_ADMIN_EMAIL ||
       process.env.ADMIN_EMAIL ||
-      'xinxo.shop@gmail.com';
+      'shikkhanova@gmail.com';
     if (adminEmail) {
       await sendMail({
         to: adminEmail,

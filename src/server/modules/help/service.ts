@@ -37,7 +37,7 @@ export async function createHelpTicket(
   const saved = await repo.save(entity);
 
   try {
-    const adminEmail = process.env.ADMIN_EMAIL || 'ashikurovi2003@gmail.com';
+    const adminEmail = process.env.ADMIN_EMAIL || 'shikkhanova@gmail.com';
     await sendMail({
       to: adminEmail,
       subject: `New Support Issue from ${saved.email}`,

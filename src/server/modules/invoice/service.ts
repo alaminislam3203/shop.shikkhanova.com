@@ -162,7 +162,7 @@ export async function createInvoice(dto: {
   }
 
   try {
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@gmail.com';
+    const adminEmail = process.env.ADMIN_EMAIL || 'shikkhanova@gmail.com';
     const emailHtml = generateNewInvoiceAdminNotification(
       customer.name,
       customer.email,
@@ -454,7 +454,7 @@ export async function processBankPayment(dto: {
 
   try {
     const customer = invoice.customer;
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@gmail.com';
+    const adminEmail = process.env.ADMIN_EMAIL || 'shikkhanova@gmail.com';
     const emailHtml = generateBankPaymentAdminNotification(
       customer.name,
       customer.email,

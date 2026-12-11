@@ -465,7 +465,7 @@ export async function createSystemuser(
       const adminEmail =
         process.env.RESELLER_ADMIN_EMAIL ||
         process.env.ADMIN_EMAIL ||
-        'xinzo.shop@gmail.com';
+        'shikkhanova@gmail.com';
       await sendMail({
         to: adminEmail,
         subject: `${createdUser.companyName || createdUser.companyId} - New reseller account pending approval`,
@@ -691,7 +691,7 @@ export async function updateSystemuser(
       const adminEmail =
         process.env.RESELLER_ADMIN_EMAIL ||
         process.env.ADMIN_EMAIL ||
-        'xinzo.shop@gmail.com';
+        'shikkhanova@gmail.com';
       await sendMail({
         to: adminEmail,
         subject: `${updatedUser.companyName || updatedUser.companyId} - New reseller account pending approval`,

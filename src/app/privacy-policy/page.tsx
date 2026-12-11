@@ -238,7 +238,7 @@ const PrivacyPolicyPage = () => {
               {dict?.privacyPage?.contactCta}
             </a>
             <a
-              href="tel:01313334279"
+              href="tel:01712592519"
               className="px-5 py-2.5 rounded-lg border border-primary text-primary hover:bg-primary/10 text-sm font-medium"
             >
               {dict?.privacyPage?.callCta}

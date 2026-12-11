@@ -7,7 +7,7 @@ import type { ReturnPolicy } from "@/types/return-policy";
 import { useLanguage } from "@/context/LanguageContext";
 
 const RefundPolicyPage = () => {
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const [policyContent, setPolicyContent] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -238,6 +238,28 @@ const RefundPolicyPage = () => {
           </section>
         </article>
         )}
+      </section>
+
+      <section className="flex flex-col md:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-200">
+        <p className="text-sm text-gray-700 text-center md:text-left">
+          {lang === "en"
+            ? "Need help with a return or refund? Contact Shikkha Nova Shop support directly."
+            : "রিফান্ড বা রিটার্ন সংক্রান্ত সাহায্যের জন্য সরাসরি Shikkha Nova Shop সাপোর্ট টিমের সাথে যোগাযোগ করুন।"}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/contact-us"
+            className="px-5 py-2.5 rounded-lg bg-primary text-white hover:bg-primary/90 text-sm font-medium"
+          >
+            {lang === "en" ? "Contact Support" : "সাপোর্টে যোগাযোগ করুন"}
+          </a>
+          <a
+            href="tel:01712592519"
+            className="px-5 py-2.5 rounded-lg border border-primary text-primary hover:bg-primary/10 text-sm font-medium"
+          >
+            {lang === "en" ? "Call 01712592519" : "কল করুন: ০১৭১২৫৯২৫১৯"}
+          </a>
+        </div>
       </section>
     </main>
   );

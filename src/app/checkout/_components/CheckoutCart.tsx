@@ -103,7 +103,7 @@ const CheckoutCart = ({
       </div>
 
       <p className="text-xs text-center text-gray-400 mt-2 bg-gray-50 py-2 rounded-lg border border-gray-100">
-        {d?.contactSupport || "যেকোনো সমস্যায় নির্দ্বিধায় যোগাযোগ করুন- "} <span className="text-gray-600 font-medium">{contactPhone?.trim() || "01774617452"}</span>
+        {d?.contactSupport || "যেকোনো সমস্যায় নির্দ্বিধায় যোগাযোগ করুন- "} <span className="text-gray-600 font-medium">{contactPhone?.trim() || "01712592519"}</span>
       </p>
     </section>
   );

@@ -453,7 +453,7 @@ const ContactUs = () => {
                     <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                       <a
                         href={(() => {
-                          const raw = (companyInfo?.phone || '01313334279').replace(/[^\d]/g, '');
+                          const raw = (companyInfo?.phone || '01712592519').replace(/[^\d]/g, '');
                           return `https://wa.me/88${raw}`;
                         })()}
                         target="_blank"
@@ -477,7 +477,7 @@ const ContactUs = () => {
               <div className="relative h-[240px] sm:h-[300px] md:h-[350px]">
                 <iframe
                   title="Map"
-                  src={`https://www.google.com/maps?q=${encodeURIComponent(companyInfo?.branchLocation || 'সাতমাথা রোড, কামালকাছনা , রংপুর।')}&output=embed`}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(companyInfo?.branchLocation || 'জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী')}&output=embed`}
                   className="w-full h-full grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
                   style={{ border: 0 }}
                   loading="lazy"
