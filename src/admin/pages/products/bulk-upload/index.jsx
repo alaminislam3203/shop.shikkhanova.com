@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useBulkUploadProductsMutation } from "@/admin/features/product/productApiSlice";
 import { useGetCategoriesQuery } from "@/admin/features/category/categoryApiSlice";
 import toast from "react-hot-toast";
@@ -21,6 +22,7 @@ import { useSelector } from "react-redux";
 import * as XLSX from "xlsx";
 
 const BulkUploadPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
   const [bulkUploadProducts, { isLoading }] = useBulkUploadProductsMutation();
@@ -217,9 +219,9 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
               <ArrowLeft className="w-5 h-5 text-slate-600 dark:text-slate-400" />
             </Button>
             <div>
-              <div className="text-xs text-slate-500">Products</div>
+              <div className="text-xs text-slate-500">{t("nav.products", "Products")}</div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-slate-50">
-                Bulk Upload
+                {t("bulkUpload.title", "Bulk Upload")}
               </h1>
             </div>
           </div>
@@ -237,19 +239,19 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-slate-900 dark:text-slate-50">
-                    How it works
+                    {t("bulkUpload.howItWorks", "How it works")}
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-slate-400">
-                    Add many products at once with CSV or Excel
+                    {t("bulkUpload.howItWorksDesc", "Add many products at once with CSV or Excel")}
                   </p>
                 </div>
               </div>
               <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
-                  "Download the CSV or Excel template below",
-                  "Fill in your product details (name, price, categoryId, etc.)",
-                  "Upload your file here and check the preview",
-                  "Click Upload Products to import",
+                  t("bulkUpload.step1", "Download the CSV or Excel template below"),
+                  t("bulkUpload.step2", "Fill in your product details (name, price, categoryId, etc.)"),
+                  t("bulkUpload.step3", "Upload your file here and check the preview"),
+                  t("bulkUpload.step4", "Click Upload Products to import"),
                 ].map((step, i) => (
                   <li
                     key={i}
@@ -278,11 +280,11 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 </div>
                 <div>
                   <div className="font-semibold text-slate-900 dark:text-slate-50">
-                    CSV Template
+                    {t("bulkUpload.csvTemplate", "CSV Template")}
                   </div>
                   <div className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
                     <Download className="w-4 h-4" />
-                    Download .csv
+                    {t("bulkUpload.downloadCsv", "Download .csv")}
                   </div>
                 </div>
               </button>
@@ -296,11 +298,11 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 </div>
                 <div>
                   <div className="font-semibold text-slate-900 dark:text-slate-50">
-                    Excel Template
+                    {t("bulkUpload.excelTemplate", "Excel Template")}
                   </div>
                   <div className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
                     <Download className="w-4 h-4" />
-                    Download .xlsx
+                    {t("bulkUpload.downloadXlsx", "Download .xlsx")}
                   </div>
                 </div>
               </button>
@@ -310,7 +312,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden p-6">
               <label className="block">
                 <span className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3 block">
-                  Upload file
+                  {t("bulkUpload.uploadFile", "Upload file")}
                 </span>
                 <div
                   onDrop={handleDrop}
@@ -340,7 +342,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                         <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
                       </div>
                       <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                        Parsing file…
+                        {t("bulkUpload.parsingFile", "Parsing file…")}
                       </p>
                     </>
                   ) : file ? (
@@ -352,7 +354,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                         {file.name}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Click or drop a new file to replace
+                        {t("bulkUpload.clickOrDropReplace", "Click or drop a new file to replace")}
                       </p>
                     </>
                   ) : (
@@ -361,10 +363,10 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                         <Upload className="w-7 h-7 text-slate-500 dark:text-slate-400" />
                       </div>
                       <p className="text-sm font-semibold text-slate-900 dark:text-slate-50 mb-1">
-                        Drag and drop your file here
+                        {t("bulkUpload.dragDrop", "Drag and drop your file here")}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        or click to browse — CSV, .xls, .xlsx
+                        {t("bulkUpload.browseFormats", "or click to browse — CSV, .xls, .xlsx")}
                       </p>
                     </>
                   )}
@@ -378,7 +380,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
                   <Table2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50">
-                    Preview (first 5 rows)
+                    {t("bulkUpload.previewRows", "Preview (first 5 rows)")}
                   </h3>
                 </div>
                 <div className="overflow-x-auto">
@@ -424,13 +426,13 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
               <div className="flex items-center gap-3 mb-4">
                 <ClipboardList className="w-5 h-5 text-slate-500 dark:text-slate-400" />
                 <h3 className="font-semibold text-slate-900 dark:text-slate-50">
-                  Column reference
+                  {t("bulkUpload.columnReference", "Column reference")}
                 </h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                 <div>
                   <p className="font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    Required
+                    {t("bulkUpload.required", "Required")}
                   </p>
                   <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
                     <li><code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-medium">name</code> — Product name</li>
@@ -441,7 +443,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 </div>
                 <div>
                   <p className="font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    Optional
+                    {t("bulkUpload.optional", "Optional")}
                   </p>
                   <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
                     <li><code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-medium">discountPrice</code>, <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-medium">stock</code></li>
@@ -459,7 +461,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 onClick={() => navigate("/products")}
                 className="border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400"
               >
-                Cancel
+                {t("common.cancel", "Cancel")}
               </Button>
               <Button
                 onClick={handleSubmit}
@@ -469,12 +471,12 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 {isLoading ? (
                   <>
                     <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2 inline-block" />
-                    Uploading…
+                    {t("bulkUpload.uploading", "Uploading…")}
                   </>
                 ) : (
                   <>
                     <Upload className="w-4 h-4 mr-2" />
-                    Upload Products
+                    {t("bulkUpload.uploadProducts", "Upload Products")}
                   </>
                 )}
               </Button>
@@ -494,7 +496,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                       {results.success}
                     </p>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                      Succeeded
+                      {t("bulkUpload.succeeded", "Succeeded")}
                     </p>
                   </div>
                 </div>
@@ -509,7 +511,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                       {results.failed}
                     </p>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                      Failed
+                      {t("common.failed", "Failed")}
                     </p>
                   </div>
                 </div>
@@ -524,7 +526,7 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                       {results.total}
                     </p>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                      Total
+                      {t("orders.total", "Total")}
                     </p>
                   </div>
                 </div>
@@ -536,17 +538,17 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
                   <AlertCircle className="w-5 h-5 text-red-500" />
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50">
-                    Failed rows
+                    {t("bulkUpload.failedRows", "Failed rows")}
                   </h3>
                 </div>
                 <div className="overflow-x-auto max-h-72 overflow-y-auto">
                   <table className="w-full text-sm">
                     <thead className="bg-slate-50 dark:bg-slate-800/50 sticky top-0">
                       <tr>
-                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">Row</th>
-                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">SKU</th>
-                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">Name</th>
-                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">Error</th>
+                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">{t("bulkUpload.row", "Row")}</th>
+                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">{t("products.sku", "SKU")}</th>
+                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">{t("common.name", "Name")}</th>
+                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">{t("bulkUpload.error", "Error")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -569,16 +571,16 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
                 <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50">
-                    Successful products
+                    {t("bulkUpload.successfulProducts", "Successful products")}
                   </h3>
                 </div>
                 <div className="overflow-x-auto max-h-72 overflow-y-auto">
                   <table className="w-full text-sm">
                     <thead className="bg-slate-50 dark:bg-slate-800/50 sticky top-0">
                       <tr>
-                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">ID</th>
-                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">SKU</th>
-                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">Name</th>
+                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">{t("orders.id", "ID")}</th>
+                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">{t("products.sku", "SKU")}</th>
+                        <th className="px-4 py-3 text-left font-medium text-slate-700 dark:text-slate-300">{t("common.name", "Name")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -597,10 +599,10 @@ Product Name 2,SKU-002,200.00,,2,5,true,Another product description,,https://exa
 
             <div className="flex flex-wrap justify-end gap-3">
               <Button variant="outline" onClick={handleReset} className="border-slate-200 dark:border-slate-700">
-                Upload another file
+                {t("bulkUpload.uploadAnother", "Upload another file")}
               </Button>
               <Button onClick={() => navigate("/products")} className="bg-indigo-600 hover:bg-indigo-700 text-white">
-                Back to Products
+                {t("bulkUpload.backToProducts", "Back to Products")}
               </Button>
             </div>
           </div>

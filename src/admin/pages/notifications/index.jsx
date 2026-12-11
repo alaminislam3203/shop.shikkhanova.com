@@ -551,7 +551,7 @@ const NotificationsPage = () => {
                 <div key={group} className="space-y-4">
                   <div className="flex items-center gap-4">
                     <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                      {group}
+                      {t(`notifications.group.${group.toLowerCase()}`, group)}
                     </h2>
                     <div className="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
                   </div>
@@ -645,7 +645,7 @@ const NotificationsPage = () => {
                                 </span>
                                 {notification.orderId && (
                                   <span className="flex items-center gap-1 text-xs font-medium text-[#976DF7] dark:text-blue-400 bg-[#976DF7]/10 dark:bg-blue-900/20 px-2 py-0.5 rounded-md">
-                                    Order #
+                                    {t("orders.order", "Order")} #
                                     {String(notification.orderId).slice(-6)}
                                   </span>
                                 )}

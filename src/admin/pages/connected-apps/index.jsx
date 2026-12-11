@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Search,
   Settings,
@@ -298,6 +299,7 @@ const BrandIcons = {
  * A premium dashboard for managing third-party integrations and app connections.
  */
 export default function ConnectedAppsPage() {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
 
   const yourIntegrations = [
@@ -402,14 +404,14 @@ export default function ConnectedAppsPage() {
           <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
             <Zap className="w-6 h-6" />
           </div>
-          Connected Apps
+          {t('nav.connectedApps', 'Connected Apps')}
         </h1>
 
         <div className="relative w-full md:max-w-md">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
             type="text"
-            placeholder="Search integration"
+            placeholder={t('connectedApps.searchPlaceholder', 'Search integration')}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             className="w-full h-11 pl-11 pr-4 rounded-full border-none bg-white dark:bg-[#1a1f26] shadow-sm text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none"
@@ -422,11 +424,10 @@ export default function ConnectedAppsPage() {
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8 relative z-10">
           <div>
             <h2 className="text-2xl font-bold mb-2">
-              Supercharge Your Workflow
+              {t('connectedApps.bannerTitle', 'Supercharge Your Workflow')}
             </h2>
             <p className="text-indigo-100 dark:text-indigo-200 max-w-2xl">
-              Combine your favorite tools into ready-to-use workflows and
-              automate repetitive tasks effortlessly.
+              {t('connectedApps.bannerDesc', 'Combine your favorite tools into ready-to-use workflows and automate repetitive tasks effortlessly.')}
             </p>
           </div>
           <div className="flex gap-3">
@@ -434,10 +435,10 @@ export default function ConnectedAppsPage() {
               variant="outline"
               className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white rounded-xl backdrop-blur-sm"
             >
-              Create your own
+              {t('connectedApps.createYourOwn', 'Create your own')}
             </Button>
             <Button className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-xl font-semibold">
-              Browse bundling
+              {t('connectedApps.browseBundling', 'Browse bundling')}
             </Button>
           </div>
         </div>
@@ -461,16 +462,16 @@ export default function ConnectedAppsPage() {
                 </div>
               </div>
             </div>
-            <h3 className="font-bold text-sm mb-1">Developer Workflow Pack</h3>
+            <h3 className="font-bold text-sm mb-1">{t('connectedApps.devPack', 'Developer Workflow Pack')}</h3>
             <p className="text-xs text-gray-500 mb-4 flex-1">
-              Simplify development from code to collaboration.
+              {t('connectedApps.devPackDesc', 'Simplify development from code to collaboration.')}
             </p>
             <Button
               variant="outline"
               size="sm"
               className="w-full rounded-lg text-xs font-semibold h-8 hover:bg-gray-50"
             >
-              View bundling
+              {t('connectedApps.viewBundling', 'View bundling')}
             </Button>
           </div>
 
@@ -493,17 +494,17 @@ export default function ConnectedAppsPage() {
               </div>
             </div>
             <h3 className="font-bold text-sm mb-1">
-              Designer Productivity Pack
+              {t('connectedApps.designPack', 'Designer Productivity Pack')}
             </h3>
             <p className="text-xs text-gray-500 mb-4 flex-1">
-              Transform your ideas into polished results with AI.
+              {t('connectedApps.designPackDesc', 'Transform your ideas into polished results with AI.')}
             </p>
             <Button
               variant="outline"
               size="sm"
               className="w-full rounded-lg text-xs font-semibold h-8 hover:bg-gray-50"
             >
-              View bundling
+              {t('connectedApps.viewBundling', 'View bundling')}
             </Button>
           </div>
 
@@ -526,17 +527,17 @@ export default function ConnectedAppsPage() {
               </div>
             </div>
             <h3 className="font-bold text-sm mb-1">
-              Support Automation Suite Pack
+              {t('connectedApps.supportPack', 'Support Automation Suite Pack')}
             </h3>
             <p className="text-xs text-gray-500 mb-4 flex-1">
-              Automate support replies to keep chats flowing.
+              {t('connectedApps.supportPackDesc', 'Automate support replies to keep chats flowing.')}
             </p>
             <Button
               variant="outline"
               size="sm"
               className="w-full rounded-lg text-xs font-semibold h-8 hover:bg-gray-50"
             >
-              View bundling
+              {t('connectedApps.viewBundling', 'View bundling')}
             </Button>
           </div>
         </div>
@@ -547,10 +548,10 @@ export default function ConnectedAppsPage() {
         <div className="flex justify-between items-center mb-6">
           <div>
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-              Your Integrations
+              {t('connectedApps.yourIntegrations', 'Your Integrations')}
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              View, connect, and manage your integrations with Shikkha Nova Shop.
+              {t('connectedApps.yourIntegrationsDesc', 'View, connect, and manage your integrations with Shikkha Nova Shop.')}
             </p>
           </div>
           <Button variant="ghost" size="icon" className="text-gray-400">
@@ -593,10 +594,10 @@ export default function ConnectedAppsPage() {
               <div className="flex items-center justify-between pt-4 border-t border-gray-50 dark:border-gray-800">
                 <div className="flex gap-4 text-xs font-semibold">
                   <button className="text-gray-900 dark:text-white hover:text-indigo-500 transition-colors">
-                    Integration Detail
+                    {t('connectedApps.integrationDetail', 'Integration Detail')}
                   </button>
                   <button className="text-red-500 hover:text-red-600 transition-colors">
-                    Remove
+                    {t('common.remove', 'Remove')}
                   </button>
                 </div>
                 <Switch
@@ -614,11 +615,10 @@ export default function ConnectedAppsPage() {
         <div className="flex justify-between items-center mb-6">
           <div>
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-              Recommended to add
+              {t('connectedApps.recommendedToAdd', 'Recommended to add')}
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Discover popular integrations that are trusted by countless users
-              to significantly.
+              {t('connectedApps.recommendedDesc', 'Discover popular integrations that are trusted by countless users.')}
             </p>
           </div>
           <Button variant="ghost" size="icon" className="text-gray-400">
@@ -668,14 +668,14 @@ export default function ConnectedAppsPage() {
                   size="sm"
                   className="h-8 rounded-lg text-xs font-semibold gap-1.5 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 dark:hover:bg-indigo-900/20 dark:hover:border-indigo-800"
                 >
-                  <Plus className="w-3 h-3" /> Add Integration
+                  <Plus className="w-3 h-3" /> {t('connectedApps.addIntegration', 'Add Integration')}
                 </Button>
                 <div className="flex items-center gap-1 text-[10px] font-semibold text-gray-400 uppercase">
                   <div className="flex -space-x-1.5 mr-1">
                     <div className="w-4 h-4 rounded-full bg-gray-200 border border-white dark:border-gray-800"></div>
                     <div className="w-4 h-4 rounded-full bg-gray-300 border border-white dark:border-gray-800"></div>
                   </div>
-                  {app.connectedCount} connected
+                  {app.connectedCount} {t('connectedApps.connected', 'connected')}
                 </div>
               </div>
             </div>

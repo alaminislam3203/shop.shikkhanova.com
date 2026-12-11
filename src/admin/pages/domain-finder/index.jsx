@@ -95,11 +95,10 @@ const DomainFinderPage = () => {
         >
           <div className="space-y-4">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 dark:from-violet-400 dark:via-indigo-400 dark:to-purple-400 pb-2">
-              Find your perfect domain
+              {t("domainFinder.title", "Find your perfect domain")}
             </h1>
             <p className="text-gray-600 dark:text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">
-              Search across 500+ TLDs instantly. Secure your brand identity with
-              the world's most reliable domain registrar.
+              {t("domainFinder.subtitle", "Search across 500+ TLDs instantly. Secure your brand identity with the world's most reliable domain registrar.")}
             </p>
           </div>
 
@@ -114,7 +113,7 @@ const DomainFinderPage = () => {
                     : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
                 }`}
               >
-                Domain search
+                {t("domainFinder.domainSearch", "Domain search")}
               </button>
               <button
                 onClick={() => setActiveTab("generator")}
@@ -125,7 +124,7 @@ const DomainFinderPage = () => {
                 }`}
               >
                 <Sparkles className="w-4 h-4 text-amber-500" />
-                AI Generator
+                {t("domainFinder.aiGenerator", "AI Generator")}
               </button>
             </div>
           </div>
@@ -137,7 +136,7 @@ const DomainFinderPage = () => {
               <Search className="ml-4 w-5 h-5 text-gray-400" />
               <Input
                 type="text"
-                placeholder="Type the domain you want (e.g., mybrand.com)"
+                placeholder={t("domainFinder.searchPlaceholder", "Type the domain you want (e.g., mybrand.com)")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
@@ -152,7 +151,7 @@ const DomainFinderPage = () => {
                 {isSearching ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (
-                  "Search"
+                  t("common.search", "Search")
                 )}
               </Button>
             </div>
@@ -194,14 +193,14 @@ const DomainFinderPage = () => {
                           {mainResult.domain}
                           {mainResult.available && (
                             <span className="text-xs font-medium px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                              Available
+                              {t("domainFinder.available", "Available")}
                             </span>
                           )}
                         </h2>
                         <p className="text-gray-500 dark:text-gray-400 mt-1">
                           {mainResult.available
-                            ? "Congratulations! This domain is available."
-                            : "Sorry, this domain is already taken."}
+                            ? t("domainFinder.availableMsg", "Congratulations! This domain is available.")
+                            : t("domainFinder.takenMsg", "Sorry, this domain is already taken.")}
                         </p>
                       </div>
                     </div>
@@ -219,7 +218,7 @@ const DomainFinderPage = () => {
                           </span>
                         </div>
                         <Button className="w-full md:w-auto bg-gray-900 dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 rounded-xl h-12 px-8 font-semibold text-lg">
-                          Add to Cart
+                          {t("domainFinder.addToCart", "Add to Cart")}
                         </Button>
                       </div>
                     )}
@@ -231,7 +230,7 @@ const DomainFinderPage = () => {
               {results.length > 1 && (
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">
-                    More Options
+                    {t("domainFinder.moreOptions", "More Options")}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {results.slice(1).map((result, index) => (
@@ -253,11 +252,11 @@ const DomainFinderPage = () => {
                             <div className="flex items-center gap-2 mt-1">
                               {result.available ? (
                                 <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                                  <Check className="w-3 h-3" /> Available
+                                  <Check className="w-3 h-3" /> {t("domainFinder.available", "Available")}
                                 </span>
                               ) : (
                                 <span className="text-xs font-medium text-red-600 dark:text-red-400 flex items-center gap-1">
-                                  <XCircle className="w-3 h-3" /> Taken
+                                  <XCircle className="w-3 h-3" /> {t("domainFinder.taken", "Taken")}
                                 </span>
                               )}
                             </div>
@@ -280,7 +279,7 @@ const DomainFinderPage = () => {
                                 size="sm"
                                 className="mt-2 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 p-0 h-auto font-medium flex items-center gap-1 group-hover:translate-x-1 transition-transform"
                               >
-                                Buy Now <ArrowRight className="w-4 h-4" />
+                                {t("domainFinder.buyNow", "Buy Now")} <ArrowRight className="w-4 h-4" />
                               </Button>
                             )}
                           </div>
@@ -328,11 +327,10 @@ const DomainFinderPage = () => {
                 <Globe className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                Global Reach
+                {t("domainFinder.globalReach", "Global Reach")}
               </h3>
               <p className="text-gray-500 dark:text-gray-400 text-sm">
-                Connect with customers worldwide using our premium domain
-                extensions and reliable DNS services.
+                {t("domainFinder.globalReachDesc", "Connect with customers worldwide using our premium domain extensions and reliable DNS services.")}
               </p>
             </div>
             <div className="bg-white dark:bg-[#1a1f26] p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm">
@@ -340,11 +338,10 @@ const DomainFinderPage = () => {
                 <Check className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                Instant Activation
+                {t("domainFinder.instantActivation", "Instant Activation")}
               </h3>
               <p className="text-gray-500 dark:text-gray-400 text-sm">
-                Get your domain up and running in minutes with our streamlined
-                setup process and auto-configuration.
+                {t("domainFinder.instantActivationDesc", "Get your domain up and running in minutes with our streamlined setup process and auto-configuration.")}
               </p>
             </div>
             <div className="bg-white dark:bg-[#1a1f26] p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm">
@@ -352,11 +349,10 @@ const DomainFinderPage = () => {
                 <Sparkles className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                AI Suggestions
+                {t("domainFinder.aiSuggestions", "AI Suggestions")}
               </h3>
               <p className="text-gray-500 dark:text-gray-400 text-sm">
-                Not sure what to pick? Let our AI generate creative and
-                available domain names for your brand.
+                {t("domainFinder.aiSuggestionsDesc", "Not sure what to pick? Let our AI generate creative and available domain names for your brand.")}
               </p>
             </div>
           </div>

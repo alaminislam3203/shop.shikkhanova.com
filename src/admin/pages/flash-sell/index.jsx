@@ -239,7 +239,7 @@ const FlashSellPage = () => {
           discount: (
             <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 border border-rose-100 dark:border-rose-500/20 w-fit">
               <Percent className="w-3 h-3" />
-              {discount}% OFF
+              {discount}% {t("flashSell.off", "OFF")}
             </div>
           ),
           duration: (
@@ -254,7 +254,7 @@ const FlashSellPage = () => {
                       })
                     : "-"}
                 </span>
-                <span className="text-gray-400">to</span>
+                <span className="text-gray-400">{t("flashSell.to", "to")}</span>
                 <span className="font-medium text-gray-700 dark:text-gray-300">
                   {endTime
                     ? endTime.toLocaleDateString(undefined, {
@@ -304,12 +304,12 @@ const FlashSellPage = () => {
                   variant="ghost"
                   className="h-8 w-8 p-0 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
                 >
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("common.openMenu", "Open menu")}</span>
                   <MoreHorizontal className="h-4 w-4 text-gray-500" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-[160px]">
-                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("common.actions", "Actions")}</DropdownMenuLabel>
                 <DropdownMenuItem
                   onClick={() => navigate(`/products/${product.id}`)}
                   className="cursor-pointer"
@@ -451,7 +451,7 @@ const FlashSellPage = () => {
         {/* Title + Description */}
         <div>
           <h1 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-white">
-            Flash Sell Management
+            {t("flashSell.managementTitle", "Flash Sell Management")}
           </h1>
 
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -546,7 +546,7 @@ const FlashSellPage = () => {
                       {t("flashSell.selectProducts")}
                     </h3>
                     <p className="text-sm text-gray-500">
-                      {selectedProducts.length} products selected
+                      {selectedProducts.length} {t("flashSell.productsSelected", "products selected")}
                     </p>
                   </div>
                   <Button
@@ -572,7 +572,7 @@ const FlashSellPage = () => {
                         {t("flashSell.noAvailableProducts")}
                       </p>
                       <p className="text-sm text-gray-500 mt-1 max-w-xs text-center">
-                        All active products are already in flash sell or hidden.
+                        {t("flashSell.noAvailableProductsHint", "All active products are already in flash sell or hidden.")}
                       </p>
                     </div>
                   ) : (
@@ -670,7 +670,7 @@ const FlashSellPage = () => {
                   <div className="p-6 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-white/5 backdrop-blur-sm">
                     <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
                       <Zap className="w-5 h-5 text-indigo-500 fill-indigo-500" />
-                      Configuration
+                      {t("flashSell.configuration", "Configuration")}
                     </h3>
                   </div>
 
@@ -714,14 +714,14 @@ const FlashSellPage = () => {
                         render={({ field }) => (
                           <TextField
                             label={t("flashSell.flashPriceOptional")}
-                            placeholder="Optional price override"
+                            placeholder={t("flashSell.optionalPricePlaceholder", "Optional price override")}
                             type="number"
                             step="0.01"
                             value={field.value}
                             onChange={field.onChange}
                             error={errors.flashSellPrice?.message}
                             inputClassName="bg-gray-50 dark:bg-black/20 border-gray-200 dark:border-gray-700 focus:bg-white dark:focus:bg-black/40 transition-all"
-                            helperText="Leave empty to keep original price"
+                            helperText={t("flashSell.leaveEmptyHelper", "Leave empty to keep original price")}
                           />
                         )}
                       />
@@ -737,7 +737,7 @@ const FlashSellPage = () => {
                       {isSetting ? (
                         <span className="flex items-center gap-2">
                           <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                          Processing...
+                          {t("common.processing", "Processing...")}
                         </span>
                       ) : (
                         <>

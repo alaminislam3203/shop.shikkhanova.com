@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
 import {
   Check,
@@ -418,6 +419,7 @@ const formatPrice = (value) => {
 };
 
 const OptimizedUpgradePlan = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const currentUser = useSelector((state) => state.auth?.user);
   const userPackageId = currentUser?.packageId ?? currentUser?.package?.id;
@@ -477,12 +479,13 @@ const OptimizedUpgradePlan = () => {
         rawPrice: rawPrice != null ? String(rawPrice) : null,
         rawDiscount: rawDiscount != null ? String(rawDiscount) : null,
         features: features.length ? features : ["—"],
-        buttonText: isUserPackage ? "Active plan" : "Choose Plan",
-        badge: isUserPackage ? "Current" : pkg.isFeatured ? "Popular" : null,
+        buttonText: isUserPackage ? t("upgradePlan.activePlan", "Active plan") : t("upgradePlan.choosePlan", "Choose Plan"),
+        badge: isUserPackage ? t("upgradePlan.current", "Current") : pkg.isFeatured ? t("upgradePlan.popular", "Popular") : null,
+        isCurrentBadge: isUserPackage,
         isUserPackage,
       };
     });
-  }, [packagesList, userPackageId]);
+  }, [packagesList, userPackageId, t]);
 
   // Select user's package by default when plans load
   useEffect(() => {
@@ -766,7 +769,7 @@ const OptimizedUpgradePlan = () => {
           <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-800 p-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-amber-800 dark:text-amber-200 font-medium flex items-center gap-2">
               <RotateCcw className="w-4 h-4 flex-shrink-0" />
-              Your last upgrade wasn’t completed. Revert to your previous plan?
+              {t("upgradePlan.revertBannerText", "Your last upgrade wasn’t completed. Revert to your previous plan?")}
             </p>
             <button
               type="button"
@@ -777,12 +780,12 @@ const OptimizedUpgradePlan = () => {
               {isReverting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Reverting...
+                  {t("upgradePlan.reverting", "Reverting...")}
                 </>
               ) : (
                 <>
                   <RotateCcw className="w-4 h-4" />
-                  Revert to previous plan
+                  {t("upgradePlan.revertBtn", "Revert to previous plan")}
                 </>
               )}
             </button>
@@ -813,16 +816,16 @@ const OptimizedUpgradePlan = () => {
                 {currentPlan && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-full text-xs font-bold shadow-lg shadow-purple-600/20">
                     <Flame className="w-3.5 h-3.5" />
-                    {currentPlan.badge === "Current"
-                      ? "Current plan"
-                      : "Most Popular"}
+                    {currentPlan.isCurrentBadge
+                      ? t("upgradePlan.currentPlan", "Current plan")
+                      : t("upgradePlan.mostPopular", "Most Popular")}
                   </span>
                 )}
               </div>
 
               <div>
                 <h2 className="text-gray-600 dark:text-gray-400 text-lg font-semibold mb-1">
-                  Your current package
+                  {t("upgradePlan.yourCurrentPackage", "Your current package")}
                 </h2>
                 {currentPlan?.subtitle && (
                   <p className="text-gray-500 dark:text-gray-500 text-sm">
@@ -839,7 +842,7 @@ const OptimizedUpgradePlan = () => {
                       : "—"}
                   </span>
                   <span className="text-gray-600 dark:text-gray-400 text-sm font-medium">
-                    per seat/month · billed annually
+                    {t("upgradePlan.perSeatMonth", "per seat/month · billed annually")}
                   </span>
                 </div>
                 {currentPlan && currentPlan.price !== "—" && (
@@ -858,7 +861,7 @@ const OptimizedUpgradePlan = () => {
                           )}
                         </span>
                         <span className="inline-flex items-center gap-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-0.5 rounded text-xs font-bold border border-green-200 dark:border-green-800">
-                          Save{" "}
+                          {t("upgradePlan.save", "Save")}{" "}
                           {Math.round(
                             (1 -
                               parseFloat(
@@ -875,7 +878,7 @@ const OptimizedUpgradePlan = () => {
                         </span>
                       </>
                     ) : null}
-                    Billed monthly
+                    {t("upgradePlan.billedMonthly", "Billed monthly")}
                   </p>
                 )}
               </div>
@@ -890,11 +893,11 @@ const OptimizedUpgradePlan = () => {
                     ?.scrollIntoView?.({ behavior: "smooth" })
                 }
               >
-                {currentPlan ? "Compare & upgrade" : "View plans"}
+                {currentPlan ? t("upgradePlan.compareAndUpgrade", "Compare & upgrade") : t("upgradePlan.viewPlans", "View plans")}
               </motion.button>
 
               <p className="text-center text-xs text-gray-500 dark:text-gray-400">
-                14-day money-back guarantee · Cancel anytime
+                {t("upgradePlan.moneyBackGuarantee", "14-day money-back guarantee · Cancel anytime")}
               </p>
             </motion.div>
 
@@ -908,8 +911,8 @@ const OptimizedUpgradePlan = () => {
               <p className="text-gray-900 dark:text-white font-bold text-base flex items-center gap-2">
                 <span className="text-purple-600">✓</span>
                 {currentPlan
-                  ? `${currentPlan.name} includes:`
-                  : "Everything in our plans:"}
+                  ? `${currentPlan.name} ${t("upgradePlan.includes", "includes:")}`
+                  : t("upgradePlan.everythingInPlans", "Everything in our plans:")}
               </p>
 
               <div className="space-y-3">
@@ -981,7 +984,7 @@ const OptimizedUpgradePlan = () => {
             animate={{ opacity: 1 }}
           >
             <div className="text-gray-500 dark:text-gray-400">
-              Loading packages…
+              {t("upgradePlan.loadingPackages", "Loading packages…")}
             </div>
           </motion.div>
         ) : packagesError ? (
@@ -991,19 +994,19 @@ const OptimizedUpgradePlan = () => {
             animate={{ opacity: 1 }}
           >
             <p className="text-red-700 dark:text-red-300 font-medium mb-2">
-              Failed to load packages
+              {t("upgradePlan.failedToLoadPackages", "Failed to load packages")}
             </p>
             <p className="text-sm text-red-600 dark:text-red-400 mb-4">
               {packagesErrorDetail?.data?.message ||
                 packagesErrorDetail?.error ||
-                "Check your connection and try again."}
+                t("upgradePlan.checkConnection", "Check your connection and try again.")}
             </p>
             <button
               type="button"
               onClick={() => refetchPackages()}
               className="px-4 py-2 rounded-lg bg-purple-600 text-white font-medium hover:bg-purple-700"
             >
-              Retry
+              {t("common.retry", "Retry")}
             </button>
           </motion.div>
         ) : !plans.length ? (
@@ -1012,7 +1015,7 @@ const OptimizedUpgradePlan = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            No packages available. Contact support to add plans.
+            {t("upgradePlan.noPackages", "No packages available. Contact support to add plans.")}
           </motion.div>
         ) : (
           <motion.div
@@ -1088,7 +1091,7 @@ const OptimizedUpgradePlan = () => {
                       <span
                         className={`text-sm ${isActive ? "text-purple-100" : "text-gray-500 dark:text-gray-400"}`}
                       >
-                        /year
+                        /{t("upgradePlan.year", "year")}
                       </span>
                     </div>
                     {plan.rawPrice &&
@@ -1102,7 +1105,7 @@ const OptimizedUpgradePlan = () => {
                             ${formatPrice(plan.rawPrice)}
                           </span>
                           <span className="inline-flex items-center gap-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-1.5 py-0.5 rounded text-xs font-bold">
-                            Save{" "}
+                            {t("upgradePlan.save", "Save")}{" "}
                             {Math.round(
                               (1 -
                                 parseFloat(plan.rawDiscount) /
@@ -1197,11 +1200,11 @@ const OptimizedUpgradePlan = () => {
             <div className="flex items-center gap-3 mb-2">
               <Book className="w-6 h-6 text-purple-600" />
               <h3 className="text-2xl font-bold text-gray-900">
-                Compare features by plan
+                {t("upgradePlan.compareFeatures", "Compare features by plan")}
               </h3>
             </div>
             <p className="text-sm text-gray-500 ml-9">
-              Easily compare features across all available plans.
+              {t("upgradePlan.compareFeaturesDesc", "Easily compare features across all available plans.")}
             </p>
           </div>
 
@@ -1217,7 +1220,7 @@ const OptimizedUpgradePlan = () => {
               >
                 <div className="p-4 font-bold text-gray-900 flex items-center">
                   <span className="text-purple-600 font-bold text-sm bg-purple-50 px-2 py-1 rounded">
-                    Feature
+                    {t("upgradePlan.feature", "Feature")}
                   </span>
                 </div>
                 {plans.map((plan, idx) => (
@@ -1232,7 +1235,7 @@ const OptimizedUpgradePlan = () => {
                     {plan.name}
                     {plan.isUserPackage && (
                       <span className="block text-xs font-normal text-purple-600 mt-0.5">
-                        Your plan
+                        {t("upgradePlan.yourPlan", "Your plan")}
                       </span>
                     )}
                   </div>
@@ -1301,7 +1304,7 @@ const OptimizedUpgradePlan = () => {
                           onClick={() => setShowAllFeatures((v) => !v)}
                           className="text-purple-600 text-xs font-bold flex items-center gap-1 hover:text-purple-700 bg-white border border-purple-200 px-3 py-1.5 rounded-full shadow-sm hover:shadow transition-all"
                         >
-                          {showAllFeatures ? "Show less" : "View all features"}
+                          {showAllFeatures ? t("upgradePlan.showLess", "Show less") : t("upgradePlan.viewAllFeatures", "View all features")}
                           <ChevronRight
                             className={`w-3 h-3 transition-transform ${showAllFeatures ? "-rotate-90" : "rotate-90"}`}
                           />
@@ -1321,8 +1324,8 @@ const OptimizedUpgradePlan = () => {
               className="text-blue-600 text-sm font-bold flex items-center gap-1 hover:text-blue-700"
             >
               {isExpanded
-                ? "Hide Detailed Plan Comparison"
-                : "Show Detailed Plan Comparison"}
+                ? t("upgradePlan.hideComparison", "Hide Detailed Plan Comparison")
+                : t("upgradePlan.showComparison", "Show Detailed Plan Comparison")}
               <motion.div
                 animate={{ rotate: isExpanded ? 180 : 0 }}
                 transition={{ duration: 0.3 }}
@@ -1349,7 +1352,7 @@ const OptimizedUpgradePlan = () => {
         >
           {/* Header */}
           <div className="p-8 border-b border-gray-200 flex items-center justify-between">
-            <h3 className="text-xl font-bold text-gray-900">Billing History</h3>
+            <h3 className="text-xl font-bold text-gray-900">{t("upgradePlan.billingHistory", "Billing History")}</h3>
             <motion.span
               className="text-sm text-gray-500 font-medium"
               initial={{ opacity: 0 }}
@@ -1357,8 +1360,8 @@ const OptimizedUpgradePlan = () => {
               transition={{ delay: 0.6 }}
             >
               {selectedRows.size > 0
-                ? `${selectedRows.size} selected`
-                : `${billingHistory.length} invoices`}
+                ? `${selectedRows.size} ${t("upgradePlan.selected", "selected")}`
+                : `${billingHistory.length} ${t("upgradePlan.invoicesCount", "invoices")}`}
             </motion.span>
           </div>
 
@@ -1383,24 +1386,24 @@ const OptimizedUpgradePlan = () => {
                       checked={selectedRows.size === billingHistory.length}
                     />
                   </th>
-                  <th className="text-left p-4 font-bold text-gray-600">No</th>
+                  <th className="text-left p-4 font-bold text-gray-600">{t("upgradePlan.no", "No")}</th>
                   <th className="text-left p-4 font-bold text-gray-600">
-                    Invoices
+                    {t("nav.invoices", "Invoices")}
                   </th>
                   <th className="text-left p-4 font-bold text-gray-600">
-                    Created Date
+                    {t("upgradePlan.createdDate", "Created Date")}
                   </th>
                   <th className="text-left p-4 font-bold text-gray-600">
-                    Amount
+                    {t("creditNotes.amount", "Amount")}
                   </th>
                   <th className="text-left p-4 font-bold text-gray-600">
-                    Plan
+                    {t("upgradePlan.plan", "Plan")}
                   </th>
                   <th className="text-left p-4 font-bold text-gray-600">
-                    Status
+                    {t("common.status", "Status")}
                   </th>
                   <th className="text-right p-4 font-bold text-gray-600">
-                    Action
+                    {t("common.actions", "Action")}
                   </th>
                 </tr>
               </thead>
@@ -1409,13 +1412,13 @@ const OptimizedUpgradePlan = () => {
                   {invoicesLoading ? (
                     <tr>
                       <td colSpan={8} className="p-8 text-center text-gray-500">
-                        Loading invoices...
+                        {t("upgradePlan.loadingInvoices", "Loading invoices...")}
                       </td>
                     </tr>
                   ) : billingHistory.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="p-8 text-center text-gray-500">
-                        No invoices yet.
+                        {t("upgradePlan.noInvoices", "No invoices yet.")}
                       </td>
                     </tr>
                   ) : (
@@ -1483,7 +1486,7 @@ const OptimizedUpgradePlan = () => {
                               className="inline-flex items-center gap-2 px-3 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-sm font-medium"
                             >
                               <Download className="w-4 h-4" />
-                              Download invoice
+                              {t("resellers.downloadInvoice", "Download invoice")}
                             </motion.button>
                           </motion.div>
                         </td>
@@ -1508,7 +1511,7 @@ const OptimizedUpgradePlan = () => {
               transition={{ delay: 0.75 }}
             >
               <p className="text-xs text-gray-500 uppercase font-semibold">
-                Total Invoices
+                {t("upgradePlan.totalInvoices", "Total Invoices")}
               </p>
               <p className="text-3xl font-bold text-gray-900 mt-2">
                 {billingHistory.length}
@@ -1520,7 +1523,7 @@ const OptimizedUpgradePlan = () => {
               transition={{ delay: 0.8 }}
             >
               <p className="text-xs text-gray-500 uppercase font-semibold">
-                Total Paid
+                {t("upgradePlan.totalPaid", "Total Paid")}
               </p>
               <p className="text-3xl font-bold text-green-600 mt-2">
                 ৳{totalPaidFromInvoices.toFixed(2)}
@@ -1532,9 +1535,9 @@ const OptimizedUpgradePlan = () => {
               transition={{ delay: 0.85 }}
             >
               <p className="text-xs text-gray-500 uppercase font-semibold">
-                Status
+                {t("common.status", "Status")}
               </p>
-              <p className="text-3xl font-bold text-blue-600 mt-2">Active</p>
+              <p className="text-3xl font-bold text-blue-600 mt-2">{t("common.active", "Active")}</p>
             </motion.div>
           </motion.div>
         </motion.div>

@@ -115,12 +115,12 @@ export default function BannersOffersPage() {
       {/* --- HEADER --- */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-12">
         <h1 className="text-4xl font-extrabold text-[#0b121e] dark:text-white tracking-tight">
-          Banners & Offers
+          {t('nav.bannersOffers', 'Banners & Offers')}
         </h1>
 
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2.5 text-xs font-bold text-[#0b121e]/60 dark:text-white/40">
-            <span>Data Refreshed</span>
+            <span>{t('bannersOffers.dataRefreshed', 'Data Refreshed')}</span>
             <RefreshCw className="w-3.5 h-3.5 text-blue-500 cursor-pointer" />
           </div>
           <div className="bg-gray-50 dark:bg-white/5 py-3 px-6 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm text-sm font-bold text-[#0b121e] dark:text-white">
@@ -166,7 +166,7 @@ export default function BannersOffersPage() {
                   $476,3k
                 </span>
                 <p className="text-[11px] font-black uppercase text-gray-400 tracking-widest">
-                  Total Balance
+                  {t('bannersOffers.totalBalance', 'Total Balance')}
                 </p>
               </div>
             </div>
@@ -181,7 +181,7 @@ export default function BannersOffersPage() {
         {/* Row 1, Col 5: Transactions Mini Card */}
         <div className="md:col-span-1 lg:col-span-1">
           <BalanceCard
-            title="Transactions"
+            title={t('bannersOffers.transactions', 'Transactions')}
             amount="32,987"
             color="bg-gradient-to-br from-[#0bd79c] to-[#04a074]"
             icon={CreditCard}
@@ -197,13 +197,13 @@ export default function BannersOffersPage() {
             </div>
             <div className="space-y-6 flex-1 flex flex-col justify-center">
               <h4 className="text-2xl font-extrabold text-[#0b121e] dark:text-white leading-tight">
-                Worldwide Transactions
+                {t('bannersOffers.worldwideTransactions', 'Worldwide Transactions')}
               </h4>
               <p className="text-xs font-bold text-gray-400 leading-relaxed uppercase tracking-widest px-4">
-                100% Open Source - No sign up required
+                {t('bannersOffers.openSourceDesc', '100% Open Source - No sign up required')}
               </p>
               <Button className="w-full bg-[#0ac9a3] hover:bg-[#09b692] text-white rounded-2xl h-14 font-black shadow-lg shadow-teal-500/20">
-                Try for Free
+                {t('bannersOffers.tryForFree', 'Try for Free')}
               </Button>
             </div>
           </motion.div>
@@ -229,10 +229,10 @@ export default function BannersOffersPage() {
             <div className="space-y-6 relative z-10">
               <MegaphoneIcon />
               <h3 className="text-4xl font-black text-[#0b121e] italic uppercase tracking-tighter">
-                Hot Offer!
+                {t('bannersOffers.hotOffer', 'Hot Offer!')}
               </h3>
               <Button className="bg-white text-rose-500 hover:bg-gray-50 rounded-2xl h-14 px-10 font-black shadow-xl shadow-gray-200/50 flex items-center gap-2">
-                Get Discount <Tag className="w-4 h-4" />
+                {t('bannersOffers.getDiscount', 'Get Discount')} <Tag className="w-4 h-4" />
               </Button>
             </div>
             <div className="absolute top-4 left-4 w-6 h-6 border-2 border-[#0b121e]/10 rounded-full" />
@@ -268,13 +268,13 @@ export default function BannersOffersPage() {
             </p>
           </div>
           <Button className="bg-[#0ac9a3] hover:bg-[#09b692] rounded-2xl h-12 px-8 font-black">
-            Subscribe
+            {t('bannersOffers.subscribe', 'Subscribe')}
           </Button>
         </div>
 
         <div className="lg:col-span-4 bg-white dark:bg-[#1a1f26]/40 border-[2px] border-blue-600 rounded-[24px] p-8 flex items-center justify-center relative overflow-hidden group">
           <h5 className="font-black text-blue-600 text-lg flex items-center gap-3">
-            Best offers for subscribers
+            {t('bannersOffers.bestOffers', 'Best offers for subscribers')}
             <Gift className="w-6 h-6 animate-bounce" />
           </h5>
           <div className="absolute right-0 top-0 h-full w-12 bg-blue-600 flex items-center justify-center">
@@ -287,16 +287,16 @@ export default function BannersOffersPage() {
             <Smartphone className="w-5 h-5 text-white" />
           </div>
           <h5 className="text-2xl font-black text-[#0b121e] italic uppercase italic">
-            Hot Offer!
+            {t('bannersOffers.hotOffer', 'Hot Offer!')}
           </h5>
         </div>
       </div>
 
       {/* --- FOOTER --- */}
       <footer className="mt-20 pt-8 border-t border-gray-50 dark:border-gray-800 flex justify-between items-center text-[10px] text-gray-400 font-black uppercase tracking-widest">
-        <span>Shikkha Nova Shop Promo Engine v2.0</span>
+        <span>{t('bannersOffers.promoEngine', 'Shikkha Nova Shop Promo Engine v2.0')}</span>
         <div className="flex items-center gap-2">
-          <span>Powered by</span>
+          <span>{t('bannersOffers.poweredBy', 'Powered by')}</span>
           <span className="text-[#0066ff]">Shikkha Nova Shop</span>
         </div>
       </footer>

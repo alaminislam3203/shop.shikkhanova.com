@@ -526,25 +526,25 @@ const ResellersListPage = () => {
                                 <thead>
                                   <tr className="border-b border-slate-200 dark:border-slate-800">
                                     <th className="px-3 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400">
-                                      ID
+                                      {t("orders.id", "ID")}
                                     </th>
                                     <th className="px-3 py-2 text-right text-xs font-medium text-slate-500 dark:text-slate-400">
-                                      Amount
+                                      {t("creditNotes.amount", "Amount")}
                                     </th>
                                     <th className="px-3 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400">
-                                      Status
+                                      {t("common.status", "Status")}
                                     </th>
                                     <th className="px-3 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400">
-                                      Requested
+                                      {t("resellers.requested", "Requested")}
                                     </th>
                                     <th className="px-3 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400">
-                                      Paid at
+                                      {t("resellers.paidAt", "Paid at")}
                                     </th>
                                     <th className="px-3 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400">
-                                      Payment details
+                                      {t("resellers.paymentDetails", "Payment details")}
                                     </th>
                                     <th className="px-3 py-2 text-right text-xs font-medium text-slate-500 dark:text-slate-400">
-                                      Action
+                                      {t("common.actions", "Action")}
                                     </th>
                                   </tr>
                                 </thead>
@@ -746,7 +746,7 @@ const ResellersListPage = () => {
                 max="100"
                 value={commissionEditValue}
                 onChange={(e) => setCommissionEditValue(e.target.value)}
-                placeholder="e.g. 10"
+                placeholder={t("resellers.commissionPlaceholder", "e.g. 10")}
                 className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50"
               />
               <span className="text-slate-500 dark:text-slate-400 text-sm">%</span>

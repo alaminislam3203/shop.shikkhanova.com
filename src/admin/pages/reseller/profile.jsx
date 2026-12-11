@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {
@@ -11,6 +12,7 @@ import TextField from "@/admin/components/input/TextField";
 import { User, Mail, Phone, Building2, KeyRound } from "lucide-react";
 
 const ResellerProfilePage = () => {
+  const { t } = useTranslation();
   const { data: user, isLoading } = useGetCurrentUserQuery();
   const [updateCurrentUser, { isLoading: isSaving }] = useUpdateCurrentUserMutation();
   const [changePassword, { isLoading: isChangingPassword }] = useChangePasswordMutation();
@@ -83,7 +85,7 @@ const ResellerProfilePage = () => {
   if (isLoading && !user) {
     return (
       <div className="p-6">
-        <p className="text-sm text-slate-500">Loading profile...</p>
+        <p className="text-sm text-slate-500">{t("resellerPortal.loadingProfile", "Loading profile...")}</p>
       </div>
     );
   }
@@ -97,10 +99,10 @@ const ResellerProfilePage = () => {
           </div>
           <div>
             <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
-              My Profile
+              {t("nav.myProfile", "My Profile")}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Update your reseller information and contact details.
+              {t("resellerPortal.updateProfileDesc", "Update your reseller information and contact details.")}
             </p>
           </div>
         </div>
@@ -109,12 +111,12 @@ const ResellerProfilePage = () => {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,2.2fr)_minmax(0,1.8fr)] items-start">
         <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
           <h2 className="mb-4 text-sm font-semibold text-slate-900 dark:text-slate-50">
-            Profile details
+            {t("resellerPortal.profileDetails", "Profile details")}
           </h2>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <TextField
-              label="Full name"
-              placeholder="Enter your name"
+              label={t("resellerPortal.fullName", "Full name")}
+              placeholder={t("resellerPortal.enterName", "Enter your name")}
               register={register}
               name="name"
               error={errors.name}
@@ -122,8 +124,8 @@ const ResellerProfilePage = () => {
             />
 
             <TextField
-              label="Email"
-              placeholder="Enter your email"
+              label={t("authPages.emailLabel", "Email")}
+              placeholder={t("resellerPortal.enterEmail", "Enter your email")}
               register={register}
               name="email"
               error={errors.email}
@@ -132,8 +134,8 @@ const ResellerProfilePage = () => {
             />
 
             <TextField
-              label="Phone"
-              placeholder="Enter your phone"
+              label={t("resellers.phone", "Phone")}
+              placeholder={t("resellerPortal.enterPhone", "Enter your phone")}
               register={register}
               name="phone"
               error={errors.phone}
@@ -141,8 +143,8 @@ const ResellerProfilePage = () => {
             />
 
             <TextField
-              label="Company name"
-              placeholder="Enter your company name"
+              label={t("settings.companyName", "Company name")}
+              placeholder={t("resellerPortal.enterCompanyName", "Enter your company name")}
               register={register}
               name="companyName"
               error={errors.companyName}
@@ -156,7 +158,7 @@ const ResellerProfilePage = () => {
                 disabled={isSaving}
                 className="rounded-full bg-indigo-600 px-6 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
               >
-                {isSaving ? "Saving..." : "Save changes"}
+                {isSaving ? t("common.saving", "Saving...") : t("common.saveChanges", "Save changes")}
               </Button>
             </div>
           </form>
@@ -166,7 +168,7 @@ const ResellerProfilePage = () => {
           <div className="space-y-4">
             <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
               <h2 className="mb-4 text-sm font-semibold text-slate-900 dark:text-slate-50">
-                Account overview
+                {t("resellerPortal.accountOverview", "Account overview")}
               </h2>
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold uppercase text-white">
@@ -195,14 +197,14 @@ const ResellerProfilePage = () => {
               <div className="mt-4 space-y-2 text-xs text-slate-500 dark:text-slate-400">
                 <p>
                   <span className="font-medium text-slate-600 dark:text-slate-300">
-                    Role:
+                    {t("resellerPortal.roleLabel", "Role:")}
                   </span>{" "}
                   {user.role || "RESELLER"}
                 </p>
                 {user.createdAt && (
                   <p>
                     <span className="font-medium text-slate-600 dark:text-slate-300">
-                      Joined:
+                      {t("resellerPortal.joinedLabel", "Joined:")}
                     </span>{" "}
                     {new Date(user.createdAt).toLocaleDateString()}
                   </p>
@@ -213,32 +215,32 @@ const ResellerProfilePage = () => {
             <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
               <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-50">
                 <KeyRound className="h-4 w-4" />
-                Change password
+                {t("resellerPortal.changePassword", "Change password")}
               </h2>
               <form
                 onSubmit={handleSubmitPassword(onPasswordSubmit)}
                 className="space-y-3"
               >
                 <TextField
-                  label="Current password"
+                  label={t("resellerPortal.currentPassword", "Current password")}
                   type="password"
-                  placeholder="Enter current password"
+                  placeholder={t("resellerPortal.enterCurrentPassword", "Enter current password")}
                   register={registerPassword}
                   name="oldPassword"
                   error={passwordErrors.oldPassword}
                 />
                 <TextField
-                  label="New password"
+                  label={t("resellerPortal.newPassword", "New password")}
                   type="password"
-                  placeholder="Enter new password"
+                  placeholder={t("resellerPortal.enterNewPassword", "Enter new password")}
                   register={registerPassword}
                   name="newPassword"
                   error={passwordErrors.newPassword}
                 />
                 <TextField
-                  label="Confirm new password"
+                  label={t("resellerPortal.confirmNewPassword", "Confirm new password")}
                   type="password"
-                  placeholder="Re-enter new password"
+                  placeholder={t("resellerPortal.reenterNewPassword", "Re-enter new password")}
                   register={registerPassword}
                   name="confirmPassword"
                   error={passwordErrors.confirmPassword}
@@ -249,7 +251,7 @@ const ResellerProfilePage = () => {
                     disabled={isChangingPassword}
                     className="rounded-full bg-slate-900 px-6 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
                   >
-                    {isChangingPassword ? "Updating..." : "Update password"}
+                    {isChangingPassword ? t("common.updating", "Updating...") : t("common.updatePassword", "Update password")}
                   </Button>
                 </div>
               </form>

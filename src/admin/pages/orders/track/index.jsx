@@ -196,14 +196,14 @@ const OrderTrackPage = () => {
                 <div className="flex gap-2">
                   <span className="hidden md:flex items-center px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider animate-pulse">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2" />
-                    Live Status
+                    {t('orders.liveStatus', 'Live Status')}
                   </span>
                   <Button
                     variant="outline"
                     size="icon"
                     onClick={handleShare}
                     className="rounded-full bg-white/50 dark:bg-slate-800/50 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 transition-colors"
-                    title="Share Status"
+                    title={t('orders.shareStatus', 'Share Status')}
                   >
                     <Share2 className="w-4 h-4" />
                   </Button>
@@ -244,7 +244,7 @@ const OrderTrackPage = () => {
                 {isLoading ? (
                   <span className="flex items-center justify-center gap-2">
                     <div className="w-5 h-5 border-2 border-white/30 dark:border-slate-900/30 border-t-white dark:border-t-slate-900 rounded-full animate-spin" />
-                    <span className="hidden md:inline">Tracking...</span>
+                    <span className="hidden md:inline">{t('orders.tracking', 'Tracking...')}</span>
                   </span>
                 ) : (
                   <span className="flex items-center justify-center gap-2">
@@ -486,10 +486,10 @@ const OrderTrackPage = () => {
                       </div>
                       <div>
                         <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-                          Have an issue with your order?
+                          {t('orders.haveIssue', 'Have an issue with your order?')}
                         </h4>
                         <p className="text-sm text-slate-600 dark:text-slate-400">
-                          Our support team is here to help you 24/7
+                          {t('orders.supportTeam247', 'Our support team is here to help you 24/7')}
                         </p>
                       </div>
                     </div>
@@ -526,7 +526,7 @@ const OrderTrackPage = () => {
                 <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">
                   {order?.tracking?.[0]?.messageEn ||
                     order?.tracking?.[0]?.messageBn ||
-                    "We couldn't find any order with that tracking number. Please check the number and try again."}
+                    t('orders.trackNotFoundMsg', "We couldn't find any order with that tracking number. Please check the number and try again.")}
                 </p>
               </motion.div>
             )}
