@@ -190,7 +190,7 @@ export default function ProductDescriptionSection({
                   <Sparkles
                     className={`w-3.5 h-3.5 ${summaryLoading ? 'animate-spin' : ''}`}
                   />
-                  {summaryLoading ? 'Generating...' : 'AI দিয়ে লেখো'}
+                  {summaryLoading ? t('productForm.generating', 'Generating...') : t('productForm.writeWithAI', 'Write with AI')}
                 </button>
               </div>
               <textarea
@@ -308,7 +308,7 @@ export default function ProductDescriptionSection({
                                     onChange={e =>
                                       updateBulletItem(index, i, e.target.value)
                                     }
-                                    placeholder={`Item ${i + 1}`}
+                                    placeholder={`${t('productForm.item', 'Item')} ${i + 1}`}
                                     className="flex-1 text-sm px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-black/20 focus:outline-none focus:border-indigo-400"
                                   />
                                   <button

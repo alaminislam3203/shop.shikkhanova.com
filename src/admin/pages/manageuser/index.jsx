@@ -119,7 +119,7 @@ const RoleBadge = ({ role }) => {
   if (!role) {
     return (
       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide border text-slate-500 bg-slate-50 border-slate-200 dark:text-slate-400 dark:bg-slate-800 dark:border-slate-700">
-        No Role
+        {t("manageUsers.noRole", "No Role")}
       </span>
     );
   }
@@ -181,7 +181,7 @@ const StatCard = ({
               {trend}
             </span>
             <span className="text-xs text-gray-400 font-medium">
-              vs last month
+              {t("creditNotes.vsLastMonth", "vs last month")}
             </span>
           </div>
         </div>
@@ -402,21 +402,21 @@ const ManageUsersPage = () => {
           setSelectedUserId(users.find((u) => u.id !== id)?.id ?? null);
           setShowMobileDetail(false);
         }
-        toast.success("User deleted successfully");
+        toast.success(t("manageUsers.deletedSuccess", "User deleted successfully"));
       } else if (action === "active") {
         await updateSystemuser({ id, companyId: currentUser?.companyId, isActive: true }).unwrap();
-        toast.success("User set to active");
+        toast.success(t("manageUsers.setActiveSuccess", "User set to active"));
       } else if (action === "inactive") {
         await updateSystemuser({ id, companyId: currentUser?.companyId, isActive: false }).unwrap();
-        toast.success("User set to inactive");
+        toast.success(t("manageUsers.setInactiveSuccess", "User set to inactive"));
       }
       closeConfirmModal();
     } catch (err) {
       toast.error(
         err?.data?.message ||
           (action === "delete"
-            ? "Failed to delete user"
-            : "Failed to update user"),
+            ? t("manageUsers.deleteFailed", "Failed to delete user")
+            : t("manageUsers.updateFailed", "Failed to update user")),
       );
     } finally {
       setActionUserId(null);
@@ -445,7 +445,7 @@ const ManageUsersPage = () => {
     return (
       <div className="min-h-screen p-4 md:p-6 flex flex-col items-center justify-center">
         <div className="animate-spin h-10 w-10 border-2 border-indigo-500 border-t-transparent rounded-full" />
-        <p className="mt-4 text-sm text-gray-500">Loading users...</p>
+        <p className="mt-4 text-sm text-gray-500">{t("manageUsers.loadingUsers", "Loading users...")}</p>
       </div>
     );
   }
@@ -454,10 +454,10 @@ const ManageUsersPage = () => {
     return (
       <div className="min-h-screen p-4 md:p-6 flex flex-col items-center justify-center">
         <p className="text-red-500 text-sm">
-          {error?.data?.message || "Failed to load users"}
+          {error?.data?.message || t("manageUsers.loadFailed", "Failed to load users")}
         </p>
         <p className="mt-2 text-gray-500 text-xs">
-          Check your connection and try again.
+          {t("upgradePlan.checkConnection", "Check your connection and try again.")}
         </p>
       </div>
     );
@@ -812,7 +812,7 @@ const ManageUsersPage = () => {
                           disabled={isBusy(selectedUser.id)}
                         >
                           <Edit className="mr-2 h-4 w-4" />
-                          <span>Edit User</span>
+                          <span>{t("manageUsers.editUser", "Edit User")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => handleActiveClick(selectedUser)}
@@ -822,7 +822,7 @@ const ManageUsersPage = () => {
                           className="cursor-pointer text-green-600 focus:text-green-600 focus:bg-green-50 dark:focus:bg-green-900/10"
                         >
                           <CheckCircle className="mr-2 h-4 w-4" />
-                          <span>Set Active</span>
+                          <span>{t("manageUsers.setActive", "Set Active")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => handleInactiveClick(selectedUser)}
@@ -832,7 +832,7 @@ const ManageUsersPage = () => {
                           className="cursor-pointer text-yellow-600 focus:text-yellow-600 focus:bg-yellow-50 dark:focus:bg-yellow-900/10"
                         >
                           <XCircle className="mr-2 h-4 w-4" />
-                          <span>Set Inactive</span>
+                          <span>{t("manageUsers.setInactive", "Set Inactive")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => handleDeleteClick(selectedUser)}
@@ -840,7 +840,7 @@ const ManageUsersPage = () => {
                           className="text-red-600 focus:text-red-600 cursor-pointer focus:bg-red-50 dark:focus:bg-red-900/10"
                         >
                           <Trash2 className="mr-2 h-4 w-4" />
-                          <span>Delete User</span>
+                          <span>{t("manageUsers.deleteUser", "Delete User")}</span>
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -890,7 +890,7 @@ const ManageUsersPage = () => {
                     <div className="flex items-center gap-2 mb-1">
                       <Clock className="h-3.5 w-3.5 text-indigo-500" />
                       <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
-                        Joined
+                        {t("resellers.since", "Joined")}
                       </span>
                     </div>
                     <p className="text-xs font-semibold text-gray-900 dark:text-white pl-5.5">
@@ -901,13 +901,8 @@ const ManageUsersPage = () => {
                     <div className="flex items-center gap-2 mb-1">
                       <Activity className="h-3.5 w-3.5 text-emerald-500" />
                       <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
-                        Activity
+                        {t("manageUsers.activity", "Activity")}
                       </span>
-                    </div>
-                    <p className="text-xs font-semibold text-gray-900 dark:text-white pl-5.5">
-                      {selectedUser.lastActive}
-                    </p>
-                  </div>
                 </div>
 
                 {/* Contact Information */}
@@ -954,7 +949,7 @@ const ManageUsersPage = () => {
                       {t("manageUsers.details.systemAccessTitle")}
                     </h4>
                     <span className="px-2 py-0.5 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 text-[10px] font-bold rounded-md uppercase tracking-wide border border-purple-100 dark:border-purple-900/30">
-                      Level {selectedUser.permissions?.length ?? 0}
+                      {t("manageUsers.level", "Level")} {selectedUser.permissions?.length ?? 0}
                     </span>
                   </div>
 

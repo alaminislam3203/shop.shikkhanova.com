@@ -142,7 +142,7 @@ function ReviewsPage() {
 
   const headers = useMemo(
     () => [
-      { header: "ID", field: "id" },
+      { header: t("orders.id", "ID"), field: "id" },
       { header: t("reviews.product"), field: "productName" },
       { header: t("reviews.customer"), field: "customerName" },
       { header: t("reviews.rating"), field: "rating" },
@@ -172,7 +172,7 @@ function ReviewsPage() {
         customerName: (
           <div className="flex flex-col">
             <span className="font-medium text-sm text-gray-900 dark:text-white">
-              {review.user?.name ?? "Guest"}
+              {review.user?.name ?? t("orders.guest", "Guest")}
             </span>
             <span className="text-xs text-gray-500">
               {review.user?.email ?? ""}
@@ -301,7 +301,7 @@ function ReviewsPage() {
 
             <div className="flex flex-col space-y-1">
               <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Rating (1-5)
+                {t("reviews.ratingRange", "Rating (1-5)")}
               </Label>
               <div className="flex items-center gap-2">
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -324,8 +324,8 @@ function ReviewsPage() {
                 ))}
                 <span className="ml-2 text-sm font-medium text-gray-600 dark:text-gray-400">
                   {formValues.rating
-                    ? `${formValues.rating} Stars`
-                    : "Select rating"}
+                    ? `${formValues.rating} ${t("reviews.stars", "Stars")}`
+                    : t("reviews.selectRating", "Select rating")}
                 </span>
               </div>
             </div>
@@ -353,7 +353,7 @@ function ReviewsPage() {
                 <SelectContent>
                   {users.map((u) => (
                     <SelectItem key={u.id} value={String(u.id)}>
-                      {u.name || u.fullName || `User #${u.id}`}{" "}
+                      {u.name || u.fullName || `${t("common.user", "User")} #${u.id}`}{" "}
                       {u.email ? `(${u.email})` : ""}
                     </SelectItem>
                   ))}
@@ -363,7 +363,7 @@ function ReviewsPage() {
 
             <div className="flex flex-col space-y-1">
               <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Title
+                {t("common.title", "Title")}
               </Label>
               <Input
                 type="text"
@@ -372,13 +372,13 @@ function ReviewsPage() {
                 onChange={handleChange}
                 className="h-10 bg-white dark:bg-[#111827] border-gray-300 dark:border-gray-700"
                 required
-                placeholder="Review summary"
+                placeholder={t("reviews.summaryPlaceholder", "Review summary")}
               />
             </div>
 
             <div className="flex flex-col space-y-1">
               <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Comment
+                {t("reviews.comment", "Comment")}
               </Label>
               <textarea
                 name="comment"
@@ -386,7 +386,7 @@ function ReviewsPage() {
                 onChange={handleChange}
                 rows={4}
                 className="w-full px-3 py-2 rounded-md bg-white dark:bg-[#111827] border border-gray-300 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-indigo-500 placeholder:text-gray-400"
-                placeholder="Detailed review..."
+                placeholder={t("reviews.detailedPlaceholder", "Detailed review...")}
               />
             </div>
 
@@ -459,7 +459,7 @@ function ReviewsPage() {
         <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-indigo-500" />
-            Recent Reviews
+            {t("reviews.recentReviews", "Recent Reviews")}
           </h2>
           {/* Add filter/export actions here if needed */}
         </div>

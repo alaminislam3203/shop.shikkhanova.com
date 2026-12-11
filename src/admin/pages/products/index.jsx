@@ -424,7 +424,7 @@ const ProductsPage = () => {
       field: 'unit',
       render: row => (
         <span className="text-gray-600 dark:text-gray-400">
-          {row.unit || 'Piece'}
+          {row.unit || t('products.piece', 'Piece')}
         </span>
       ),
     },

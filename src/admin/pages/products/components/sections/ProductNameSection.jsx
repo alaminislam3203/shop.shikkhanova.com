@@ -23,7 +23,7 @@ export default function ProductNameSection({ register, errors }) {
           <input
             {...register('name_en')}
             className="w-full h-14 px-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none font-medium transition-all shadow-sm hover:border-indigo-300 dark:hover:border-indigo-700 placeholder:text-slate-400"
-            placeholder="Enter English product name"
+            placeholder={t('productForm.nameEnPlaceholder', 'Enter English product name')}
           />
           {errors.name_en && (
             <p className="text-red-500 text-sm mt-1">

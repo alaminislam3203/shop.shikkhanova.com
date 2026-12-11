@@ -472,7 +472,7 @@ const CreateOrderPage = () => {
                               {it.name}
                             </p>
                             <p className="text-xs text-slate-500">
-                              Product ID: {it.productId}
+                              {t("products.productId", "Product ID")}: {it.productId}
                             </p>
                           </div>
                         </div>

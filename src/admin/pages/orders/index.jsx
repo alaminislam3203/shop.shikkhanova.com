@@ -429,7 +429,7 @@ const OrdersPage = () => {
         onConfirm={handleDelete}
         title={t("orders.deleteOrder")}
         description={t("orders.deleteOrderDesc")}
-        itemName={deleteModal.order ? `Order #${deleteModal.order.id}` : ""}
+        itemName={deleteModal.order ? `${t("orders.order", "Order")} #${deleteModal.order.id}` : ""}
         isLoading={isDeleting}
       />
 
