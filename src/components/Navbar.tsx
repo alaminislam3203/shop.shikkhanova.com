@@ -25,7 +25,7 @@ export default function Navbar() {
           className="flex items-center gap-2 text-xl font-bold tracking-tight text-blue-600 sm:text-2xl"
         >
           <ShoppingBag className="h-6 w-6" />
-          <span>MiniShop</span>
+          <span>Shikkhanova Shop</span>
         </Link>
 
         {/* Desktop Links */}

@@ -13,7 +13,7 @@ export default function Footer() {
               className="inline-flex items-center gap-2 text-xl font-bold text-blue-600"
             >
               <ShoppingBag className="h-5 w-5" />
-              <span>MiniShop</span>
+              <span>Shikkhanova Shop</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-600">
               Your everyday destination for quality electronics, stylish accessories,
@@ -66,14 +66,14 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-blue-600" />
-                <span>support@minishop.com</span>
+                <span>support@shikkhanova.com</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 border-t border-gray-200 pt-6 text-center text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} MiniShop. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Shikkhanova Shop. All rights reserved.</p>
         </div>
       </div>
     </footer>

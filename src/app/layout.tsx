@@ -8,9 +8,9 @@ import { CartProvider } from "@/context/CartContext";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "MiniShop — Explore Our Products",
+  title: "Shikkhanova Shop — Explore Our Products",
   description:
-    "Modern Next.js & TypeScript e-commerce storefront for electronics, accessories, and clothing.",
+    "Shikkhanova Shop — Modern Next.js & TypeScript e-commerce storefront for electronics, accessories, and clothing.",
 };
 
 export default function RootLayout({

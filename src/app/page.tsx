@@ -22,9 +22,9 @@ export default function HomePage() {
         id="about"
         className="mt-16 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm sm:p-8"
       >
-        <h2 className="text-2xl font-bold text-gray-900">Why shop with MiniShop?</h2>
+        <h2 className="text-2xl font-bold text-gray-900">Why shop with Shikkhanova Shop?</h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base">
-          MiniShop brings curated everyday essentials with transparent pricing,
+          Shikkhanova Shop brings curated everyday essentials with transparent pricing,
           real-time stock availability, and automatic tiered discounts on every
           order.
         </p>
