@@ -141,7 +141,7 @@ const SuperAdminLoginPage = () => {
 
           <div className="mt-8 text-center">
             <p className="text-xs text-slate-400 dark:text-slate-500">
-              Secured by Merxo-Hub Console
+              Secured by Shikkha Nova Shop Admin
             </p>
           </div>
         </div>

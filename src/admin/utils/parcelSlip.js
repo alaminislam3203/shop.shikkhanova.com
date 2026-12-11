@@ -28,12 +28,12 @@ export const generateParcelSlip = async (order, options = {}) => {
     process.env.NEXT_PUBLIC_TRACKING_PAGE_URL ||
     (typeof window !== 'undefined'
       ? window.location.origin
-      : 'https://merxohub.com');
+      : 'https://shikkhanovashop.com');
   const trackingUrl = `${trackingPageBase.replace(/\/$/, '')}/track-order?trackingId=${encodeURIComponent(trackingId)}`;
 
-  const companyName = options.companyName || 'Merxo-Hub';
+  const companyName = options.companyName || 'Shikkha Nova Shop';
   const companyLogo = options.companyLogo || null;
-  const courierName = order.shippingProvider || 'Merxo-Hub';
+  const courierName = order.shippingProvider || 'Shikkha Nova Shop';
   const clientName = order.customer?.name || order.customerName || 'N/A';
   const clientAddress = order.customerAddress || 'N/A';
   const clientPhone = order.customerPhone || order.customer?.phone || '';

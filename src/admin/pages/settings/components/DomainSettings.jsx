@@ -201,7 +201,7 @@ const DomainSettings = ({ user: userFromApi }) => {
     domainData?.customDomainStatus || user?.customDomainStatus || 'pending';
   const verificationRequired = domainData?.verificationRequired;
   const txtVerification = domainData?.txtVerification;
-  const mainDomain = 'console.Merxo-Hub.app';
+  const mainDomain = process.env.NEXT_PUBLIC_APP_BASE_DOMAIN || 'shikkhanovashop.com';
   const fullSubdomain =
     domainData?.platformSubdomain ||
     (subdomain ? `${subdomain}.${mainDomain}` : null);

@@ -105,7 +105,7 @@ export const generateSaleInvoicePDF = (invoice, companyInfo = {}) => {
     });
   };
 
-  const companyName = companyInfo.companyName || 'Merxo-Hub';
+  const companyName = companyInfo.companyName || 'Shikkha Nova Shop';
   const branchLocation = companyInfo.branchLocation || '';
   const companyPhone = companyInfo.phone || '';
   const companyEmail = companyInfo.email || '';
