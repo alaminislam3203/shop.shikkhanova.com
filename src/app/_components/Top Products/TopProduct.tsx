@@ -1,7 +1,7 @@
 import Image from "next/image";
 import TopProductCarousel from "./TopProductCarousel";
 import { API_CONFIG } from "../../../lib/api-config";
-import { getTopProducts } from "../../../lib/api-services";
+import { getServerTopProducts } from "../../../server/storefront-queries";
 
 const img_1 =
   "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1916&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
@@ -10,7 +10,7 @@ const img_2 =
 
 const TopProduct = async () => {
   const companyId = API_CONFIG.companyId;
-  const section = await getTopProducts(companyId);
+  const section = await getServerTopProducts(companyId);
   console.log("section", section);
   if (!section || (!section.leftImage && !section.rightImage && (!section.carouselItems || section.carouselItems.length === 0))) {
     return null;

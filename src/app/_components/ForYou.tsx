@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
-import { getProducts, Product } from '../../lib/api-services';
+import { Product } from '../../lib/api-services';
+import { getServerProducts } from '../../server/storefront-queries';
 import Link from 'next/link';
 import ProductCard from '../../components/ui/ProductCard';
 import { FaArrowRight, FaArrowRightArrowLeft } from 'react-icons/fa6';
@@ -15,7 +16,7 @@ const ForYou = async () => {
   let products: Product[] = [];
 
   try {
-    products = await getProducts();
+    products = await getServerProducts();
     products = products.slice(0, 10);
   } catch (error) {
     console.error('Failed to load products:', error);

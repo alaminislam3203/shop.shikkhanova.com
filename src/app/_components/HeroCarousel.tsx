@@ -1,12 +1,13 @@
 import EmblaCarousel from '../../components/shared/EmblaCarousel';
-import { Banner, getBanners } from '../../lib/api-services';
+import { Banner } from '../../lib/api-services';
+import { getServerBanners } from '../../server/storefront-queries';
 import { API_CONFIG } from '../../lib/api-config';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
 const HeroCarousel: React.FC = async () => {
-  const banners: Banner[] = await getBanners(API_CONFIG.companyId).catch(
+  const banners: Banner[] = await getServerBanners(API_CONFIG.companyId).catch(
     () => [],
   );
   const activeBanners = (banners ?? []).filter(

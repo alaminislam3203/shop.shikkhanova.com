@@ -15,10 +15,16 @@ const isServer = typeof window === 'undefined';
  */
 const BACKEND_PATH = '/api/backend';
 
+const isLocalUrl = (url?: string): boolean =>
+  Boolean(url && /(?:localhost|127\.0\.0\.1)/i.test(url));
+
 const serverOrigin = (): string => {
+  const vercelUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
   const fromEnv = process.env.NEXTAUTH_URL || process.env.FRONTEND_URL;
-  if (fromEnv) return fromEnv.replace(/\/+$/, '');
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  if (fromEnv && !(process.env.NODE_ENV === 'production' && vercelUrl && isLocalUrl(fromEnv))) {
+    return fromEnv.replace(/\/+$/, '');
+  }
+  if (vercelUrl) return vercelUrl;
   return `http://localhost:${process.env.PORT || 3000}`;
 };
 
@@ -27,6 +33,9 @@ const DEFAULT_BACKEND_URL = isServer ? `${serverOrigin()}${BACKEND_PATH}` : BACK
 const sanitizeUrl = (url?: string): string => {
   if (!url || !url.trim()) return DEFAULT_BACKEND_URL;
   let trimmed = url.trim().replace(/\/+$/, '');
+  if (isServer && process.env.NODE_ENV === 'production' && process.env.VERCEL_URL && isLocalUrl(trimmed)) {
+    return DEFAULT_BACKEND_URL;
+  }
   if (trimmed.startsWith('/')) {
     // Relative path works in the browser; on the server prefix with origin.
     return isServer ? `${serverOrigin()}${trimmed}` : trimmed;
@@ -53,7 +62,7 @@ export const API_CONFIG = {
   baseURL: finalBaseURL,
   baseUrl: finalBaseURL,
   socketUrl: directBackendURL,
-  companyId: process.env.NEXT_PUBLIC_COMPANY_ID || 'shikkha-nova-shop',
+  companyId: process.env.NEXT_PUBLIC_COMPANY_ID || 'COMP-000001',
 };
 
 /**

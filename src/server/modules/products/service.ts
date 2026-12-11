@@ -848,7 +848,19 @@ export async function findTrendingProducts(
       .map(([id]) => id)
       .filter(Boolean);
 
-    if (productIds.length === 0) return [];
+    if (productIds.length === 0) {
+      return productRepo.find({
+        where: {
+          deletedAt: IsNull(),
+          companyId,
+          isActive: true,
+          status: 'published',
+        },
+        relations: ['category'],
+        order: { sold: 'DESC', createdAt: 'DESC' },
+        take: limit,
+      });
+    }
 
     const products = await productRepo.find({
       where: {

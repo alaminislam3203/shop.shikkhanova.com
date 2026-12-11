@@ -1,11 +1,15 @@
+export const dynamic = 'force-dynamic';
+
 import {
-  getProductBySlug,
-  getProductReviews,
-  getRefundPolicies,
-  getPublicPromocodes,
   type Product,
   type PromoCode,
 } from '../../../lib/api-services';
+import {
+  getServerProductBySlug,
+  getServerProductReviews,
+  getServerPublicPromocodes,
+  getServerRefundPolicies,
+} from '../../../server/storefront-queries';
 import { API_CONFIG } from '../../../lib/api-config';
 import { getServerLang } from '../../../lib/getServerLang';
 import { getDictionary } from '@/i18n';
@@ -194,14 +198,14 @@ const Product = async ({ params }: { params: Promise<{ id: string }> }) => {
   let promos: PromoCode[] = [];
   try {
     const companyId = API_CONFIG.companyId;
-    // First fetch product by slug/SKU
-    const apiProduct = await getProductBySlug(id, companyId);
+    // First fetch product by slug/SKU directly from DB
+    const apiProduct = await getServerProductBySlug(id, companyId);
 
     // Then in parallel: reviews (by numeric product ID), refund policies and public promo codes
     const [apiReviews, returnPolicies, publicPromos] = await Promise.all([
-      getProductReviews(apiProduct.id, companyId),
-      getRefundPolicies(companyId),
-      getPublicPromocodes(companyId),
+      getServerProductReviews(apiProduct.id, companyId),
+      getServerRefundPolicies(companyId),
+      getServerPublicPromocodes(companyId),
     ]);
     const returnPolicy = (returnPolicies as ReturnPolicy[])[0];
 

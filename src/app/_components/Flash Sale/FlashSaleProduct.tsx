@@ -1,7 +1,8 @@
 import { cookies } from 'next/headers';
 import EmblaCarousel from '../../../components/shared/EmblaCarousel';
 import ProductCard from '../../../components/ui/ProductCard';
-import { getFlashSaleProducts, Product } from '../../../lib/api-services';
+import { Product } from '../../../lib/api-services';
+import { getServerFlashSaleProducts } from '../../../server/storefront-queries';
 import { getProductName, LANGUAGE_COOKIE, Lang } from '@/lib/language';
 
 const FlashSaleProduct = async () => {
@@ -9,7 +10,7 @@ const FlashSaleProduct = async () => {
   const lang: Lang =
     cookieStore.get(LANGUAGE_COOKIE)?.value === 'bn' ? 'bn' : 'en';
 
-  const flashSaleProducts: Product[] = await getFlashSaleProducts();
+  const flashSaleProducts: Product[] = await getServerFlashSaleProducts();
 
   if (!flashSaleProducts || flashSaleProducts.length === 0) {
     return null;

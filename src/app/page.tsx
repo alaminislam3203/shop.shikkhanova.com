@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import Category from './_components/Category';
 import ForYou from './_components/ForYou';
 import HeroCarousel from './_components/HeroCarousel';

@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
-import { getTrendingProducts, Product } from '../../lib/api-services';
+import { Product } from '../../lib/api-services';
+import { getServerTrendingProducts } from '../../server/storefront-queries';
 import { API_CONFIG } from '../../lib/api-config';
 import { getDictionary } from '@/i18n';
 import {
@@ -17,7 +18,7 @@ const TrendingProducts = async () => {
     cookieStore.get(LANGUAGE_COOKIE)?.value === 'bn' ? 'bn' : 'en';
   const dict = getDictionary(lang);
 
-  const products: Product[] = await getTrendingProducts(
+  const products: Product[] = await getServerTrendingProducts(
     30,
     10,
     API_CONFIG.companyId,

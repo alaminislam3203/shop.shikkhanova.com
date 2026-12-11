@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
-import { getFlashSaleProducts, Product } from '../../../lib/api-services';
+import { Product } from '../../../lib/api-services';
+import { getServerFlashSaleProducts } from '../../../server/storefront-queries';
 import { getDictionary } from '@/i18n';
 import { LANGUAGE_COOKIE, Lang } from '@/lib/language';
 import CountDown from './CountDown';
@@ -15,7 +16,7 @@ const FlashSale = async () => {
   let flashSaleProducts: Product[] = [];
 
   try {
-    flashSaleProducts = await getFlashSaleProducts();
+    flashSaleProducts = await getServerFlashSaleProducts();
   } catch (error) {
     console.error('Failed to load flash sale products:', error);
   }

@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { getCategories } from '../../lib/api-services';
+import { getServerCategories } from '../../server/storefront-queries';
 import type { Category } from '../../types/category';
 import { API_CONFIG } from '../../lib/api-config';
 import { getDictionary } from '@/i18n';
@@ -16,7 +16,7 @@ const Category = async () => {
 
   let categories: Category[] = [];
   try {
-    categories = await getCategories(API_CONFIG.companyId);
+    categories = await getServerCategories(API_CONFIG.companyId);
   } catch (error) {
     // categories will remain empty array
   }
