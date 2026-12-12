@@ -124,6 +124,20 @@ const routes: RouteDef[] = [
     },
   },
   {
+    method: 'POST',
+    path: '/products/seed-demo-books',
+    status: 201,
+    handler: async (ctx) => {
+      const companyId = ctx.query.get('companyId') || 'COMP-000001';
+      const result = await productService.seedDemoBooks(companyId);
+      return {
+        statusCode: 201,
+        message: 'Demo books seeded',
+        data: result,
+      };
+    },
+  },
+  {
     method: 'GET',
     path: '/products/all',
     handler: async (ctx) => {

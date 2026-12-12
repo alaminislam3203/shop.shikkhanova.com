@@ -1158,3 +1158,286 @@ export async function bulkCreateProducts(
   clearCache(companyId);
   return { success, failed };
 }
+
+export async function seedDemoBooks(companyId: string) {
+  if (!companyId) throw BadRequest('CompanyId is required');
+  const productRepo = await getRepo(ProductEntity);
+  const categoryRepo = await getRepo(CategoryEntity);
+
+  // Find or create "Books & Guides" category
+  let bookCategory = await categoryRepo.findOne({
+    where: { companyId, slug: 'books-and-guides', deletedAt: IsNull() },
+  });
+  if (!bookCategory) {
+    bookCategory = await categoryRepo.findOne({
+      where: { companyId, deletedAt: IsNull() },
+      order: { id: 'ASC' },
+    });
+  }
+  if (!bookCategory) {
+    bookCategory = await categoryRepo.save(
+      categoryRepo.create({
+        name: 'Books & Guides',
+        slug: 'books-and-guides',
+        isActive: true,
+        photo: '/images/demo/academic-books-bundle.jpg',
+        companyId,
+      }),
+    );
+  }
+
+  const demoBooks = [
+    {
+      sku: 'SN-BOOK-SSC-SCI-2026',
+      name: 'SSC Science Complete Guide & Model Test (2026)',
+      name_en: 'SSC Science Complete Guide & Model Test (2026)',
+      name_bn: 'SSC বিজ্ঞান পূর্ণাঙ্গ গাইড ও মডেল টেস্ট (২০২৬)',
+      price: 450,
+      discountPrice: 350,
+      stock: 50,
+      thumbnail: '/images/demo/academic-books-bundle.jpg',
+      images: [
+        {
+          url: '/images/demo/academic-books-bundle.jpg',
+          alt: 'SSC Science Complete Guide',
+          isPrimary: true,
+        },
+      ],
+      description_en: {
+        summary:
+          'Chapter-wise board question analysis, MCQ bank, and creative solutions for SSC Science students.',
+        blocks: [],
+      },
+      description_bn: {
+        summary:
+          'নবম-দশম (SSC) বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য অধ্যায়ভিত্তিক সৃজনশীল প্রশ্ন, MCQ ব্যাংক ও বোর্ড প্রশ্নের পূর্ণাঙ্গ সমাধান।',
+        blocks: [],
+      },
+      productType: 'both' as const,
+      bookMeta: {
+        isBook: true,
+        author: 'Md. Robiul Islam',
+        authorBn: 'মোঃ রবিউল ইসলাম',
+        publisher: 'Shikkha Nova Publications',
+        isbn: '978-984-2026-01-1',
+        edition: '2026 Edition',
+        pages: 420,
+        language: 'Bangla',
+        classLevel: 'Class 9-10 (SSC)',
+        subject: 'Physics, Chemistry & Higher Math',
+        binding: 'Paperback',
+      },
+      samplePdfUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+      ebookUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    },
+    {
+      sku: 'SN-BOOK-HSC-MATH-2026',
+      name: 'HSC Higher Math Shortcut & Creative Master',
+      name_en: 'HSC Higher Math Shortcut & Creative Master',
+      name_bn: 'HSC উচ্চতর গণিত শর্টকাট ও সৃজনশীল মাস্টার',
+      price: 520,
+      discountPrice: 420,
+      stock: 40,
+      thumbnail: '/images/demo/academic-books-bundle.jpg',
+      images: [
+        {
+          url: '/images/demo/academic-books-bundle.jpg',
+          alt: 'HSC Higher Math Master',
+          isPrimary: true,
+        },
+      ],
+      description_en: {
+        summary:
+          'Formula handbook, MCQ shortcuts, and step-by-step board solutions for HSC 1st & 2nd Paper.',
+        blocks: [],
+      },
+      description_bn: {
+        summary:
+          'একাদশ-দ্বাদশ (HSC) উচ্চতর গণিত ১ম ও ২য় পত্রের শর্টকাট সূত্র, বোর্ড প্রশ্ন ও সৃজনশীল সমাধানের সেরা বই।',
+        blocks: [],
+      },
+      productType: 'physical' as const,
+      bookMeta: {
+        isBook: true,
+        author: 'Shikkha Nova Academic Team',
+        authorBn: 'শিক্ষানোভা একাডেমিক টিম',
+        publisher: 'Shikkha Nova Publications',
+        isbn: '978-984-2026-02-8',
+        edition: '2026 Edition',
+        pages: 510,
+        language: 'Bangla',
+        classLevel: 'Class 11-12 (HSC)',
+        subject: 'Higher Mathematics',
+        binding: 'Hardcover',
+      },
+      samplePdfUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    },
+    {
+      sku: 'SN-BOOK-CLS8-NOTES-2026',
+      name: 'Class 8 Bangla & English Color Handnote',
+      name_en: 'Class 8 Bangla & English Color Handnote',
+      name_bn: 'অষ্টম শ্রেণি বাংলা ও ইংরেজি রঙিন হ্যান্ডনোট',
+      price: 320,
+      discountPrice: 250,
+      stock: 60,
+      thumbnail: '/images/demo/premium-notebook-pen.jpg',
+      images: [
+        {
+          url: '/images/demo/premium-notebook-pen.jpg',
+          alt: 'Class 8 Color Handnote',
+          isPrimary: true,
+        },
+      ],
+      description_en: {
+        summary:
+          'Illustrated grammar, paragraph, and comprehension handnotes for Class 8.',
+        blocks: [],
+      },
+      description_bn: {
+        summary:
+          'অষ্টম শ্রেণির বাংলা ও ইংরেজি গ্রামার, রচনা এবং অধ্যায়ভিত্তিক রঙিন হ্যান্ডনোট।',
+        blocks: [],
+      },
+      productType: 'both' as const,
+      bookMeta: {
+        isBook: true,
+        author: 'Shikkha Nova Editorial',
+        authorBn: 'শিক্ষানোভা সম্পাদনা পর্ষদ',
+        publisher: 'Shikkha Nova Publications',
+        isbn: '978-984-2026-03-5',
+        edition: '2026 Edition',
+        pages: 260,
+        language: 'Bangla & English',
+        classLevel: 'Class 8',
+        subject: 'Bangla & English',
+        binding: 'Paperback',
+      },
+      samplePdfUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+      ebookUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    },
+    {
+      sku: 'SN-BOOK-ADMISSION-GK-2026',
+      name: 'Medical & University Admission General Knowledge',
+      name_en: 'Medical & University Admission General Knowledge',
+      name_bn: 'মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি সাধারণ জ্ঞান',
+      price: 380,
+      discountPrice: 299,
+      stock: 35,
+      thumbnail: '/images/demo/academic-books-bundle.jpg',
+      images: [
+        {
+          url: '/images/demo/academic-books-bundle.jpg',
+          alt: 'Admission GK Book',
+          isPrimary: true,
+        },
+      ],
+      description_en: {
+        summary:
+          'Updated Bangladesh & International affairs capsule for Medical and University admission tests.',
+        blocks: [],
+      },
+      description_bn: {
+        summary:
+          'মেডিকেল, ঢাকা বিশ্ববিদ্যালয় ও গুচ্ছ ভর্তি পরীক্ষার জন্য আপডেটেড বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি।',
+        blocks: [],
+      },
+      productType: 'physical' as const,
+      bookMeta: {
+        isBook: true,
+        author: 'Tanvir Ahmed',
+        authorBn: 'তানভীর আহমেদ',
+        publisher: 'Shikkha Nova Publications',
+        isbn: '978-984-2026-04-2',
+        edition: '2026 Updated',
+        pages: 340,
+        language: 'Bangla',
+        classLevel: 'Admission',
+        subject: 'General Knowledge',
+        binding: 'Paperback',
+      },
+      samplePdfUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    },
+    {
+      sku: 'SN-EBOOK-SPOKEN-ENG-2026',
+      name: 'Digital Spoken English & Grammar E-Book (PDF)',
+      name_en: 'Digital Spoken English & Grammar E-Book (PDF)',
+      name_bn: 'ডিজিটাল স্পোকেন ইংলিশ ও গ্রামার ই-বুক (PDF)',
+      price: 180,
+      discountPrice: 120,
+      stock: 999,
+      thumbnail: '/images/demo/premium-notebook-pen.jpg',
+      images: [
+        {
+          url: '/images/demo/premium-notebook-pen.jpg',
+          alt: 'Spoken English E-Book',
+          isPrimary: true,
+        },
+      ],
+      description_en: {
+        summary:
+          'Instant digital PDF e-book for spoken English formulas, vocabulary, and everyday conversation.',
+        blocks: [],
+      },
+      description_bn: {
+        summary:
+          'সহজ বাংলায় ইংরেজি বলার কৌশল, ভোকাবুলারি ও গ্রামার নিয়ে তাৎক্ষণিক ডাউনলোডযোগ্য ডিজিটাল ই-বুক।',
+        blocks: [],
+      },
+      productType: 'ebook' as const,
+      bookMeta: {
+        isBook: true,
+        author: 'Shikkha Nova Language Lab',
+        authorBn: 'শিক্ষানোভা ল্যাঙ্গুয়েজ ল্যাব',
+        publisher: 'Shikkha Nova Digital',
+        isbn: '978-984-2026-05-9',
+        edition: 'Digital 2026',
+        pages: 150,
+        language: 'Bangla & English',
+        classLevel: 'General / Story',
+        subject: 'Spoken English',
+        binding: 'E-Book',
+      },
+      samplePdfUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+      ebookUrl:
+        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    },
+  ];
+
+  const created: ProductEntity[] = [];
+  const skipped: string[] = [];
+
+  for (const item of demoBooks) {
+    const existing = await productRepo.findOne({
+      where: { sku: item.sku, companyId },
+    });
+    if (existing) {
+      skipped.push(item.sku);
+      continue;
+    }
+    const entity = productRepo.create({
+      ...item,
+      category: bookCategory,
+      isActive: true,
+      status: 'published',
+      sold: 5,
+      companyId,
+    });
+    const saved = await productRepo.save(entity);
+    created.push(saved);
+  }
+
+  clearCache(companyId);
+  return {
+    createdCount: created.length,
+    skippedCount: skipped.length,
+    createdSkus: created.map((c) => c.sku),
+    skippedSkus: skipped,
+  };
+}
