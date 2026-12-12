@@ -1041,7 +1041,7 @@ export async function getProductStats(companyId: string) {
 export async function getAiDailyReport(
   companyId: string,
 ): Promise<{ report: string; generatedAt: string }> {
-  const groqApiKey = process.env.AIDAILYREPORT ?? '';
+  const groqApiKey = process.env.AIDAILYREPORT || process.env.GROQ_API_KEY || '';
   if (!groqApiKey) {
     return {
       report:
@@ -1122,7 +1122,7 @@ export async function getAiLiveMessages(companyId: string): Promise<{
   messages: Array<{ text: string; type: string; timestamp: string }>;
   generatedAt: string;
 }> {
-  const groqApiKey = process.env.AINESSAGE ?? '';
+  const groqApiKey = process.env.AINESSAGE || process.env.GROQ_API_KEY || '';
   if (!groqApiKey) {
     return {
       messages: [
