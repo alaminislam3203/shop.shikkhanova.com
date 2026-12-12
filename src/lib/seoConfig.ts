@@ -1,3 +1,5 @@
+import { getAllDistricts, getMetropolitanThanas } from 'bangladesh-geo-data';
+
 export const SHOP_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://shop.shikkhanova.com';
 export const SHOP_SITE_NAME = 'Shikkha Nova Shop (শিক্ষানোভা শপ)';
@@ -628,6 +630,104 @@ const PROGRAMMATIC_BOOK_KEYWORDS: string[] = [
   ]),
 ];
 
+export const SHOP_VOICE_QUESTION_KEYWORDS: string[] = [
+  'ঘরে বসে অনলাইনে বই অর্ডার করবো কিভাবে',
+  'অরিজিনাল বই ও নকল বই চেনার উপায়',
+  'ঢাকার বাইরে কুরিয়ারে বই আসতে কত দিন লাগে',
+  'বিকাশ নগদে পেমেন্ট করে কম দামে বই কেনার ওয়েবসাইট',
+  'বিকাশ নগদে পেমেন্ট করে কম দামে বই কেনার অ্যাপ',
+  'ক্যাশ অন ডেলিভারিতে বই অর্ডার করার নিয়ম',
+  'অনলাইনে পুরাতন ও নতুন বই কোথায় পাওয়া যায়',
+  'বইয়ের ছবি দেখে আসল বই চেনার উপায়',
+  'how to order books online in bangladesh',
+  'how to buy original books online bd',
+  'cash on delivery book order bangladesh',
+  'bkash nagad payment book shop bd',
+];
+
+export const SHOP_COMPARISON_KEYWORDS: string[] = [
+  'রকমারি নাকি শিক্ষানোভা শপ',
+  'rokomari alternative bangladesh',
+  'wafilife alternative bd',
+  'boibazar alternative bangladesh',
+  'পাঞ্জেরী নাকি লেকচার গাইড কোনটা ভালো',
+  'উদ্ভাস নাকি জয়কলি প্রশ্ন ব্যাংক কোনটা সেরা',
+  'অ্যাসিওরেন্স নাকি ওরাকেল বিসিএস কোনটা ভালো',
+  'তপন নাকি ইসহাক পদার্থবিজ্ঞান কোনটা ভালো',
+  'হাজারী নাগ নাকি গুহ রসায়ন কোনটা ভালো',
+  'best online bookstore in bangladesh comparison',
+];
+
+export const SHOP_LONG_TAIL_PRICE_KEYWORDS: string[] = [
+  'খায়রুলস বেসিক ম্যাথ লেটেস্ট এডিশন দাম',
+  'বেলা ফুরাবার আগে বইয়ের দাম কত',
+  'প্যারাডক্সিক্যাল সাজিদ ১ ও ২ দাম',
+  'ক্যাসিও 991EX অরিজিনাল ক্যালকুলেটর দাম বাংলাদেশ',
+  'ক্যাসিও 991ES প্লাস ক্যালকুলেটর অরিজিনাল দাম',
+  'আর রাহীকুল মাখতূম বইয়ের দাম কত',
+  'সহীহ বুখারী শরীফ সম্পূর্ণ খণ্ড দাম',
+  'তাফসীর ইবনে কাসীর সম্পূর্ণ সেট দাম',
+  'হুমায়ূন আহমেদ হিমু সমগ্র দাম কত',
+  'অ্যাটমিক হ্যাবিটস বাংলা অনুবাদ দাম',
+  'রিচ ড্যাড পুওর ড্যাড বাংলা বইয়ের দাম',
+  'মাহবুবুর রহমান এইচএসসি আইসিটি বইয়ের দাম',
+  'আবুল হাসান জীববিজ্ঞান বইয়ের দাম',
+  'উদ্ভাস ইঞ্জিনিয়ারিং প্রশ্ন ব্যাংক দাম',
+  'রেটিনা মেডিকেল ডাইজেস্ট দাম কত',
+  'প্রফেসরস বিসিএস ডাইজেস্ট দাম ২০২৬',
+];
+
+export const SHOP_SEASONAL_EXAM_KEYWORDS: string[] = [
+  'SSC 2026 short syllabus guide book',
+  'HSC 2026 test paper price bd',
+  '47th BCS book list',
+  '48th BCS preparation books',
+  'DU Ka unit question bank 2026',
+  'GST admission book 2026',
+  'Medical admission book list 2026',
+  'BUET admission question bank 2026',
+  'Primary assistant teacher job guide 2026',
+  '19th NTRCA preparation book 2026',
+  'এসএসসি ২০২৬ শর্ট সিলেবাস গাইড',
+  'এইচএসসি ২০২৬ টেস্ট পেপার ও সাজেশন',
+  '৪৭তম ও ৪৮তম বিসিএস প্রস্তুতি বই',
+  'ঢাকা বিশ্ববিদ্যালয় ভর্তি ২০২৬ বই',
+  'গুচ্ছ ভর্তি ২০২৬ প্রশ্ন ব্যাংক',
+];
+
+export const SHOP_LOCAL_THANA_KEYWORDS: string[] = [
+  'মিরপুরে অনলাইন বই ডেলিভারি',
+  'উত্তরায় কম দামে বই',
+  'ধানমন্ডিতে অনলাইন বই ডেলিভারি',
+  'মোহাম্মদপুরে বই হোম ডেলিভারি',
+  'গুলশান বনানীতে বই ডেলিভারি',
+  'সৈয়দপুরে বই হোম ডেলিভারি',
+  'নীলফামারীতে ক্যাশ অন ডেলিভারি বই',
+  'জুম্মাপাড়া নীলফামারী বইয়ের দোকান',
+  'ডোমার ডিমলা জলঢাকা বই ডেলিভারি',
+  'সাভারে অনলাইন বই ডেলিভারি',
+  'নারায়ণগঞ্জে কম দামে বই',
+  'গাজীপুরে বই হোম ডেলিভারি',
+];
+
+const ALL_64_DISTRICTS_SEO_KEYWORDS: string[] = (() => {
+  try {
+    const districts = getAllDistricts();
+    const metroThanas = getMetropolitanThanas();
+    return [
+      ...districts.flatMap((d) => [
+        `${d.nameBn} অনলাইন বই ডেলিভারি`,
+        `${d.nameBn} কম দামে বই শপ`,
+        `${d.nameBn} ক্যাশ অন ডেলিভারি বই`,
+        `${d.name} online book shop delivery`,
+      ]),
+      ...metroThanas.map((t) => `${t.nameBn} অনলাইন বই ডেলিভারি`),
+    ];
+  } catch {
+    return [];
+  }
+})();
+
 export const ALL_SHOP_KEYWORDS: string[] = Array.from(
   new Set([
     ...SHOP_BRAND_KEYWORDS,
@@ -640,6 +740,12 @@ export const ALL_SHOP_KEYWORDS: string[] = Array.from(
     ...SHOP_LITERATURE_NOVEL_KEYWORDS,
     ...SHOP_SKILL_TECH_EBOOK_KEYWORDS,
     ...SHOP_STATIONERY_GADGET_KEYWORDS,
+    ...SHOP_VOICE_QUESTION_KEYWORDS,
+    ...SHOP_COMPARISON_KEYWORDS,
+    ...SHOP_LONG_TAIL_PRICE_KEYWORDS,
+    ...SHOP_SEASONAL_EXAM_KEYWORDS,
+    ...SHOP_LOCAL_THANA_KEYWORDS,
+    ...ALL_64_DISTRICTS_SEO_KEYWORDS,
     ...PROGRAMMATIC_BOOK_KEYWORDS,
   ]),
 );
@@ -735,6 +841,30 @@ export function buildShopFaqJsonLd() {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'হ্যাঁ, Shikkha Nova Shop বাংলাদেশের ৬৪ জেলা ও ৪৯৫+ উপজেলা/থানায় দ্রুত হোম ডেলিভারি এবং বই হাতে পেয়ে টাকা পরিশোধের (Cash on Delivery) সুবিধা প্রদান করে।',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'ঘরে বসে অনলাইনে বই অর্ডার করবো কিভাবে এবং ঢাকার বাইরে আসতে কত দিন লাগে?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'shop.shikkhanova.com থেকে আপনার পছন্দের বই বা পণ্য কার্টে যোগ করে নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে অর্ডার করুন। ঢাকার ভেতরে ২৪-৪৮ ঘণ্টা এবং ঢাকার বাইরে বাংলাদেশের ৬৪ জেলায় সাধারণত ২-৩ কার্যদিবসের মধ্যে কুরিয়ারে বই পৌঁছে যায়।',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'অরিজিনাল বই ও নকল বই চেনার উপায় কী এবং Shikkha Nova Shop কি অরিজিনাল বই দেয়?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'অরিজিনাল বইয়ে স্পষ্ট ছাপা, নির্ভুল বাঁধাই, ভালো মানের কাগজ এবং প্রকাশনীর হলোগ্রাম/ISBN থাকে। Shikkha Nova Shop সরাসরি প্রকাশনী ও অনুমোদিত পরিবেশক থেকে ১০০% অরিজিনাল বই সংগ্রহ করে ডেলিভারি দেয়।',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'বিকাশ বা নগদে পেমেন্ট করে কম দামে বই কেনা যায় কি?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'হ্যাঁ, Shikkha Nova Shop-এ আপনি ক্যাশ অন ডেলিভারির পাশাপাশি বিকাশ, নগদ ও অনলাইন পেমেন্টের মাধ্যমে অতিরিক্ত প্রোমো কোড ডিসকাউন্টসহ সবচেয়ে কম দামে বই কিনতে পারবেন।',
         },
       },
     ],
