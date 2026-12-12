@@ -377,6 +377,8 @@ export default function EbookLibraryClient({
                     onClick={() => {
                       setActiveQuery('');
                       setSearchInput('');
+                      setActiveAuthor('');
+                      setActiveAuthorLabel('');
                       setShowSavedOnly(false);
                       setSubject(sub.id);
                       setPage(1);
