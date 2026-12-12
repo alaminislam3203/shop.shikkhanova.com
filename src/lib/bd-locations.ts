@@ -11,8 +11,14 @@ import {
   type Postcode,
   type DhakaArea,
 } from "bangladesh-geojson";
+import {
+  getAllThanas as getGeoDataAllThanas,
+  getDistrictByName as getGeoDataDistrictByName,
+  getThanasByDistrict as getGeoDataThanasByDistrict,
+  type Thana as GeoThana,
+} from "bangladesh-geo-data";
 
-export type { Division, District, Upazila, Postcode, DhakaArea };
+export type { Division, District, Upazila, Postcode, DhakaArea, GeoThana };
 
 export interface BdLocationValue {
   divisionId: string;
@@ -21,6 +27,8 @@ export interface BdLocationValue {
   districtName: string;
   upazilaId: string;
   upazilaName: string;
+  thanaId?: string;
+  thanaName?: string;
   postcode: string;
   dhakaArea: string;
 }
@@ -32,6 +40,8 @@ export const EMPTY_BD_LOCATION: BdLocationValue = {
   districtName: "",
   upazilaId: "",
   upazilaName: "",
+  thanaId: "",
+  thanaName: "",
   postcode: "",
   dhakaArea: "",
 };
@@ -73,6 +83,17 @@ export function listDhakaAreasForDistrict(districtName: string): DhakaArea[] {
   return getDhakaAreas();
 }
 
+export function listAllThanas(): GeoThana[] {
+  return getGeoDataAllThanas();
+}
+
+export function listThanasByDistrict(districtName?: string): GeoThana[] {
+  if (!districtName) return [];
+  const geoDist = getGeoDataDistrictByName(districtName.trim());
+  if (!geoDist) return [];
+  return getGeoDataThanasByDistrict(geoDist.id);
+}
+
 export function findDistrictByName(name: string): District | undefined {
   if (!name) return undefined;
   const q = name.trim().toLowerCase();
@@ -93,6 +114,7 @@ export function formatBdLocationSummary(
 ): string {
   const parts: string[] = [];
   if (loc.dhakaArea) parts.push(loc.dhakaArea);
+  if (loc.thanaName) parts.push(loc.thanaName);
   if (loc.upazilaName) parts.push(loc.upazilaName);
   if (loc.districtName) parts.push(loc.districtName);
   if (loc.divisionName) parts.push(loc.divisionName);

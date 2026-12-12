@@ -5,6 +5,7 @@ import {
   listDivisions,
   listDistrictsByDivision,
   listUpazilasByDistrict,
+  listThanasByDistrict,
   listPostcodesByDistrict,
   listDhakaAreasForDistrict,
   findDistrictByName,
@@ -171,6 +172,7 @@ export default function BdLocationSelector({
   onDistrictChange,
   onLocationChange,
   showUpazila = true,
+  showThana = true,
   showPostcode = true,
   showDhakaArea = true,
   className = "",
@@ -221,6 +223,10 @@ export default function BdLocationSelector({
     () => listDhakaAreasForDistrict(loc.districtName),
     [loc.districtName],
   );
+  const thanas = useMemo(
+    () => listThanasByDistrict(loc.districtName),
+    [loc.districtName],
+  );
 
   const updateLoc = (next) => {
     setLoc(next);
@@ -247,6 +253,8 @@ export default function BdLocationSelector({
       districtName: dist?.name || "",
       upazilaId: "",
       upazilaName: "",
+      thanaId: "",
+      thanaName: "",
       postcode: "",
       dhakaArea: "",
     });
@@ -317,6 +325,17 @@ export default function BdLocationSelector({
     [postcodes],
   );
 
+  const thanaOptions = useMemo(
+    () =>
+      thanas.map((th) => ({
+        value: th.id,
+        label: isBn && th.nameBn ? `${th.nameBn} (${th.name})` : th.name,
+        subLabel: th.type === "metropolitan" ? (isBn ? "মেট্রোপলিটন থানা" : "Metropolitan") : undefined,
+        searchText: `${th.name} ${th.nameBn || ""} ${th.type}`,
+      })),
+    [thanas, isBn],
+  );
+
   return (
     <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${className}`}>
       <SearchableSelect
@@ -342,7 +361,7 @@ export default function BdLocationSelector({
 
       {showUpazila && (
         <SearchableSelect
-          label={isBn ? "উপজেলা / থানা" : "Upazila / Thana"}
+          label={isBn ? "উপজেলা" : "Upazila"}
           value={loc.upazilaId}
           options={upazilaOptions}
           placeholder={isBn ? "উপজেলা নির্বাচন করুন" : "Select Upazila"}
@@ -350,6 +369,26 @@ export default function BdLocationSelector({
           emptyText={emptyText}
           disabled={!loc.districtId}
           onChange={handleUpazilaChange}
+        />
+      )}
+
+      {showThana && (
+        <SearchableSelect
+          label={isBn ? "পুলিশ স্টেশন / থানা" : "Police Station / Thana"}
+          value={loc.thanaId || ""}
+          options={thanaOptions}
+          placeholder={isBn ? "থানা নির্বাচন করুন" : "Select Police Station"}
+          searchPlaceholder={searchPlaceholder}
+          emptyText={emptyText}
+          disabled={!loc.districtId}
+          onChange={(thanaId) => {
+            const th = thanas.find((item) => item.id === thanaId);
+            updateLoc({
+              ...loc,
+              thanaId,
+              thanaName: th?.name || "",
+            });
+          }}
         />
       )}
 

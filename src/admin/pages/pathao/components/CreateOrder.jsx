@@ -408,6 +408,7 @@ const CreateOrder = () => {
                   }
                   const parts = [
                     loc.dhakaArea,
+                    loc.thanaName,
                     loc.upazilaName,
                     loc.districtName,
                     loc.divisionName,

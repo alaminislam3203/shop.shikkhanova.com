@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getDistricts, getDivisions, getUpazilasByDistrict } from 'bangladesh-geojson';
+import { getAllDistricts as getGeoAllDistricts, getThanasByDistrict as getGeoThanasByDistrict } from 'bangladesh-geo-data';
 import { HttpError } from '@/server/http/errors';
 import type { RouteContext, RouteDef } from '@/server/http/router';
 
@@ -29,44 +29,21 @@ function getSteadfastHeaders(ctx: RouteContext): Record<string, string> {
 }
 
 function buildDynamicPoliceStations() {
-  const divisions = getDivisions();
-  const divisionMap = new Map<string, { name: string; bn_name: string }>();
-  for (const div of divisions) {
-    divisionMap.set(String(div.id), { name: div.name, bn_name: div.bn_name });
-  }
-
-  const districts = getDistricts();
-  const stations: Array<{
-    id: number;
-    name: string;
-    thana: string;
-    bn_name: string;
-    district: string;
-    district_bn: string;
-    division: string;
-    division_bn: string;
-    is_active: boolean;
-  }> = [];
-
-  let idx = 1;
-  for (const dist of districts) {
-    const divInfo = divisionMap.get(String(dist.division_id));
-    const upazilas = getUpazilasByDistrict(dist.id);
-    for (const upz of upazilas) {
-      stations.push({
-        id: idx++,
-        name: upz.name,
-        thana: upz.name,
-        bn_name: upz.bn_name,
-        district: dist.name,
-        district_bn: dist.bn_name,
-        division: divInfo?.name || '',
-        division_bn: divInfo?.bn_name || '',
-        is_active: true,
-      });
-    }
-  }
-  return stations;
+  const districts = getGeoAllDistricts();
+  return districts.map((dist, idx) => {
+    const thanas = getGeoThanasByDistrict(dist.id);
+    return {
+      id: Number(dist.id) || idx + 1,
+      name: dist.name,
+      search_tags: [dist.name, dist.nameBn].filter(Boolean).join(', '),
+      police_stations: thanas.map((thana) => ({
+        id: thana.id,
+        name: thana.name,
+        bn_name: thana.nameBn,
+        type: thana.type,
+      })),
+    };
+  });
 }
 
 async function proxySteadfast(

@@ -15,6 +15,8 @@ import { getServerLang } from '../../../lib/getServerLang';
 import { getDictionary } from '@/i18n';
 import { getProductName } from '../../../lib/language';
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import { SHOP_SITE_NAME, SHOP_SITE_URL } from '@/lib/seoConfig';
 import BreadCrumb from '../_components/Product/Breadcrumb';
 import ImageGallery from '../_components/Product/ImageGallery';
 import ProductDetails from '../_components/Product/ProductDetails';
@@ -194,6 +196,96 @@ function mapProductToComponentFormat(
   };
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    const companyId = API_CONFIG.companyId;
+    const apiProduct = await getServerProductBySlug(id, companyId);
+    const nameEn = apiProduct.name || '';
+    const nameBn = apiProduct.nameBn || '';
+    const titleText =
+      nameBn && nameEn && nameBn !== nameEn
+        ? `${nameBn} (${nameEn})`
+        : nameBn || nameEn || 'Product';
+    const effectivePrice =
+      (apiProduct as any).flashSellPrice ??
+      apiProduct.discountPrice ??
+      apiProduct.price;
+    const bookMeta = apiProduct.bookMeta;
+    const bookDetails = bookMeta
+      ? [
+          bookMeta.author ? `লেখক: ${bookMeta.author}` : '',
+          bookMeta.publisher ? `প্রকাশনী: ${bookMeta.publisher}` : '',
+          bookMeta.className ? `শ্রেণি: ${bookMeta.className}` : '',
+          bookMeta.subject ? `বিষয়: ${bookMeta.subject}` : '',
+        ]
+          .filter(Boolean)
+          .join(' | ')
+      : '';
+
+    const description = [
+      `${titleText} কিনুন সেরা দামে (৳${effectivePrice}) Shikkha Nova Shop (শিক্ষানোভা শপ) থেকে।`,
+      bookDetails,
+      'সারাদেশে দ্রুত হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি সুবিধা।',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    const imageUrls = (apiProduct.images || [])
+      .map((img) => img.url)
+      .filter(Boolean);
+
+    const keywords = [
+      nameEn,
+      nameBn,
+      apiProduct.sku,
+      apiProduct.category?.name,
+      bookMeta?.author,
+      bookMeta?.publisher,
+      bookMeta?.subject,
+      bookMeta?.className,
+      bookMeta?.isbn,
+      'Shikkha Nova Shop',
+      'শিক্ষানোভা শপ',
+      'buy online bangladesh',
+      'অনলাইনে বই কিনুন',
+      'ক্যাশ অন ডেলিভারি',
+    ].filter((k): k is string => Boolean(k));
+
+    const canonicalUrl = `${SHOP_SITE_URL}/products/${encodeURIComponent(id)}`;
+
+    return {
+      title: titleText,
+      description,
+      keywords,
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        title: `${titleText} | ${SHOP_SITE_NAME}`,
+        description,
+        url: canonicalUrl,
+        type: 'website',
+        images: imageUrls.length > 0 ? imageUrls : undefined,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${titleText} | ${SHOP_SITE_NAME}`,
+        description,
+        images: imageUrls.length > 0 ? imageUrls : undefined,
+      },
+    };
+  } catch {
+    return {
+      title: 'Product | Shikkha Nova Shop',
+    };
+  }
+}
+
 const Product = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params; // here `id` will be the product slug/SKU
   const lang = await getServerLang();
@@ -256,6 +348,89 @@ const Product = async ({ params }: { params: Promise<{ id: string }> }) => {
     notFound();
   }
 
+  const canonicalUrl = `${SHOP_SITE_URL}/products/${encodeURIComponent(id)}`;
+  const effectivePrice = product.discountPrice ?? product.price;
+  const reviewCount = product.reviews?.length || 0;
+  const avgRating =
+    reviewCount > 0
+      ? Number(
+          (
+            product.reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) /
+            reviewCount
+          ).toFixed(1),
+        )
+      : undefined;
+
+  const productJsonLd: Record<string, any> = {
+    '@context': 'https://schema.org',
+    '@type': product.bookMeta ? ['Product', 'Book'] : 'Product',
+    name: product.title,
+    sku: product.SKU,
+    url: canonicalUrl,
+    image: product.images?.map((i) => i.url).filter(Boolean),
+    description:
+      product.description?.text ||
+      `${product.title} - Buy online at Shikkha Nova Shop Bangladesh`,
+    brand: {
+      '@type': 'Brand',
+      name: product.bookMeta?.publisher || 'Shikkha Nova Shop',
+    },
+    offers: {
+      '@type': 'Offer',
+      url: canonicalUrl,
+      priceCurrency: 'BDT',
+      price: effectivePrice,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: {
+        '@type': 'Organization',
+        name: SHOP_SITE_NAME,
+      },
+    },
+    ...(product.bookMeta?.author
+      ? { author: { '@type': 'Person', name: product.bookMeta.author } }
+      : {}),
+    ...(product.bookMeta?.publisher
+      ? { publisher: { '@type': 'Organization', name: product.bookMeta.publisher } }
+      : {}),
+    ...(product.bookMeta?.isbn ? { isbn: product.bookMeta.isbn } : {}),
+    ...(product.bookMeta?.pages ? { numberOfPages: product.bookMeta.pages } : {}),
+    ...(avgRating && reviewCount > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: avgRating,
+            reviewCount,
+          },
+        }
+      : {}),
+  };
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: SHOP_SITE_URL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Products',
+        item: `${SHOP_SITE_URL}/products`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
   return (
     <Suspense
       fallback={
@@ -264,6 +439,14 @@ const Product = async ({ params }: { params: Promise<{ id: string }> }) => {
         </div>
       }
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="min-h-screen bg-white">
         <section className="max-w-7xl mx-auto px-5 py-8 md:py-10">
           <div className="flex flex-col gap-5">

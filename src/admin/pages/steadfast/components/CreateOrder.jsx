@@ -287,12 +287,13 @@ const CreateOrder = () => {
                   onLocationChange={(loc) => {
                     const parts = [
                       loc.dhakaArea,
+                      loc.thanaName,
                       loc.upazilaName,
                       loc.districtName,
                       loc.divisionName,
                       loc.postcode ? `(${loc.postcode})` : "",
                     ].filter(Boolean);
-                    if (parts.length > 0 && (!watch("recipient_address") || loc.upazilaName || loc.dhakaArea || loc.postcode)) {
+                    if (parts.length > 0 && (!watch("recipient_address") || loc.thanaName || loc.upazilaName || loc.dhakaArea || loc.postcode)) {
                       setValue("recipient_address", parts.join(", "), { shouldValidate: true });
                     }
                   }}
