@@ -213,25 +213,42 @@ const ProductsBody = () => {
         });
 
         const sortedProducts = [...filteredProducts];
-        switch (sortParam) {
-          case 'priceLowHigh':
-            sortedProducts.sort(
-              (a, b) =>
-                (a.variant?.[0]?.price ?? 0) - (b.variant?.[0]?.price ?? 0),
-            );
+        const normalizedSort = (sortParam || '').toLowerCase().replace(/\s+/g, '');
+        const getEffectivePrice = (p: ProductProps) =>
+          Number(p.discountPrice ?? p.variant?.[0]?.price ?? p.price ?? 0);
+        const getAvgRating = (p: ProductProps) => {
+          const revs = p.reviews || [];
+          if (revs.length === 0) return 0;
+          return revs.reduce((sum, r) => sum + Number(r.rating || 0), 0) / revs.length;
+        };
+
+        switch (normalizedSort) {
+          case 'pricelowhigh':
+            sortedProducts.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
             break;
-          case 'priceHighLow':
-            sortedProducts.sort(
-              (a, b) =>
-                (b.variant?.[0]?.price ?? 0) - (a.variant?.[0]?.price ?? 0),
-            );
+          case 'pricehighlow':
+            sortedProducts.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
             break;
           case 'latest':
             sortedProducts.sort((a, b) => {
               const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
               const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-              return bTime - aTime;
+              return bTime - aTime || Number(b.documentId) - Number(a.documentId);
             });
+            break;
+          case 'rating':
+            sortedProducts.sort(
+              (a, b) =>
+                getAvgRating(b) - getAvgRating(a) ||
+                (b.reviews?.length || 0) - (a.reviews?.length || 0),
+            );
+            break;
+          case 'popularity':
+            sortedProducts.sort(
+              (a, b) =>
+                (b.reviews?.length || 0) - (a.reviews?.length || 0) ||
+                (b.off || 0) - (a.off || 0),
+            );
             break;
           default:
             break;

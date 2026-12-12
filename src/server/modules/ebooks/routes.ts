@@ -106,7 +106,13 @@ function mapSubjectWork(work: any): OpenLibraryBookItem | null {
 }
 
 function sortBengaliFirst(books: OpenLibraryBookItem[]): OpenLibraryBookItem[] {
-  return [...books].sort((a, b) => Number(Boolean(b.isBengali)) - Number(Boolean(a.isBengali)));
+  return [...books].sort((a, b) => {
+    const benDiff = Number(Boolean(b.isBengali)) - Number(Boolean(a.isBengali));
+    if (benDiff !== 0) return benDiff;
+    const aHasCover = !a.coverUrl.includes('book-placeholder');
+    const bHasCover = !b.coverUrl.includes('book-placeholder');
+    return Number(bHasCover) - Number(aHasCover);
+  });
 }
 
 const routes: RouteDef[] = [
@@ -116,6 +122,7 @@ const routes: RouteDef[] = [
     handler: async (ctx) => {
       const q = ctx.query.get('q')?.trim() || '';
       const subject = ctx.query.get('subject')?.trim() || 'bengali';
+      const sort = ctx.query.get('sort')?.trim() || '';
       const page = Math.max(1, Number(ctx.query.get('page') || 1));
       const limit = Math.min(40, Math.max(6, Number(ctx.query.get('limit') || 24)));
       const offset = (page - 1) * limit;
@@ -127,9 +134,11 @@ const routes: RouteDef[] = [
       try {
         if (q || subject.toLowerCase() === 'bengali') {
           const searchQuery = q || 'language:ben';
+          const isTop = sort === 'top' || (!q && subject.toLowerCase() === 'bengali');
           const res = await axios.get(`${OPEN_LIBRARY_BASE}/search.json`, {
             params: {
               q: searchQuery,
+              ...(isTop ? { sort: 'readinglog' } : {}),
               page,
               limit,
               fields:

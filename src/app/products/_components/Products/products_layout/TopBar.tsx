@@ -22,7 +22,7 @@ const TopBar = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (e.target.value === 'default') {
+    if (e.target.value === 'Default' || e.target.value === 'default') {
       params.delete('sort');
     } else {
       params.set('sort', e.target.value);

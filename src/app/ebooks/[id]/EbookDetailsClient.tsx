@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
@@ -13,12 +13,14 @@ import {
   X,
   ShoppingBag,
   FileText,
+  Bookmark,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useLanguage } from '@/context/LanguageContext';
 import DonateSupportModal from '@/components/DonateSupportModal';
 import type { Product } from '@/lib/api-services';
 import { getProductName } from '@/lib/language';
+import { isEbookSaved, toggleSavedEbook } from '@/lib/savedEbooks';
 
 export interface BookWorkDetail {
   workId: string;
@@ -53,6 +55,33 @@ export default function EbookDetailsClient({
   const [donateOpen, setDonateOpen] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiSummary, setAiSummary] = useState('');
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    setSaved(isEbookSaved(book.workId));
+  }, [book.workId]);
+
+  const handleToggleSave = () => {
+    const res = toggleSavedEbook({
+      workId: book.workId,
+      title: book.title,
+      authors: book.authors,
+      coverUrl: book.coverUrl,
+      isFreeDownload: Boolean(book.pdfUrl),
+      pdfUrl: book.pdfUrl,
+      readUrl: book.readUrl,
+    });
+    setSaved(res.saved);
+    toast.success(
+      res.saved
+        ? isBn
+          ? 'বইটি সংরক্ষিত তালিকায় যোগ হয়েছে'
+          : 'Saved to your reading list'
+        : isBn
+          ? 'সংরক্ষিত তালিকা থেকে সরানো হয়েছে'
+          : 'Removed from saved books',
+    );
+  };
 
   const handleGenerateAiSummary = async () => {
     setAiLoading(true);
@@ -123,6 +152,24 @@ export default function EbookDetailsClient({
                 className="w-full h-full object-cover"
               />
             </div>
+            <button
+              type="button"
+              onClick={handleToggleSave}
+              className={`w-full py-2.5 px-4 rounded-xl border text-xs font-bold transition-colors flex items-center justify-center gap-2 ${
+                saved
+                  ? 'bg-amber-50 text-amber-800 border-amber-300'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${saved ? 'fill-amber-500 text-amber-500' : ''}`} />
+              {saved
+                ? isBn
+                  ? 'সংরক্ষিত আছে'
+                  : 'Saved in Library'
+                : isBn
+                  ? 'বইটি সংরক্ষণ করুন'
+                  : 'Save for Later'}
+            </button>
             <button
               type="button"
               onClick={() => setDonateOpen(true)}

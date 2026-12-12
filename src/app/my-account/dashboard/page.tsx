@@ -15,7 +15,15 @@ import {
   FiCheckCircle,
   FiXCircle,
   FiClock,
+  FiBookOpen,
+  FiTrash2,
 } from "react-icons/fi";
+import {
+  getSavedEbooks,
+  removeSavedEbook,
+  SAVED_EBOOKS_EVENT,
+  type SavedEbookItem,
+} from "@/lib/savedEbooks";
 import Image, { StaticImageData } from "next/image";
 import Man_Avatar from "../../../../public/images/avatar/man.png";
 import CopyButton from "../../../components/shared/CopyButton";
@@ -73,8 +81,17 @@ type MyOrderSummary = {
 
 export default function Dashboard() {
   const { userSession } = useAuth();
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
+  const isBn = lang === "bn";
   const d = dict.dashboard;
+
+  const [savedEbooks, setSavedEbooks] = useState<SavedEbookItem[]>([]);
+  useEffect(() => {
+    const sync = () => setSavedEbooks(getSavedEbooks());
+    sync();
+    window.addEventListener(SAVED_EBOOKS_EVENT, sync);
+    return () => window.removeEventListener(SAVED_EBOOKS_EVENT, sync);
+  }, []);
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [recentOrders, setRecentOrders] = useState<MyOrderSummary[]>([]);
@@ -518,6 +535,83 @@ export default function Dashboard() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Saved E-Books Section */}
+      <div className="rounded-3xl bg-white border border-gray-100 shadow-sm p-6">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="h-10 w-10 rounded-2xl bg-blue-50 text-[#0d6efd] flex items-center justify-center">
+              <FiBookOpen size={18} />
+            </span>
+            <div>
+              <h2 className="text-base font-bold text-gray-900">
+                {isBn ? "সংরক্ষিত ই-বুক" : "Saved E-Books"} ({savedEbooks.length})
+              </h2>
+              <p className="text-xs text-gray-500">
+                {isBn
+                  ? "আপনার বুকমার্ক করা ফ্রি ই-বুকগুলো এখান থেকে পড়ুন বা ডাউনলোড করুন"
+                  : "Read or download your bookmarked free e-books"}
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/ebooks"
+            className="text-xs font-bold text-[#0d6efd] hover:underline"
+          >
+            {isBn ? "লাইব্রেরি দেখুন →" : "Browse Library →"}
+          </Link>
+        </div>
+
+        {savedEbooks.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/70 p-6 text-center text-xs text-gray-500">
+            {isBn
+              ? "এখনো কোনো ই-বুক সংরক্ষণ করা হয়নি। ফ্রি ই-বুক লাইব্রেরি থেকে পছন্দের বই বুকমার্ক করুন।"
+              : "No saved e-books yet. Bookmark any book from the Free E-Book Library."}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {savedEbooks.map((book) => (
+              <div
+                key={book.workId}
+                className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50/60 p-3 hover:bg-white hover:shadow-sm transition-all"
+              >
+                <img
+                  src={book.coverUrl || "/images/demo/book-placeholder.jpg"}
+                  alt={book.title}
+                  className="w-12 h-16 rounded-lg object-cover bg-gray-200 shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <Link
+                    href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                    className="text-xs font-bold text-gray-900 line-clamp-2 hover:text-[#0d6efd]"
+                  >
+                    {book.title}
+                  </Link>
+                  <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                    {book.authors?.join(", ") || (isBn ? "অজানা লেখক" : "Unknown")}
+                  </p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <Link
+                      href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                      className="text-[11px] font-bold text-white bg-[#0F2C59] px-2.5 py-1 rounded-lg hover:opacity-95"
+                    >
+                      {isBn ? "পড়ুন" : "Read"}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setSavedEbooks(removeSavedEbook(book.workId))}
+                      className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-rose-50"
+                    >
+                      <FiTrash2 size={12} />
+                      {isBn ? "সরান" : "Remove"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
@@ -20,6 +20,12 @@ import { useLanguage } from '@/context/LanguageContext';
 import DonateSupportModal from '@/components/DonateSupportModal';
 import type { Product } from '@/lib/api-services';
 import { getProductName } from '@/lib/language';
+import {
+  getSavedEbooks,
+  SAVED_EBOOKS_EVENT,
+  toggleSavedEbook,
+  type SavedEbookItem,
+} from '@/lib/savedEbooks';
 
 interface OpenLibraryBook {
   workId: string;
@@ -67,47 +73,50 @@ export default function EbookLibraryClient({
   const [books, setBooks] = useState<OpenLibraryBook[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [savedBooks, setSavedBooks] = useState<SavedEbookItem[]>([]);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const scrollToResults = () => {
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  useEffect(() => {
+    const syncSaved = () => setSavedBooks(getSavedEbooks());
+    syncSaved();
+    window.addEventListener(SAVED_EBOOKS_EVENT, syncSaved);
+    return () => window.removeEventListener(SAVED_EBOOKS_EVENT, syncSaved);
+  }, []);
+
+  const handleToggleSave = (book: OpenLibraryBook) => {
+    const { saved, list } = toggleSavedEbook({
+      workId: book.workId,
+      title: book.title,
+      authors: book.authors,
+      coverUrl: book.coverUrl,
+      isFreeDownload: book.isFreeDownload,
+      pdfUrl: book.pdfUrl,
+      readUrl: book.readUrl,
+    });
+    setSavedBooks(list);
+    toast.success(
+      saved
+        ? isBn
+          ? 'সংরক্ষিত তালিকায় যোগ হয়েছে'
+          : 'Saved to your reading list'
+        : isBn
+          ? 'সংরক্ষিত তালিকা থেকে সরানো হয়েছে'
+          : 'Removed from saved books',
+    );
+  };
 
   const [donateOpen, setDonateOpen] = useState(false);
   const [requestOpen, setRequestOpen] = useState(false);
   const [reqTitle, setReqTitle] = useState('');
   const [reqAuthor, setReqAuthor] = useState('');
   const [reqSubmitting, setReqSubmitting] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const raw = window.localStorage.getItem('shikkhanova_saved_ebooks');
-        if (raw) setSavedIds(JSON.parse(raw));
-      } catch {}
-    }
-  }, []);
-
-  const toggleSave = (workId: string) => {
-    setSavedIds((prev) => {
-      const next = prev.includes(workId)
-        ? prev.filter((id) => id !== workId)
-        : [...prev, workId];
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem(
-          'shikkhanova_saved_ebooks',
-          JSON.stringify(next),
-        );
-      }
-      toast.success(
-        prev.includes(workId)
-          ? isBn
-            ? 'বুকমার্ক সরানো হয়েছে'
-            : 'Removed from saved books'
-          : isBn
-            ? 'বুকমার্ক করা হয়েছে'
-            : 'Saved to your reading list',
-      );
-      return next;
-    });
-  };
 
   const fetchBooks = useCallback(async () => {
     setLoading(true);
@@ -141,6 +150,7 @@ export default function EbookLibraryClient({
     setPage(1);
     setShowSavedOnly(false);
     setActiveQuery(searchInput.trim());
+    scrollToResults();
   };
 
   const handleRequestSubmit = async (e: React.FormEvent) => {
@@ -168,8 +178,19 @@ export default function EbookLibraryClient({
     }
   };
 
-  const visibleBooks = showSavedOnly
-    ? books.filter((b) => savedIds.includes(b.workId))
+  const savedIdSet = new Set(savedBooks.map((b) => b.workId));
+  const visibleBooks: OpenLibraryBook[] = showSavedOnly
+    ? savedBooks.map((b) => ({
+        workId: b.workId,
+        title: b.title,
+        authors: b.authors,
+        coverUrl: b.coverUrl,
+        hasFulltext: Boolean(b.pdfUrl || b.readUrl),
+        isFreeDownload: Boolean(b.isFreeDownload),
+        pdfUrl: b.pdfUrl,
+        readUrl: b.readUrl,
+        subjects: [],
+      }))
     : books;
 
   return (
@@ -291,7 +312,7 @@ export default function EbookLibraryClient({
         )}
 
         {/* Subject Filter Chips */}
-        <section>
+        <section ref={resultsRef} className="scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex flex-wrap gap-2">
               {SUBJECTS.map((sub) => {
@@ -330,8 +351,8 @@ export default function EbookLibraryClient({
             >
               <Bookmark className="w-3.5 h-3.5" />
               {isBn
-                ? `সংরক্ষিত (${savedIds.length})`
-                : `Saved (${savedIds.length})`}
+                ? `সংরক্ষিত (${savedBooks.length})`
+                : `Saved (${savedBooks.length})`}
             </button>
           </div>
 
@@ -394,7 +415,7 @@ export default function EbookLibraryClient({
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {visibleBooks.map((book) => {
-                const isSaved = savedIds.includes(book.workId);
+                const isSaved = savedIdSet.has(book.workId);
                 return (
                   <div
                     key={book.workId}
@@ -402,7 +423,7 @@ export default function EbookLibraryClient({
                   >
                     <button
                       type="button"
-                      onClick={() => toggleSave(book.workId)}
+                      onClick={() => handleToggleSave(book)}
                       title={isBn ? 'বুকমার্ক করুন' : 'Save book'}
                       className={`absolute top-5 right-5 z-10 w-8 h-8 rounded-full flex items-center justify-center shadow transition-colors ${
                         isSaved
