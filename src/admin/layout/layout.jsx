@@ -24,7 +24,7 @@ const Layout = () => {
   }, [user, dispatch]);
 
   return (
-    <main className="min-h-screen w-full bg-gray-50 dark:bg-[#09090b] text-slate-900 dark:text-slate-50 flex transition-colors duration-300">
+    <main className="min-h-screen lg:h-screen lg:overflow-hidden w-full bg-gray-50 dark:bg-[#09090b] text-slate-900 dark:text-slate-50 flex transition-colors duration-300">
       {/* Sidebar - Fixed on detailed, hidden on mobile */}
       <SideNav
         isMobileMenuOpen={isMobileMenuOpen}
@@ -32,7 +32,7 @@ const Layout = () => {
       />
 
       {/* Main Content Wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen transition-all duration-300 ease-in-out">
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen lg:h-screen lg:overflow-y-auto transition-all duration-300 ease-in-out">
         {/* Top Navbar - Sticky */}
         <div className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/70 dark:bg-[#09090b]/80 border-b border-gray-200/50 dark:border-white/5 supports-[backdrop-filter]:bg-white/60">
           <TopNavbar setIsMobileMenuOpen={setIsMobileMenuOpen} />

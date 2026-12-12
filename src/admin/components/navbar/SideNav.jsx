@@ -382,7 +382,7 @@ export default function SideNav({ isMobileMenuOpen, setIsMobileMenuOpen }) {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed inset-y-0 left-0 z-[100] lg:sticky lg:top-0 h-screen 
+        className={`fixed inset-y-0 left-0 z-[100] lg:sticky lg:top-0 shrink-0 h-screen 
         ${isCollapsed ? 'w-[80px]' : 'w-[280px]'} 
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'} 
         bg-white dark:bg-black/95 backdrop-blur-2xl
@@ -391,15 +391,29 @@ export default function SideNav({ isMobileMenuOpen, setIsMobileMenuOpen }) {
       >
         {/* Brand Header */}
         <div
-          className={`px-6 py-6 flex items-center justify-center transition-all duration-300 ${isCollapsed ? 'px-2' : ''}`}
+          className={`px-6 py-6 flex items-center justify-center transition-all duration-300 ${isCollapsed ? 'px-2 py-5' : ''}`}
         >
-          <div className="relative group cursor-pointer shrink-0">
-            <div className="w-auto h-11 px-4  flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
-              <span className="text-black dark:text-white font-bold text-lg tracking-wide truncate max-w-[180px] uppercase">
-                {companyName || 'Company Name'}
-              </span>
+          {isCollapsed ? (
+            <div className="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center overflow-hidden">
+              {companyLogo ? (
+                <img
+                  src={companyLogo}
+                  alt="Logo"
+                  className="w-7 h-7 object-contain"
+                />
+              ) : (
+                <BagIcon className="w-5 h-5 text-[#8B5CF6]" />
+              )}
             </div>
-          </div>
+          ) : (
+            <div className="relative group cursor-pointer shrink-0">
+              <div className="w-auto h-11 px-4 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                <span className="text-black dark:text-white font-bold text-lg tracking-wide truncate max-w-[180px] uppercase">
+                  {companyName || 'Company Name'}
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Dashboard Link - hidden for reseller role */}

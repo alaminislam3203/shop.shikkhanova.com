@@ -299,6 +299,14 @@ export const navSections = [
         permission: FeaturePermission.SETTINGS,
         icon: LayoutDashboard,
       },
+      {
+        id: 11.7,
+        title: "Notifications",
+        tKey: "nav.notifications",
+        link: "/notifications",
+        permission: FeaturePermission.NOTIFICATIONS,
+        icon: Bell,
+      },
     ],
   },
   {
