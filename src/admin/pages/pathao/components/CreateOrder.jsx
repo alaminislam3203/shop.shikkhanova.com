@@ -14,6 +14,7 @@ import TextField from "@/admin/components/input/TextField";
 import { Button } from "@/admin/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/admin/components/ui/card";
 import Dropdown from "@/admin/components/dropdown/dropdown";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
 import { useSelector } from "react-redux";
 import { Loader2, AlertCircle, ChevronDown, Package, User, MapPin, Store, Truck, FileText, CheckCircle2, DollarSign, Scale, Layers } from "lucide-react";
 import { cn } from "@/admin/lib/utils";
@@ -375,7 +376,38 @@ const CreateOrder = () => {
               <MapPin className="w-5 h-5 text-violet-600" />
               {t("pathao.deliveryLocation")}
             </h3>
-            
+
+            <div className="mb-5 p-4 rounded-xl bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
+              <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-3 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-violet-500" />
+                {t("courier.selectDeliveryLocation", "Select Delivery Location (Bangladesh GeoJSON)")}
+              </p>
+              <BdLocationSelector
+                onLocationChange={(loc) => {
+                  if (loc.districtName && cities.length > 0) {
+                    const matchedCity = cities.find(
+                      (c) =>
+                        c.city_name?.toLowerCase().includes(loc.districtName.toLowerCase()) ||
+                        loc.districtName.toLowerCase().includes(c.city_name?.toLowerCase()),
+                    );
+                    if (matchedCity) {
+                      setValue("recipient_city", String(matchedCity.city_id), { shouldValidate: true });
+                    }
+                  }
+                  const parts = [
+                    loc.dhakaArea,
+                    loc.upazilaName,
+                    loc.districtName,
+                    loc.divisionName,
+                    loc.postcode ? `(${loc.postcode})` : "",
+                  ].filter(Boolean);
+                  if (parts.length > 0 && !watch("recipient_address")) {
+                    setValue("recipient_address", parts.join(", "));
+                  }
+                }}
+              />
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                   <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 ml-1 mb-3 block">

@@ -6,6 +6,7 @@ import { useGetOrdersQuery, useShipOrderMutation } from "@/admin/features/order/
 import toast from "react-hot-toast";
 import TextField from "@/admin/components/input/TextField";
 import Dropdown from "@/admin/components/dropdown/dropdown";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
 import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -265,6 +266,26 @@ const CreateOrder = () => {
               error={errors.recipient_email}
             />
             <div className="md:col-span-2">
+              <div className="mb-4 p-4 rounded-xl bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
+                <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-3 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-indigo-500" />
+                  {t("courier.selectDeliveryLocation", "Select Delivery Location (Bangladesh GeoJSON)")}
+                </p>
+                <BdLocationSelector
+                  onLocationChange={(loc) => {
+                    const parts = [
+                      loc.dhakaArea,
+                      loc.upazilaName,
+                      loc.districtName,
+                      loc.divisionName,
+                      loc.postcode ? `(${loc.postcode})` : "",
+                    ].filter(Boolean);
+                    if (parts.length > 0) {
+                      setValue("recipient_address", parts.join(", "), { shouldValidate: true });
+                    }
+                  }}
+                />
+              </div>
               <TextField
                 label={t("steadfast.recipientAddress", "Address")}
                 name="recipient_address"

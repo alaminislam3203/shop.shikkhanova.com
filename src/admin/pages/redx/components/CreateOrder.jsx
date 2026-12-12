@@ -16,6 +16,7 @@ import {
 import toast from "react-hot-toast";
 import TextField from "@/admin/components/input/TextField";
 import Dropdown from "@/admin/components/dropdown/dropdown";
+import BdLocationSelector from "@/admin/components/BdLocationSelector";
 import { useSelector } from "react-redux";
 import {
   User,
@@ -314,6 +315,34 @@ const CreateOrder = () => {
             <MapPin className="w-5 h-5 text-red-600" />
             {t("redx.deliveryLocation", "Delivery Location")}
           </h3>
+
+          <div className="mb-5 p-4 rounded-xl bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
+            <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-3 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-red-500" />
+              {t("courier.selectDeliveryLocation", "Select Delivery Location (Bangladesh GeoJSON)")}
+            </p>
+            <BdLocationSelector
+              onLocationChange={(loc) => {
+                if (loc.postcode) {
+                  setAreaSearchType("postcode");
+                  setPostCode(loc.postcode);
+                } else if (loc.districtName) {
+                  setAreaSearchType("district");
+                  setDistrictName(loc.districtName);
+                }
+                const parts = [
+                  loc.dhakaArea,
+                  loc.upazilaName,
+                  loc.districtName,
+                  loc.divisionName,
+                  loc.postcode ? `(${loc.postcode})` : "",
+                ].filter(Boolean);
+                if (parts.length > 0 && !watch("customer_address")) {
+                  setValue("customer_address", parts.join(", "));
+                }
+              }}
+            />
+          </div>
 
           <div className="space-y-4">
             <div className="flex gap-2 flex-wrap mb-4">
