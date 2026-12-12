@@ -43,8 +43,35 @@ const PoliceStations = () => {
 
   const toRenderableValue = (value) => {
     if (value == null || value === "") return "-";
+    if (Array.isArray(value)) {
+      if (value.length === 0) return "-";
+      return value
+        .map((item) => {
+          if (item == null) return "";
+          if (typeof item === "object") {
+            return (
+              item.name ||
+              item.thana ||
+              item.police_station ||
+              item.title ||
+              item.label ||
+              item.bn_name ||
+              Object.values(item).filter((v) => typeof v === "string" || typeof v === "number").join(" - ")
+            );
+          }
+          return String(item);
+        })
+        .filter(Boolean)
+        .join(", ");
+    }
     if (typeof value === "object") {
-      return Array.isArray(value) ? value.join(", ") : JSON.stringify(value);
+      return (
+        value.name ||
+        value.thana ||
+        value.title ||
+        value.label ||
+        JSON.stringify(value)
+      );
     }
     return String(value);
   };
