@@ -20,8 +20,12 @@ interface CustomerInfoProps {
   setPhone: (v: string) => void;
   address: string;
   setAddress: (v: string) => void;
+  division?: string;
   district?: string;
   setDistrict?: (v: string) => void;
+  upazila?: string;
+  postcode?: string;
+  dhakaArea?: string;
   onLocationChange?: (loc: BdLocationValue) => void;
   deliveryType?: 'inside' | 'outside';
   setDeliveryType?: (v: 'inside' | 'outside') => void;
@@ -41,8 +45,12 @@ const CustomerInfo = ({
   setPhone,
   address,
   setAddress,
+  division,
   district,
   setDistrict,
+  upazila,
+  postcode,
+  dhakaArea,
   onLocationChange,
   deliveryType,
   setDeliveryType,
@@ -88,7 +96,11 @@ const CustomerInfo = ({
               />
             </div>
             <BdLocationSelector
+              divisionValue={division}
               districtValue={district}
+              upazilaValue={upazila}
+              postcodeValue={postcode}
+              dhakaAreaValue={dhakaArea}
               onDistrictChange={distName => {
                 setDistrict?.(distName);
                 if (distName) {

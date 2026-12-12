@@ -15,10 +15,12 @@ import {
   getProductBySlug,
   getSystemUserByCompanyId,
 } from "../../lib/api-services";
-import { API_CONFIG } from "../../lib/api-config";
+import axios from "axios";
+import { API_CONFIG, getApiHeaders, getApiUrl } from "../../lib/api-config";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   formatBdLocationSummary,
+  isDhakaDistrict,
   type BdLocationValue,
 } from "@/lib/bd-locations";
 
@@ -34,7 +36,11 @@ const CheckoutContent = () => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
+  const [division, setDivision] = useState("");
   const [district, setDistrict] = useState("");
+  const [upazila, setUpazila] = useState("");
+  const [postcode, setPostcode] = useState("");
+  const [dhakaArea, setDhakaArea] = useState("");
   const [bdLocation, setBdLocation] = useState<BdLocationValue | null>(null);
   const [promoCode, setPromoCode] = useState("");
   const [promo, setPromo] = useState<PromoCode | null>(null);
@@ -192,16 +198,98 @@ const CheckoutContent = () => {
     });
   }, [userSession?.companyId]);
 
-  // Prefill user info when logged in
+  // Prefill user info dynamically from live /users/me profile (or saved localStorage fallback)
   useEffect(() => {
+    let active = true;
+
+    const applySavedLocal = () => {
+      if (typeof window === "undefined") return;
+      try {
+        const raw = window.localStorage.getItem("shikkhanova_checkout_customer");
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.name) setName((prev) => prev || saved.name);
+        if (saved.email) setEmail((prev) => prev || saved.email);
+        if (saved.phone) setPhone((prev) => prev || saved.phone);
+        if (saved.address) setAddress((prev) => prev || saved.address);
+        if (saved.division) setDivision((prev) => prev || saved.division);
+        if (saved.district) {
+          setDistrict((prev) => prev || saved.district);
+          setDeliveryType(isDhakaDistrict(saved.district) ? "inside" : "outside");
+        }
+        if (saved.upazila) setUpazila((prev) => prev || saved.upazila);
+        if (saved.postcode) setPostcode((prev) => prev || saved.postcode);
+        if (saved.dhakaArea) setDhakaArea((prev) => prev || saved.dhakaArea);
+      } catch {}
+    };
+
     if (userSession?.user) {
-      setName(userSession.user.name || "");
-      setEmail(userSession.user.email || "");
-      setPhone((userSession.user.phone as string | undefined) || "");
-      setAddress((userSession.user.address as string | undefined) || "");
-      setDistrict((userSession.user.district as string | undefined) || "");
+      setName((prev) => prev || userSession.user?.name || "");
+      setEmail((prev) => prev || userSession.user?.email || "");
+      setPhone((prev) => prev || (userSession.user?.phone as string | undefined) || "");
+      setAddress((prev) => prev || (userSession.user?.address as string | undefined) || "");
+      const sessionDist = (userSession.user?.district as string | undefined) || "";
+      if (sessionDist) {
+        setDistrict((prev) => prev || sessionDist);
+        setDeliveryType(isDhakaDistrict(sessionDist) ? "inside" : "outside");
+      }
     }
+
+    if (userSession?.accessToken) {
+      axios
+        .get(getApiUrl("/users/me"), {
+          headers: getApiHeaders(userSession.accessToken),
+        })
+        .then((res) => {
+          if (!active) return;
+          const u = res.data?.data;
+          if (!u) return;
+          if (u.name) setName(u.name);
+          if (u.email) setEmail(u.email);
+          if (u.phone) setPhone(u.phone);
+          if (u.address) setAddress(u.address);
+          if (u.division) setDivision(u.division);
+          if (u.district) {
+            setDistrict(u.district);
+            setDeliveryType(isDhakaDistrict(u.district) ? "inside" : "outside");
+          }
+          if (u.upazila) setUpazila(u.upazila);
+          if (u.postcode) setPostcode(u.postcode);
+          if (u.dhakaArea) setDhakaArea(u.dhakaArea);
+        })
+        .catch(() => {
+          applySavedLocal();
+        });
+    } else {
+      applySavedLocal();
+    }
+
+    return () => {
+      active = false;
+    };
   }, [userSession]);
+
+  // Persist customer info locally whenever edited so returning users have auto-filled info
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!name && !phone && !address && !district) return;
+    try {
+      window.localStorage.setItem(
+        "shikkhanova_checkout_customer",
+        JSON.stringify({
+          name,
+          email,
+          phone,
+          address,
+          division: bdLocation?.divisionName || division,
+          district: bdLocation?.districtName || district,
+          upazila: bdLocation?.upazilaName || upazila,
+          postcode: bdLocation?.postcode || postcode,
+          dhakaArea: bdLocation?.dhakaArea || dhakaArea,
+        }),
+      );
+    } catch {}
+  }, [name, email, phone, address, division, district, upazila, postcode, dhakaArea, bdLocation]);
 
   // Fetch product details for cart items
   useEffect(() => {
@@ -602,8 +690,12 @@ const CheckoutContent = () => {
               setEmail={setEmail}
               phone={phone}
               setPhone={setPhone}
+              division={division}
               district={district}
               setDistrict={setDistrict}
+              upazila={upazila}
+              postcode={postcode}
+              dhakaArea={dhakaArea}
               onLocationChange={setBdLocation}
               address={address}
               setAddress={setAddress}
