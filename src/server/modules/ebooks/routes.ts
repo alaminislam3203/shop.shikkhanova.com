@@ -34,7 +34,54 @@ export interface OpenLibraryBookItem {
   subjects: string[];
   languages?: string[];
   isBengali?: boolean;
+  isWikisource?: boolean;
+  readHref?: string;
   editionCount?: number;
+}
+
+async function fetchWikisourceAsBooks(
+  query: string,
+  fallbackAuthor: string,
+  limit: number = 12,
+): Promise<OpenLibraryBookItem[]> {
+  if (!query.trim() || isBlockedQuery(query)) return [];
+  try {
+    const res = await axios.get('https://bn.wikisource.org/w/api.php', {
+      params: {
+        action: 'query',
+        list: 'search',
+        srsearch: query,
+        srnamespace: 0,
+        srlimit: limit,
+        format: 'json',
+      },
+      headers: {
+        'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)',
+      },
+      timeout: 8000,
+    });
+    const list = Array.isArray(res.data?.query?.search) ? res.data.query.search : [];
+    return list
+      .filter((item: any) => !isBlockedBook({ title: item.title, description: item.snippet }))
+      .map((item: any) => {
+        const title = String(item.title || '').trim();
+        return {
+          workId: `ws:${title}`,
+          title,
+          authors: fallbackAuthor ? [fallbackAuthor] : ['বাংলা সাহিত্য'],
+          coverUrl: '/images/demo/book-placeholder.jpg',
+          hasFulltext: true,
+          isFreeDownload: false,
+          isBengali: true,
+          isWikisource: true,
+          readHref: `/ebooks/read?title=${encodeURIComponent(title)}`,
+          readUrl: `/ebooks/read?title=${encodeURIComponent(title)}`,
+          subjects: ['Bengali Literature'],
+        };
+      });
+  } catch {
+    return [];
+  }
 }
 
 function mapSearchDoc(doc: any): OpenLibraryBookItem | null {
@@ -122,6 +169,7 @@ const routes: RouteDef[] = [
     handler: async (ctx) => {
       const q = ctx.query.get('q')?.trim() || '';
       const author = ctx.query.get('author')?.trim() || '';
+      const authorBn = ctx.query.get('authorBn')?.trim() || '';
       const subject = ctx.query.get('subject')?.trim() || 'bengali';
       const sort = ctx.query.get('sort')?.trim() || '';
       const page = Math.max(1, Number(ctx.query.get('page') || 1));
@@ -138,23 +186,38 @@ const routes: RouteDef[] = [
             ? `author:"${author}"`
             : q || 'language:ben';
           const isTop = sort === 'top' || (!q && !author && subject.toLowerCase() === 'bengali');
-          const res = await axios.get(`${OPEN_LIBRARY_BASE}/search.json`, {
-            params: {
-              q: searchQuery,
-              ...(isTop ? { sort: 'readinglog' } : {}),
-              page,
-              limit,
-              fields:
-                'key,title,author_name,first_publish_year,cover_i,ia,has_fulltext,ebook_access,public_scan_b,subject,language,edition_count',
-            },
-            timeout: 15000,
-          });
+          const shouldIncludeWikisource =
+            page === 1 &&
+            (Boolean(authorBn) ||
+              /[\u0980-\u09FF]/.test(q) ||
+              subject.toLowerCase() === 'bengali');
+
+          const wsQuery = authorBn || q || 'গীতাঞ্জলি OR অগ্নিবীণা OR নকশী কাঁথার মাঠ OR দেবদাস OR রূপসী বাংলা';
+
+          const [res, wsBooks] = await Promise.all([
+            axios.get(`${OPEN_LIBRARY_BASE}/search.json`, {
+              params: {
+                q: searchQuery,
+                ...(isTop ? { sort: 'readinglog' } : {}),
+                page,
+                limit,
+                fields:
+                  'key,title,author_name,first_publish_year,cover_i,ia,has_fulltext,ebook_access,public_scan_b,subject,language,edition_count',
+              },
+              timeout: 15000,
+            }),
+            shouldIncludeWikisource
+              ? fetchWikisourceAsBooks(wsQuery, authorBn || author, 10)
+              : Promise.resolve([]),
+          ]);
+
           const docs = Array.isArray(res.data?.docs) ? res.data.docs : [];
-          const books = sortBengaliFirst(
+          const olBooks = sortBengaliFirst(
             docs.map(mapSearchDoc).filter((b): b is OpenLibraryBookItem => Boolean(b)),
           );
+          const books = [...wsBooks, ...olBooks];
           return {
-            total: Number(res.data?.numFound || books.length),
+            total: Number(res.data?.numFound || 0) + wsBooks.length,
             page,
             limit,
             books,

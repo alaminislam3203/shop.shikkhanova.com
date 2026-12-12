@@ -77,7 +77,11 @@ export default function SavedEbooksPage() {
               className="rounded-2xl bg-white border border-gray-100 p-4 shadow-sm hover:shadow-md transition-all flex gap-3.5"
             >
               <Link
-                href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                href={
+                  book.workId.startsWith('ws:')
+                    ? book.readUrl || `/ebooks/read?title=${encodeURIComponent(book.title)}`
+                    : `/ebooks/${encodeURIComponent(book.workId)}`
+                }
                 className="w-20 h-28 rounded-xl overflow-hidden bg-gray-100 shrink-0"
               >
                 <img
@@ -88,7 +92,11 @@ export default function SavedEbooksPage() {
               </Link>
               <div className="min-w-0 flex-1 flex flex-col">
                 <Link
-                  href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                  href={
+                    book.workId.startsWith('ws:')
+                      ? book.readUrl || `/ebooks/read?title=${encodeURIComponent(book.title)}`
+                      : `/ebooks/${encodeURIComponent(book.workId)}`
+                  }
                   className="text-sm font-bold text-gray-900 line-clamp-2 hover:text-[#0d6efd]"
                 >
                   {book.title}
@@ -99,7 +107,11 @@ export default function SavedEbooksPage() {
 
                 <div className="mt-auto pt-3 flex items-center gap-2">
                   <Link
-                    href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                    href={
+                      book.workId.startsWith('ws:')
+                        ? book.readUrl || `/ebooks/read?title=${encodeURIComponent(book.title)}`
+                        : `/ebooks/${encodeURIComponent(book.workId)}`
+                    }
                     className="px-3 py-1.5 rounded-lg bg-[#0F2C59] text-white text-xs font-semibold hover:opacity-95"
                   >
                     {isBn ? 'পড়ুন' : 'Read'}

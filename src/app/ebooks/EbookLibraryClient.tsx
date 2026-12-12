@@ -40,6 +40,8 @@ interface OpenLibraryBook {
   hasFulltext: boolean;
   isFreeDownload: boolean;
   readUrl?: string;
+  readHref?: string;
+  isWikisource?: boolean;
   pdfUrl?: string;
   epubUrl?: string;
   subjects: string[];
@@ -156,6 +158,7 @@ export default function EbookLibraryClient({
       });
       if (activeAuthor) {
         params.set('author', activeAuthor);
+        if (activeAuthorLabel) params.set('authorBn', activeAuthorLabel);
       } else if (activeQuery) {
         params.set('q', activeQuery);
       } else {
@@ -424,6 +427,8 @@ export default function EbookLibraryClient({
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {visibleBooks.map((book) => {
                 const isSaved = savedIdSet.has(book.workId);
+                const detailHref =
+                  book.readHref || `/ebooks/${encodeURIComponent(book.workId)}`;
                 return (
                   <div
                     key={book.workId}
@@ -445,7 +450,7 @@ export default function EbookLibraryClient({
                     </button>
 
                     <Link
-                      href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                      href={detailHref}
                       className="block aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-3 relative"
                     >
                       <img
@@ -454,15 +459,19 @@ export default function EbookLibraryClient({
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      {book.isFreeDownload && (
+                      {book.isWikisource ? (
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0F2C59] text-white text-[10px] font-bold shadow">
+                          {isBn ? 'বাংলা টেক্সট' : 'Bengali Text'}
+                        </span>
+                      ) : book.isFreeDownload ? (
                         <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shadow">
                           {isBn ? 'ফ্রি PDF' : 'Free PDF'}
                         </span>
-                      )}
+                      ) : null}
                     </Link>
 
                     <Link
-                      href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                      href={detailHref}
                       className="text-xs font-bold text-slate-900 line-clamp-2 hover:text-[#0d6efd] transition-colors"
                     >
                       {book.title}
@@ -473,10 +482,16 @@ export default function EbookLibraryClient({
 
                     <div className="mt-auto pt-3 flex items-center gap-1.5">
                       <Link
-                        href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                        href={detailHref}
                         className="flex-1 py-1.5 px-2 rounded-lg bg-[#0F2C59] text-white text-[11px] font-semibold text-center hover:opacity-95 transition-opacity"
                       >
-                        {isBn ? 'বিস্তারিত ও পড়ুন' : 'Read / Details'}
+                        {book.isWikisource
+                          ? isBn
+                            ? 'অনলাইনে পড়ুন'
+                            : 'Read Bengali'
+                          : isBn
+                            ? 'বিস্তারিত ও পড়ুন'
+                            : 'Read / Details'}
                       </Link>
                       {book.pdfUrl ? (
                         <a

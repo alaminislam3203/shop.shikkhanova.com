@@ -583,7 +583,11 @@ export default function Dashboard() {
                 />
                 <div className="min-w-0 flex-1">
                   <Link
-                    href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                    href={
+                      book.workId.startsWith("ws:")
+                        ? book.readUrl || `/ebooks/read?title=${encodeURIComponent(book.title)}`
+                        : `/ebooks/${encodeURIComponent(book.workId)}`
+                    }
                     className="text-xs font-bold text-gray-900 line-clamp-2 hover:text-[#0d6efd]"
                   >
                     {book.title}
@@ -593,7 +597,11 @@ export default function Dashboard() {
                   </p>
                   <div className="flex items-center gap-2 mt-2">
                     <Link
-                      href={`/ebooks/${encodeURIComponent(book.workId)}`}
+                      href={
+                        book.workId.startsWith("ws:")
+                          ? book.readUrl || `/ebooks/read?title=${encodeURIComponent(book.title)}`
+                          : `/ebooks/${encodeURIComponent(book.workId)}`
+                      }
                       className="text-[11px] font-bold text-white bg-[#0F2C59] px-2.5 py-1 rounded-lg hover:opacity-95"
                     >
                       {isBn ? "পড়ুন" : "Read"}
