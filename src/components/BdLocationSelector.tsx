@@ -278,7 +278,7 @@ export default function BdLocationSelector({
         ? listThanasByDistrict(matchedDistrict.name).find(
             (t) =>
               t.name.toLowerCase() === thanaValue.trim().toLowerCase() ||
-              t.bn_name === thanaValue.trim() ||
+              t.nameBn === thanaValue.trim() ||
               String(t.id) === thanaValue.trim(),
           )
         : undefined;

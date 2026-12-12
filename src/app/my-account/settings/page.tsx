@@ -432,6 +432,7 @@ export default function AccountSettingsPage() {
                       division: profile.division || "",
                       district: profile.district || "",
                       upazila: profile.upazila || "",
+                      thana: profile.thana || "",
                       postcode: profile.postcode || "",
                       dhakaArea: profile.dhakaArea || "",
                       address: profile.address || "",
@@ -484,7 +485,7 @@ export default function AccountSettingsPage() {
                   </p>
                 </div>
               </div>
-              {(profile.district || profile.upazila || profile.postcode || profile.division) && (
+              {(profile.district || profile.upazila || profile.thana || profile.postcode || profile.division) && (
                 <div className="flex items-start gap-3 sm:col-span-2">
                   <span className="mt-1 h-8 w-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
                     <FiMap size={16} />
@@ -496,6 +497,7 @@ export default function AccountSettingsPage() {
                     <p className="text-sm font-medium text-gray-900">
                       {[
                         profile.dhakaArea,
+                        profile.thana,
                         profile.upazila,
                         profile.district,
                         profile.division,
