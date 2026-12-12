@@ -226,9 +226,10 @@ export async function findAllProducts(
     relations: relations.includes('category')
       ? relations
       : [...relations, 'category'],
+    order: { id: 'DESC' },
   });
 
-  cache.set(cacheKey, { value: result, expiresAt: Date.now() + 300 * 1000 });
+  cache.set(cacheKey, { value: result, expiresAt: Date.now() + 30 * 1000 });
   return result;
 }
 

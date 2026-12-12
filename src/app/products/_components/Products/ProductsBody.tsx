@@ -27,6 +27,9 @@ interface ProductProps {
   SKU: string;
   documentId: string;
   off: number;
+  price: number;
+  discountPrice?: number;
+  thumbnail?: string;
   title: string;
   images: ImageProps[];
   reviews: ReviewProps[];
@@ -85,6 +88,11 @@ function mapProductToCardFormat(apiProduct: Product, lang: Lang): ProductProps {
     SKU: apiProduct.sku,
     documentId: apiProduct.id.toString(),
     off,
+    price: Number(apiProduct.price),
+    discountPrice: apiProduct.discountPrice
+      ? Number(apiProduct.discountPrice)
+      : undefined,
+    thumbnail: apiProduct.thumbnail,
     title: getProductName(apiProduct, lang),
     images,
     reviews: [],
