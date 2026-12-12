@@ -13,6 +13,7 @@ import type { Metadata } from 'next';
 import { Toaster } from 'react-hot-toast';
 import {
   ALL_SHOP_KEYWORDS,
+  buildShopFaqJsonLd,
   buildShopOrganizationJsonLd,
   buildShopWebsiteSearchJsonLd,
   DEFAULT_SHOP_OG_IMAGE,
@@ -102,6 +103,12 @@ export default function RootLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(buildShopWebsiteSearchJsonLd()),
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(buildShopFaqJsonLd()),
             }}
           />
         </head>

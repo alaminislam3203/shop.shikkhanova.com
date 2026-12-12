@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { LANGUAGE_COOKIE } from '@/lib/language';
+import {
+  SHOP_LOWEST_PRICE_KEYWORDS,
+  SHOP_SITE_NAME,
+  SHOP_SITE_URL,
+} from '@/lib/seoConfig';
 import {
   getServerOfferCards,
   getServerPublicPromocodes,
@@ -9,6 +15,23 @@ import OfferClientView from './OfferClientView';
 import type { OfferCardItem } from '../_components/OfferCarouselClient';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'অফার, ফ্ল্যাশ সেল ও প্রোমো কোড — সবচেয়ে কম দামে বই ও পণ্য',
+  description:
+    'Shikkha Nova Shop-এর চলমান বিশেষ অফার, ডিসকাউন্ট, প্রোমো কোড ও ফ্ল্যাশ সেল! বাংলাদেশের সবচেয়ে কম দামে বই, গাইড ও স্টুডেন্ট প্রোডাক্টস অর্ডার করুন।',
+  keywords: SHOP_LOWEST_PRICE_KEYWORDS,
+  alternates: {
+    canonical: `${SHOP_SITE_URL}/offer`,
+  },
+  openGraph: {
+    title: `অফার ও প্রোমো কোড | ${SHOP_SITE_NAME}`,
+    description:
+      'সবচেয়ে কম দামে বই ও স্টুডেন্ট প্রোডাক্টস কিনতে Shikkha Nova Shop-এর বিশেষ অফার ও প্রোমো কোড দেখুন।',
+    url: `${SHOP_SITE_URL}/offer`,
+    type: 'website',
+  },
+};
 
 const DEFAULT_OFFER_CARDS: OfferCardItem[] = [
   {

@@ -1,10 +1,53 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { LANGUAGE_COOKIE } from '@/lib/language';
 import { getDictionary } from '@/i18n';
+import {
+  ALL_SHOP_KEYWORDS,
+  SHOP_SITE_NAME,
+  SHOP_SITE_URL,
+} from '@/lib/seoConfig';
 import SideBar from './_components/Products/products_layout/SideBar';
 import TopBar from './_components/Products/products_layout/TopBar';
 import ProductsBody from './_components/Products/ProductsBody';
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const search = typeof params.search === 'string' ? params.search.trim() : '';
+  const category = typeof params.category === 'string' ? params.category.trim() : '';
+  const type = typeof params.type === 'string' ? params.type.trim() : '';
+
+  const label = search
+    ? `"${search}" - বই ও পণ্য খুঁজুন`
+    : category
+      ? `${category} - বই ও পণ্য`
+      : type === 'ebook'
+        ? 'ই-বুক ও পিডিএফ বই'
+        : 'সব বই ও স্টুডেন্ট পণ্য (সবচেয়ে কম দামে)';
+
+  const description =
+    'Shikkha Nova Shop (শিক্ষানোভা শপ) থেকে বাংলাদেশের সবচেয়ে কম দামে SSC, HSC, BCS, ভর্তি পরীক্ষার বই, ইসলামিক বই, গল্প-উপন্যাস, ই-বুক, স্টেশনারি ও স্টাডি গ্যাজেট অর্ডার করুন সারাদেশে ক্যাশ অন ডেলিভারিতে।';
+
+  return {
+    title: label,
+    description,
+    keywords: search ? [search, ...ALL_SHOP_KEYWORDS.slice(0, 80)] : ALL_SHOP_KEYWORDS,
+    alternates: {
+      canonical: `${SHOP_SITE_URL}/products`,
+    },
+    openGraph: {
+      title: `${label} | ${SHOP_SITE_NAME}`,
+      description,
+      url: `${SHOP_SITE_URL}/products`,
+      type: 'website',
+    },
+  };
+}
 
 const ProductsSkeleton = () => (
   <div className="bg-white">
