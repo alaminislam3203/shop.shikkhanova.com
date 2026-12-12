@@ -40,9 +40,10 @@ const DashboardPage = () => {
     authUser?.name ||
     'Shikkha Nova Shop';
 
+  const effectiveCompanyId = authUser?.companyId || 'COMP-000001';
+
   const { data: dashboardData, isLoading } = useGetDashboardQuery(
-    { companyId: authUser?.companyId },
-    { skip: !authUser?.companyId },
+    { companyId: effectiveCompanyId },
   );
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -122,13 +123,7 @@ const DashboardPage = () => {
       : '0.00';
 
   return (
-    <div
-      className="p-4 md:p-6 space-y-6 bg-gray-50/50 dark:bg-black/20 min-h-screen"
-      style={{
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-      }}
-    >
+    <div className="p-4 md:p-6 space-y-6 bg-gray-50/50 dark:bg-black/20 min-h-screen">
       <DashboardHeader
         currentDateTime={currentDateTime}
         getGreeting={getGreeting}
@@ -173,13 +168,13 @@ const DashboardPage = () => {
           title={t('dashboard.totalRevenue')}
           value={
             dashboardData?.overviewMetrics?.totalRevenue != null
-              ? `$${Number(
+              ? `৳${Number(
                   dashboardData.overviewMetrics.totalRevenue,
                 ).toLocaleString('en-US', {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}`
-              : '$0.00'
+              : '৳0.00'
           }
           change={dashboardData?.stats?.[0]?.delta ?? '0%'}
           changeType={

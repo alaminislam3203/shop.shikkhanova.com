@@ -56,7 +56,7 @@ export default function SalesOverviewChart({
           </CardTitle>
           <div className="flex flex-wrap items-baseline gap-2 mt-1">
             <span className="text-2xl font-bold">
-              ${totalRevenue ?? "0.00"}
+              ৳{totalRevenue ?? "0.00"}
             </span>
             <span className="text-sm font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-1">
               <ArrowUpRight className="w-3 h-3" /> {delta ?? "0%"}

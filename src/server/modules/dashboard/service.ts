@@ -68,13 +68,39 @@ export async function getDashboardData(companyId: string) {
     const recentCustomers = await getRecentCustomers(companyId, 15);
     const salesDistribution = getSalesDistribution(allOrders);
 
+    const totalOrderCount = allOrders.length || 1;
+    const providerMap = new Map<string, { count: number; amount: number; type: string }>();
+
+    for (const o of allOrders) {
+      const provider = (o.shippingProvider || '').trim();
+      if (provider) {
+        const key = provider;
+        const prev = providerMap.get(key) || { count: 0, amount: 0, type: 'Courier' };
+        prev.count += 1;
+        prev.amount += Number(o.totalAmount || 0);
+        providerMap.set(key, prev);
+      }
+      const payMethod = (o.paymentMethod || 'COD').trim().toUpperCase();
+      const payLabel = payMethod === 'COD' ? 'Cash on Delivery (COD)' : `Online (${payMethod})`;
+      const prevPay = providerMap.get(payLabel) || { count: 0, amount: 0, type: 'Payment' };
+      prevPay.count += 1;
+      prevPay.amount += Number(o.totalAmount || 0);
+      providerMap.set(payLabel, prevPay);
+    }
+
     const integrations: Array<{
       id: number;
       name: string;
       type: string;
       rate: string;
       profit: string;
-    }> = [];
+    }> = Array.from(providerMap.entries()).map(([name, info], idx) => ({
+      id: idx + 1,
+      name,
+      type: info.type,
+      rate: `${Math.round((info.count / totalOrderCount) * 100)}%`,
+      profit: `৳${Math.round(info.amount).toLocaleString('en-US')}`,
+    }));
 
     return {
       stats,

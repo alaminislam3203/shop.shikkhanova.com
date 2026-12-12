@@ -75,7 +75,7 @@ export default function SalesDistributionCard({
                   </span>
                 </div>
                 <p className="text-lg font-bold tracking-tight">
-                  ${item.value}
+                  ৳{item.value}
                 </p>
               </div>
             ))}

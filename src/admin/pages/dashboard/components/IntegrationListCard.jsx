@@ -1,11 +1,13 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/admin/components/ui/card";
 import { Button } from "@/admin/components/ui/button";
 import { Blocks } from "lucide-react";
 
 export default function IntegrationListCard({ data = [] }) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   return (
     <Card className="lg:col-span-2 border-none shadow-sm">
@@ -17,6 +19,7 @@ export default function IntegrationListCard({ data = [] }) {
         <Button
           variant="ghost"
           size="sm"
+          onClick={() => navigate("/settings")}
           className="text-nexus-primary h-8 font-medium hover:text-nexus-primary/80 hover:bg-transparent px-0"
         >
           {t("dashboard.seeAll")}
