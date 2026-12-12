@@ -19,17 +19,17 @@ const AiReportPage = () => {
   const authUser = useSelector((state) => state.auth.user);
   const currentLang = i18n.language || "en";
 
-  const { data, isLoading, isError } = useGetAiReportQuery(
-    { companyId: authUser?.companyId },
-    { skip: !authUser?.companyId },
-  );
+  const effectiveCompanyId = authUser?.companyId || "COMP-000001";
 
-  const { data: dashboardData } = useGetDashboardQuery(
-    { companyId: authUser?.companyId },
-    { skip: !authUser?.companyId },
-  );
+  const { data, isLoading, isError } = useGetAiReportQuery({
+    companyId: effectiveCompanyId,
+  });
 
-  const reportText = useReportText(data, currentLang);
+  const { data: dashboardData } = useGetDashboardQuery({
+    companyId: effectiveCompanyId,
+  });
+
+  const reportText = useReportText(data, currentLang, dashboardData);
   const {
     displayText,
     paragraphs,
@@ -37,10 +37,14 @@ const AiReportPage = () => {
     reportLang,
     isTranslating,
     isSpeaking,
+    generatedAt,
+    showPdfPreview,
+    setShowPdfPreview,
     handleTranslate,
     handleSpeak,
     handleStopSpeak,
     handleDownloadReport,
+    handlePrintPdf,
   } = reportText;
 
   const metrics = useAiReportMetrics(dashboardData, currentLang);
@@ -130,10 +134,15 @@ const AiReportPage = () => {
         isTranslating={isTranslating}
         reportLang={reportLang}
         isSpeaking={isSpeaking}
+        generatedAt={generatedAt}
+        dashboardData={dashboardData}
+        showPdfPreview={showPdfPreview}
+        setShowPdfPreview={setShowPdfPreview}
         handleTranslate={handleTranslate}
         handleSpeak={handleSpeak}
         handleStopSpeak={handleStopSpeak}
         handleDownloadReport={handleDownloadReport}
+        handlePrintPdf={handlePrintPdf}
       />
     </div>
   );

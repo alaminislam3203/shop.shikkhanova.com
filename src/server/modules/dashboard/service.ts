@@ -1153,11 +1153,12 @@ export async function getAiDailyReport(
       day: 'numeric',
     });
 
-    const prompt = `You are an AI business analyst. Generate a concise daily executive report for the e-commerce store owner based on the following dashboard data. Write in a professional, actionable tone. Keep it under 200 words. Focus on key insights, trends, and recommendations.
+    const prompt = `You are an AI business analyst for "Shikkha Nova Shop" (currency: BDT ৳). Generate a concise daily executive report for the store owner based on the following real dashboard data. Write in a professional, actionable tone. Keep it under 200 words. Always use ৳ (BDT) for currency, never $.
 
 Date: ${today}
 
 Dashboard Data:
+- Overview Metrics: ${JSON.stringify(dashboardData.overviewMetrics)}
 - Stats: ${JSON.stringify(dashboardData.stats)}
 - Recent Orders (last 10): ${JSON.stringify(dashboardData.recentOrders)}
 - Best Selling Products: ${JSON.stringify(dashboardData.bestSellers)}
@@ -1519,7 +1520,12 @@ export async function suggestAiDescription(
   _companyId: string,
   body: { context?: string; type?: string; title?: string; lang?: string },
 ): Promise<{ suggestion: string; generatedAt: string }> {
-  const groqApiKey = process.env.GROQ_API_KEY ?? process.env.AISALE ?? '';
+  const groqApiKey =
+    process.env.GROQ_API_KEY ||
+    process.env.AIDAILYREPORT ||
+    process.env.AISALE ||
+    process.env.AINESSAGE ||
+    '';
   if (!groqApiKey) {
     return {
       suggestion: '',
@@ -1615,7 +1621,12 @@ export async function suggestFullProductContent(
   };
   generatedAt: string;
 }> {
-  const groqApiKey = process.env.GROQ_API_KEY ?? process.env.AISALE ?? '';
+  const groqApiKey =
+    process.env.GROQ_API_KEY ||
+    process.env.AIDAILYREPORT ||
+    process.env.AISALE ||
+    process.env.AINESSAGE ||
+    '';
   const { title = '' } = body;
 
   const emptyResult = {
@@ -1728,7 +1739,12 @@ export async function translateReport(
   _companyId: string,
   body: { text?: string; targetLang?: string },
 ): Promise<{ translatedText: string; generatedAt: string }> {
-  const groqApiKey = process.env.GROQ_API_KEY ?? process.env.AISALE ?? '';
+  const groqApiKey =
+    process.env.GROQ_API_KEY ||
+    process.env.AIDAILYREPORT ||
+    process.env.AISALE ||
+    process.env.AINESSAGE ||
+    '';
   const { text = '', targetLang = 'en' } = body;
 
   if (!text?.trim()) {
