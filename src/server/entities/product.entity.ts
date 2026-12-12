@@ -141,6 +141,30 @@ export class ProductEntity {
   @Column({ default: 'Piece', nullable: true })
   unit?: string;
 
+  @Column({ type: 'varchar', default: 'physical', nullable: true })
+  productType?: 'physical' | 'ebook' | 'both';
+
+  @Column({ type: 'jsonb', nullable: true })
+  bookMeta?: {
+    isBook?: boolean;
+    author?: string;
+    authorBn?: string;
+    publisher?: string;
+    isbn?: string;
+    edition?: string;
+    pages?: number | string;
+    language?: string;
+    classLevel?: string;
+    subject?: string;
+    binding?: string;
+  };
+
+  @Column({ type: 'text', nullable: true })
+  samplePdfUrl?: string;
+
+  @Column({ type: 'text', nullable: true })
+  ebookUrl?: string;
+
   @Column({ nullable: false })
   companyId!: string;
 

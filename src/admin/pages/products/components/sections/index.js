@@ -12,3 +12,4 @@ export { default as ProductPricingSection } from './ProductPricingSection';
 export { default as ProductFormActions } from './ProductFormActions';
 export { default as ProductAttributeGroupSection } from './ProductAttributeGroupSection';
 export { default as ProductVariantCombinationSection } from './ProductVariantCombinationSection';
+export { default as ProductBookSection } from './ProductBookSection';

@@ -146,6 +146,10 @@ export async function createProduct(
       breadth: createDto.breadth,
       width: createDto.width,
       unit: createDto.unit ?? 'Piece',
+      productType: createDto.productType ?? 'physical',
+      bookMeta: createDto.bookMeta,
+      samplePdfUrl: createDto.samplePdfUrl,
+      ebookUrl: createDto.ebookUrl,
       companyId,
       resellerId,
     });
@@ -345,6 +349,9 @@ export async function findPublicProductsByCategory(
       flashSellStartTime: true,
       flashSellEndTime: true,
       stock: true,
+      productType: true,
+      bookMeta: true,
+      samplePdfUrl: true,
       createdAt: true,
       category: {
         id: true,
@@ -402,6 +409,9 @@ export async function findPublicOneProduct(
       flashSellStartTime: true,
       flashSellEndTime: true,
       stock: true,
+      productType: true,
+      bookMeta: true,
+      samplePdfUrl: true,
       createdAt: true,
       category: {
         id: true,
@@ -548,6 +558,12 @@ export async function updateProduct(
     product.isLowStock = product.stock <= 5;
   }
   if (updateDto.sold !== undefined) product.sold = updateDto.sold;
+  if (updateDto.productType !== undefined)
+    product.productType = updateDto.productType;
+  if (updateDto.bookMeta !== undefined) product.bookMeta = updateDto.bookMeta;
+  if (updateDto.samplePdfUrl !== undefined)
+    product.samplePdfUrl = updateDto.samplePdfUrl;
+  if (updateDto.ebookUrl !== undefined) product.ebookUrl = updateDto.ebookUrl;
   if (updateDto.totalIncome !== undefined)
     product.totalIncome = updateDto.totalIncome;
   if (updateDto.isLowStock !== undefined)

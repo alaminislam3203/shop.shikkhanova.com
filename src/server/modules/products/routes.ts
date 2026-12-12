@@ -29,6 +29,9 @@ function toPublicProduct(p: ProductEntity): any {
     flashSellEndTime: p.flashSellEndTime,
     isInStock: (p.stock ?? 0) > 0,
     slug: (p as any).slug,
+    productType: p.productType || 'physical',
+    bookMeta: p.bookMeta || undefined,
+    samplePdfUrl: p.samplePdfUrl || undefined,
   };
 }
 

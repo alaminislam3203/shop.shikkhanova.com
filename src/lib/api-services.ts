@@ -79,6 +79,22 @@ export interface Product {
   }[];
   variantAttributes?: { name: string; values: string[] }[];
   hasVariants?: boolean;
+  productType?: 'physical' | 'ebook' | 'both';
+  bookMeta?: {
+    isBook?: boolean;
+    author?: string;
+    authorBn?: string;
+    publisher?: string;
+    isbn?: string;
+    edition?: string;
+    pages?: number | string;
+    language?: string;
+    classLevel?: string;
+    subject?: string;
+    binding?: string;
+  };
+  samplePdfUrl?: string;
+  ebookUrl?: string;
 }
 
 export interface Banner {

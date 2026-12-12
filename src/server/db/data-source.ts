@@ -157,8 +157,15 @@ export async function getDataSource(): Promise<DataSource> {
               ADD COLUMN IF NOT EXISTS "postcode" character varying,
               ADD COLUMN IF NOT EXISTS "dhakaArea" character varying`,
           );
+          await initialized.query(
+            `ALTER TABLE "tbl_products"
+              ADD COLUMN IF NOT EXISTS "productType" character varying DEFAULT 'physical',
+              ADD COLUMN IF NOT EXISTS "bookMeta" jsonb,
+              ADD COLUMN IF NOT EXISTS "samplePdfUrl" text,
+              ADD COLUMN IF NOT EXISTS "ebookUrl" text`,
+          );
         } catch (migrationErr) {
-          console.warn('Could not auto-ensure tbl_users location columns:', migrationErr);
+          console.warn('Could not auto-ensure location/book columns:', migrationErr);
         }
         globalForDb.__shikkhaNovaDataSource = initialized;
         return initialized;
