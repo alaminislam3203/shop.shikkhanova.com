@@ -212,6 +212,167 @@ const routes: RouteDef[] = [
       return proxySteadfast(ctx, 'GET', `/payments/${encodeURIComponent(ctx.params.id)}`);
     },
   },
+  // Pathao Courier Proxy (/courier/pathao/*)
+  {
+    method: 'GET',
+    path: '/courier/pathao/*',
+    handler: async (ctx) => {
+      const subPath = ctx.req.nextUrl.pathname.replace(/^\/api\/backend\/courier\/pathao/, '') || '/';
+      const qs = ctx.query.toString();
+      const url = `https://hermes-api.pathao.com/api/v1${subPath}${qs ? `?${qs}` : ''}`;
+      const auth = ctx.req.headers.get('authorization');
+      try {
+        const res = await axios.get(url, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            ...(auth ? { Authorization: auth } : {}),
+          },
+          timeout: 15000,
+        });
+        return res.data;
+      } catch (err: any) {
+        const status = err?.response?.status || 502;
+        const data = err?.response?.data;
+        throw new HttpError(status, data?.message || err?.message || 'Pathao API error', data);
+      }
+    },
+  },
+  {
+    method: 'POST',
+    path: '/courier/pathao/*',
+    status: 200,
+    handler: async (ctx) => {
+      const subPath = ctx.req.nextUrl.pathname.replace(/^\/api\/backend\/courier\/pathao/, '') || '/';
+      const url = `https://hermes-api.pathao.com/api/v1${subPath}`;
+      const auth = ctx.req.headers.get('authorization');
+      const body = await ctx.body();
+      try {
+        const res = await axios.post(url, body, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            ...(auth ? { Authorization: auth } : {}),
+          },
+          timeout: 15000,
+        });
+        return res.data;
+      } catch (err: any) {
+        const status = err?.response?.status || 502;
+        const data = err?.response?.data;
+        throw new HttpError(status, data?.message || err?.message || 'Pathao API error', data);
+      }
+    },
+  },
+  // RedX Courier Proxy (/courier/redx/*)
+  {
+    method: 'GET',
+    path: '/courier/redx/*',
+    handler: async (ctx) => {
+      const subPath = ctx.req.nextUrl.pathname.replace(/^\/api\/backend\/courier\/redx/, '') || '/';
+      const qs = ctx.query.toString();
+      const sandbox = ctx.req.headers.get('x-redx-sandbox') !== 'false';
+      const base = sandbox
+        ? 'https://sandbox.redx.com.bd/v1.0.0-beta'
+        : 'https://openapi.redx.com.bd/v1.0.0-beta';
+      const token = ctx.req.headers.get('api-access-token') || '';
+      try {
+        const res = await axios.get(`${base}${subPath}${qs ? `?${qs}` : ''}`, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            ...(token ? { 'API-ACCESS-TOKEN': token } : {}),
+          },
+          timeout: 15000,
+        });
+        return res.data;
+      } catch (err: any) {
+        const status = err?.response?.status || 502;
+        const data = err?.response?.data;
+        throw new HttpError(status, data?.message || err?.message || 'RedX API error', data);
+      }
+    },
+  },
+  {
+    method: 'POST',
+    path: '/courier/redx/*',
+    status: 200,
+    handler: async (ctx) => {
+      const subPath = ctx.req.nextUrl.pathname.replace(/^\/api\/backend\/courier\/redx/, '') || '/';
+      const sandbox = ctx.req.headers.get('x-redx-sandbox') !== 'false';
+      const base = sandbox
+        ? 'https://sandbox.redx.com.bd/v1.0.0-beta'
+        : 'https://openapi.redx.com.bd/v1.0.0-beta';
+      const token = ctx.req.headers.get('api-access-token') || '';
+      const body = await ctx.body();
+      try {
+        const res = await axios.post(`${base}${subPath}`, body, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            ...(token ? { 'API-ACCESS-TOKEN': token } : {}),
+          },
+          timeout: 15000,
+        });
+        return res.data;
+      } catch (err: any) {
+        const status = err?.response?.status || 502;
+        const data = err?.response?.data;
+        throw new HttpError(status, data?.message || err?.message || 'RedX API error', data);
+      }
+    },
+  },
+  {
+    method: 'PATCH',
+    path: '/courier/redx/*',
+    handler: async (ctx) => {
+      const subPath = ctx.req.nextUrl.pathname.replace(/^\/api\/backend\/courier\/redx/, '') || '/';
+      const sandbox = ctx.req.headers.get('x-redx-sandbox') !== 'false';
+      const base = sandbox
+        ? 'https://sandbox.redx.com.bd/v1.0.0-beta'
+        : 'https://openapi.redx.com.bd/v1.0.0-beta';
+      const token = ctx.req.headers.get('api-access-token') || '';
+      const body = await ctx.body();
+      try {
+        const res = await axios.patch(`${base}${subPath}`, body, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            ...(token ? { 'API-ACCESS-TOKEN': token } : {}),
+          },
+          timeout: 15000,
+        });
+        return res.data;
+      } catch (err: any) {
+        const status = err?.response?.status || 502;
+        const data = err?.response?.data;
+        throw new HttpError(status, data?.message || err?.message || 'RedX API error', data);
+      }
+    },
+  },
+  // Fraud Checker Proxy
+  {
+    method: 'GET',
+    path: '/courier/fraud-check',
+    handler: async (ctx) => {
+      const phone = ctx.query.get('phone')?.trim();
+      if (!phone) {
+        return { success: false, message: 'Phone number is required' };
+      }
+      try {
+        const res = await axios.get(
+          `https://fraudchecker.link/free-fraud-checker-bd/api/search.php?phone=${encodeURIComponent(phone)}`,
+          { timeout: 15000 },
+        );
+        return res.data;
+      } catch (err: any) {
+        return {
+          success: false,
+          message: err?.message || 'Fraud check request failed',
+        };
+      }
+    },
+  },
 ];
 
 export default routes;

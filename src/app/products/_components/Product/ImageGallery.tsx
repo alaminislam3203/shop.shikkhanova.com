@@ -1,5 +1,6 @@
 'use client';
 import { cn } from '../../../../utils/cn';
+import { useLanguage } from '@/context/LanguageContext';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -66,6 +67,8 @@ const DiscountTag: React.FC<{ off: number }> = ({ off }) => {
 };
 
 const ImageGallery: React.FC<ImageGalleryProps> = ({ images, off }) => {
+  const { lang } = useLanguage();
+  const isBn = lang === 'bn';
   const [currentImage, setCurrentImage] = useState(0);
 
   const validImages = images?.filter(img => img?.url && img.url.trim()) || [];
@@ -73,7 +76,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, off }) => {
   if (validImages.length === 0) {
     return (
       <div className="w-full aspect-square md:aspect-[4/3] rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400 text-sm">
-        No images available
+        {isBn ? 'কোনো ছবি পাওয়া যায়নি' : 'No images available'}
       </div>
     );
   }
@@ -84,7 +87,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, off }) => {
         {off !== undefined && off > 0 && <DiscountTag off={off} />}
         <Image
           src={validImages[currentImage]?.url}
-          alt="Product Image"
+          alt={validImages[currentImage]?.name || 'Shikkha Nova Shop Product Image'}
           fill
           className="object-contain p-2"
           priority

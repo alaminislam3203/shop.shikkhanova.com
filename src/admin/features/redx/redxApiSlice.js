@@ -1,28 +1,30 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-// RedX API Configuration
-const getBaseUrl = () => {
-  const sandbox = localStorage.getItem("redxSandbox") !== "false";
-  return sandbox
-    ? "https://sandbox.redx.com.bd/v1.0.0-beta"
-    : "https://openapi.redx.com.bd/v1.0.0-beta";
+// RedX API Configuration (proxied through Next.js backend to avoid browser CORS)
+const REDX_BASE_URL = "/api/backend/courier/redx";
+
+const getIsSandbox = () => {
+  if (typeof window === "undefined") return "true";
+  return window.localStorage.getItem("redxSandbox") !== "false" ? "true" : "false";
 };
 
 const getToken = () => {
+  const ls = typeof window !== "undefined" ? window.localStorage : null;
   return (
-    localStorage.getItem("redxToken") ||
+    ls?.getItem("redxToken") ||
     process.env.NEXT_PUBLIC_REDX_TOKEN ||
     ""
   );
 };
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: getBaseUrl(),
+  baseUrl: REDX_BASE_URL,
   prepareHeaders: (headers) => {
     const token = getToken();
     if (token) {
       headers.set("API-ACCESS-TOKEN", `Bearer ${token}`);
     }
+    headers.set("x-redx-sandbox", getIsSandbox());
     headers.set("Content-Type", "application/json");
     headers.set("Accept", "application/json");
     return headers;

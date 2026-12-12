@@ -121,7 +121,7 @@ const formatDate = (dateString: string) => {
 
 function OrderTrackingContent() {
   const searchParams = useSearchParams();
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const d = dict.orderTrackingPage;
   const [trackingId, setTrackingId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -172,7 +172,7 @@ function OrderTrackingContent() {
         axiosError.response?.data?.message ||
         axiosError.response?.data?.error;
 
-      const currentLang: "en" | "bn" = "bn";
+      const currentLang: "en" | "bn" = lang === "en" ? "en" : "bn";
 
       const mapped =
         apiErrorCode && errorMessages?.[apiErrorCode]   // 👈 এখানে বদল
@@ -451,7 +451,7 @@ function OrderTrackingContent() {
 }
 
 export default function OrderTrackingPage() {
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const d = dict.orderTrackingPage;
   return (
     <Suspense

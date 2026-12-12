@@ -3,12 +3,15 @@ import { MdLogout } from "react-icons/md";
 import Menu from "./Menu";
 import UserInfo from "./UserInfo";
 import { useAuth } from "../../../../context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { useRouter } from "next/navigation";
 import { Button, Modal } from "antd";
 import { useState } from "react";
 
 const SideBar = () => {
   const { logout } = useAuth();
+  const { lang } = useLanguage();
+  const isBn = lang === "bn";
   const router = useRouter();
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
@@ -40,28 +43,28 @@ const SideBar = () => {
             className="flex items-center gap-2 rounded-full bg-primary text-white px-4 py-2 w-full justify-center text-sm font-medium hover:bg-primary/90 transition-colors"
           >
             <MdLogout />
-            Log Out
+            {isBn ? "লগ আউট" : "Log Out"}
           </button>
         </div>
       </div>
     </div>
 
     <Modal
-      title="Log Out"
+      title={isBn ? "লগ আউট" : "Log Out"}
       open={logoutModalOpen}
       onCancel={() => setLogoutModalOpen(false)}
       footer={
         <div className="flex justify-end gap-2">
           <Button onClick={() => setLogoutModalOpen(false)}>
-            Cancel
+            {isBn ? "বাতিল" : "Cancel"}
           </Button>
           <Button type="primary" danger onClick={handleConfirmLogout}>
-            Yes, Log Out
+            {isBn ? "হ্যাঁ, লগ আউট" : "Yes, Log Out"}
           </Button>
         </div>
       }
     >
-      <p>Are you sure you want to log out?</p>
+      <p>{isBn ? "আপনি কি নিশ্চিত যে আপনি লগ আউট করতে চান?" : "Are you sure you want to log out?"}</p>
     </Modal>
     </>
   );

@@ -86,22 +86,39 @@ const Footer = () => {
 
   const companyName = companyInfo?.companyName || "Shikkha Nova Shop";
   const branchLocation =
-    companyInfo?.branchLocation || "জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী";
+    companyInfo?.branchLocation ||
+    (lang === "bn"
+      ? "জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী"
+      : "Jummapara, Nilphamari Sadar, Nilphamari");
   const phone = companyInfo?.phone || "01712592519";
-  const email = companyInfo?.email || "robiulnil101@gmail.com";
+  const email = companyInfo?.email || "shikkhanova@gmail.com";
 
-  const fallbackCategories = [
-    { name: "Books & Guides", slug: "books-and-guides" },
-    { name: "Stationery", slug: "stationery" },
-    { name: "Study Essentials", slug: "study-essentials" },
-    { name: "Notebooks & Pens", slug: "notebooks-and-pens" },
-    { name: "Electronics & Gadgets", slug: "electronics-and-gadgets" },
-    { name: "Fashion & Lifestyle", slug: "fashion-and-lifestyle" },
-    { name: "Home & Living", slug: "home-and-living" },
-    { name: "Gift Items", slug: "gift-items" },
-    { name: "Accessories", slug: "accessories" },
-    { name: "Daily Essentials", slug: "daily-essentials" },
-  ];
+  const fallbackCategories =
+    lang === "bn"
+      ? [
+          { name: "বই ও গাইড", slug: "books-and-guides" },
+          { name: "স্টেশনারি", slug: "stationery" },
+          { name: "পড়াশোনার সামগ্রী", slug: "study-essentials" },
+          { name: "খাতা ও কলম", slug: "notebooks-and-pens" },
+          { name: "ইলেকট্রনিক্স ও গ্যাজেট", slug: "electronics-and-gadgets" },
+          { name: "ফ্যাশন ও লাইফস্টাইল", slug: "fashion-and-lifestyle" },
+          { name: "হোম ও লিভিং", slug: "home-and-living" },
+          { name: "গিফট আইটেম", slug: "gift-items" },
+          { name: "অ্যাক্সেসরিজ", slug: "accessories" },
+          { name: "দৈনন্দিন প্রয়োজনীয়", slug: "daily-essentials" },
+        ]
+      : [
+          { name: "Books & Guides", slug: "books-and-guides" },
+          { name: "Stationery", slug: "stationery" },
+          { name: "Study Essentials", slug: "study-essentials" },
+          { name: "Notebooks & Pens", slug: "notebooks-and-pens" },
+          { name: "Electronics & Gadgets", slug: "electronics-and-gadgets" },
+          { name: "Fashion & Lifestyle", slug: "fashion-and-lifestyle" },
+          { name: "Home & Living", slug: "home-and-living" },
+          { name: "Gift Items", slug: "gift-items" },
+          { name: "Accessories", slug: "accessories" },
+          { name: "Daily Essentials", slug: "daily-essentials" },
+        ];
 
   const isLoading = isCompanyLoading || isCategoriesLoading;
   const visibleCategories = categories.length ? categories : fallbackCategories;

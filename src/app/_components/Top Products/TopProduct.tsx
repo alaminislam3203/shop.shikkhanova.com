@@ -11,7 +11,6 @@ const img_2 =
 const TopProduct = async () => {
   const companyId = API_CONFIG.companyId;
   const section = await getServerTopProducts(companyId);
-  console.log("section", section);
   if (!section || (!section.leftImage && !section.rightImage && (!section.carouselItems || section.carouselItems.length === 0))) {
     return null;
   }
@@ -26,7 +25,7 @@ const TopProduct = async () => {
         <div className="rounded-md overflow-hidden">
           <Image
             src={left}
-            alt="img"
+            alt="Shikkha Nova Shop Top Products"
             width={700}
             height={700}
             className=" aspect-[18/20] h-full "
@@ -39,7 +38,7 @@ const TopProduct = async () => {
         <div className="  rounded-md overflow-hidden">
           <Image
             src={right}
-            alt="img"
+            alt="Shikkha Nova Shop Featured Collection"
             width={700}
             height={700}
             className=" aspect-[18/20] h-full"

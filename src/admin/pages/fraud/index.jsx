@@ -52,7 +52,7 @@ const FraudPage = () => {
 
     try {
       const response = await fetch(
-        `https://fraudchecker.link/free-fraud-checker-bd/api/search.php?phone=${encodeURIComponent(phone)}`
+        `/api/backend/courier/fraud-check?phone=${encodeURIComponent(phone)}`
       );
       const result = await response.json();
 

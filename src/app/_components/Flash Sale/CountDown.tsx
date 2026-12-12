@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface CountDownProps {
   initialSecondsLeft: number;
@@ -28,10 +29,12 @@ const CountDown = ({ initialSecondsLeft }: CountDownProps) => {
 
   const pad = (n: number) => String(n).padStart(2, '0');
 
+  const { lang } = useLanguage();
+  const isBn = lang === "bn";
   const units = [
-    { value: hours, label: 'HRS' },
-    { value: minutes, label: 'MIN' },
-    { value: seconds, label: 'SEC' },
+    { value: hours, label: isBn ? 'ঘণ্টা' : 'HRS' },
+    { value: minutes, label: isBn ? 'মিনিট' : 'MIN' },
+    { value: seconds, label: isBn ? 'সেকেন্ড' : 'SEC' },
   ];
 
   return (

@@ -1,12 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-// Pathao Courier API Configuration
-const PATHAO_BASE_URL = "https://hermes-api.pathao.com/api/v1";
+// Pathao Courier API Configuration (proxied through Next.js backend to avoid browser CORS)
+const PATHAO_BASE_URL = "/api/backend/courier/pathao";
 
 // Function to get credentials from localStorage or environment variables
 const getCredentials = () => {
-  const CLIENT_ID = localStorage.getItem("pathaoClientId") || process.env.NEXT_PUBLIC_PATHAO_CLIENT_ID || "pnel77jdKB";
-  const CLIENT_SECRET = localStorage.getItem("pathaoClientSecret") || process.env.NEXT_PUBLIC_PATHAO_CLIENT_SECRET || "YMx6Rf6Dls4UoFNizVm2cMlhS5i0ijQacxOtxwlU";
+  const ls = typeof window !== "undefined" ? window.localStorage : null;
+  const CLIENT_ID = ls?.getItem("pathaoClientId") || process.env.NEXT_PUBLIC_PATHAO_CLIENT_ID || "pnel77jdKB";
+  const CLIENT_SECRET = ls?.getItem("pathaoClientSecret") || process.env.NEXT_PUBLIC_PATHAO_CLIENT_SECRET || "YMx6Rf6Dls4UoFNizVm2cMlhS5i0ijQacxOtxwlU";
   return { CLIENT_ID, CLIENT_SECRET };
 };
 
@@ -25,7 +26,7 @@ const getAccessToken = async () => {
   try {
     const { CLIENT_ID, CLIENT_SECRET } = getCredentials();
     
-    const response = await fetch("https://hermes-api.pathao.com/api/v1/issue-token", {
+    const response = await fetch("/api/backend/courier/pathao/issue-token", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

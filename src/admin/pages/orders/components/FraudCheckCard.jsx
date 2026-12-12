@@ -19,7 +19,7 @@ const FraudCheckCard = ({ phone }) => {
       setError(null);
       try {
         const response = await fetch(
-          `https://fraudchecker.link/free-fraud-checker-bd/api/search.php?phone=${encodeURIComponent(
+          `/api/backend/courier/fraud-check?phone=${encodeURIComponent(
             phone
           )}`
         );

@@ -24,7 +24,6 @@ export default function MediaPage() {
   const { t } = useTranslation();
   const authUser = useSelector(state => state.auth.user);
   const companyId = useSelector(state => state.auth.companyId);
-  console.log('companyId:', companyId); // ← এটা add করুন
 
   const [viewMode, setViewMode] = useState('grid');
   const [sortBy, setSortBy] = useState('newest');

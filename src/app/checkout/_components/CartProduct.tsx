@@ -2,6 +2,7 @@
 import Quantity from "../../../components/shared/Quantity";
 import { useCart } from "../../../context/CartContext";
 import { useAuth } from "../../../context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
 import formatteeNumber from "../../../utils/formatteNumber";
 import { Badge } from "antd";
 import Image from "next/image";
@@ -22,6 +23,8 @@ interface ItemProps {
 }
 
 const CartProduct = ({ item }: { item: ItemProps }) => {
+  const { lang } = useLanguage();
+  const isBn = lang === "bn";
   const quantity = item?.quantity ?? 0;
   const { updateCartItem, deleteCartItem, addCartItem, refetch } = useCart();
   const { userSession } = useAuth();
@@ -34,18 +37,18 @@ const CartProduct = ({ item }: { item: ItemProps }) => {
       // If this is a query product (id: 0), add it to cart first
       if (item.id === 0) {
         if (!userSession?.accessToken || !userSession?.userId) {
-          toast.error("Please login to update cart");
+          toast.error(isBn ? "কার্ট আপডেট করতে লগইন করুন" : "Please login to update cart");
           return;
         }
         await addCartItem(item.product.id, quantity + 1);
         await refetch(); // Refetch cart to get the new cart item ID
-        toast.success("Cart updated");
+        toast.success(isBn ? "কার্ট আপডেট হয়েছে" : "Cart updated");
       } else {
         await updateCartItem(item.id, quantity + 1);
       }
     } catch (error) {
       console.error("Error updating cart:", error);
-      toast.error("Failed to update cart");
+      toast.error(isBn ? "কার্ট আপডেট করতে ব্যর্থ" : "Failed to update cart");
     }
   };
 
@@ -60,18 +63,18 @@ const CartProduct = ({ item }: { item: ItemProps }) => {
       // If this is a query product (id: 0), add it to cart first
       if (item.id === 0) {
         if (!userSession?.accessToken || !userSession?.userId) {
-          toast.error("Please login to update cart");
+          toast.error(isBn ? "কার্ট আপডেট করতে লগইন করুন" : "Please login to update cart");
           return;
         }
         await addCartItem(item.product.id, quantity - 1);
         await refetch(); // Refetch cart to get the new cart item ID
-        toast.success("Cart updated");
+        toast.success(isBn ? "কার্ট আপডেট হয়েছে" : "Cart updated");
       } else {
         await updateCartItem(item.id, quantity - 1);
       }
     } catch (error) {
       console.error("Error updating cart:", error);
-      toast.error("Failed to update cart");
+      toast.error(isBn ? "কার্ট আপডেট করতে ব্যর্থ" : "Failed to update cart");
     }
   };
 
@@ -83,10 +86,10 @@ const CartProduct = ({ item }: { item: ItemProps }) => {
         return;
       }
       await deleteCartItem(item.id);
-      toast.success("Product removed");
+      toast.success(isBn ? "পণ্য সরানো হয়েছে" : "Product removed");
     } catch (error) {
       console.error("Error deleting cart item:", error);
-      toast.error("Failed to remove product");
+      toast.error(isBn ? "পণ্য সরাতে ব্যর্থ" : "Failed to remove product");
     }
   };
   return (

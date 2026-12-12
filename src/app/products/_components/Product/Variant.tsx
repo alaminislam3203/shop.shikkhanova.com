@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '../../../../utils/cn';
+import { useLanguage } from '@/context/LanguageContext';
 import { useEffect, useMemo, useState } from 'react';
 
 interface VariantProps {
@@ -20,6 +21,8 @@ const Variant = ({
   variant: VariantProps[];
   handlePrice: (price: number | undefined, variant?: VariantProps) => void;
 }) => {
+  const { lang } = useLanguage();
+  const isBn = lang === 'bn';
   // normalize legacy `size` field into attributes.Size so old data still works
   const normalizedVariants = useMemo(() => {
     return (variant || []).map(v => {
@@ -91,19 +94,16 @@ const Variant = ({
       (attributeGroups[name][0] &&
         attributeGroups[name][0].toLowerCase() !== 'default'),
   );
-  console.log('normalizedVariants:', normalizedVariants);
-  console.log('attributeGroups:', attributeGroups);
-  console.log('hasMeaningfulAttrs:', hasMeaningfulAttrs);
   if (!normalizedVariants.length) return null;
 
   return (
     <div className="flex flex-col gap-2">
       <div className="border-[1.5px] text-gray-800 max-w-max px-3 py-0.5 border-primary font-medium rounded sm:text-sm text-xs">
         {stockStatus === 'upcoming'
-          ? 'Upcoming'
+          ? isBn ? 'শীঘ্রই আসছে' : 'Upcoming'
           : stockQuantity === 0
-            ? 'Out of Stock'
-            : `In Stock (${stockQuantity})`}
+            ? isBn ? 'স্টক শেষ' : 'Out of Stock'
+            : isBn ? `স্টকে আছে (${stockQuantity})` : `In Stock (${stockQuantity})`}
       </div>
 
       {hasMeaningfulAttrs &&

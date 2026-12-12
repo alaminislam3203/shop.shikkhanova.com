@@ -1,8 +1,10 @@
 export const dynamic = "force-dynamic";
 
 import ProductCard from "../../../components/ui/ProductCard";
-import client from "../../../lib/apollo-client";
-import { GET_FLASH_SALE_PRODUCTS } from "../../../lib/queries";
+import { getServerLang } from "../../../lib/getServerLang";
+import { getServerProducts } from "../../../server/storefront-queries";
+import { API_CONFIG } from "../../../lib/api-config";
+import { getProductName } from "../../../lib/language";
 
 interface Image {
   name: string;
@@ -31,21 +33,39 @@ interface ProductProps {
 }
 
 const FlashSaleListing = async () => {
-  const { data } = await client.query({
-    query: GET_FLASH_SALE_PRODUCTS,
-    variables: {
-      pagination: {
-        limit: 50,
-      },
-      filters: {
-        off: {
-          gte: 10,
-        },
-      },
-    },
-  });
+  const lang = await getServerLang();
+  const isBn = lang === "bn";
+  const allProducts = await getServerProducts(API_CONFIG.companyId);
 
-  const flashSaleProducts = data?.products || [];
+  const flashSaleProducts: ProductProps[] = (allProducts || [])
+    .filter((p: any) => p.isFlashSell && p.isActive !== false)
+    .map((p: any) => {
+      const basePrice = Number(p.price || 0);
+      const salePrice = Number(p.flashSellPrice ?? p.discountPrice ?? basePrice);
+      const off =
+        basePrice > 0 && salePrice < basePrice
+          ? Math.round(((basePrice - salePrice) / basePrice) * 100)
+          : 0;
+      return {
+        title: getProductName(p, lang),
+        documentId: String(p.id),
+        off,
+        SKU: p.sku || String(p.id),
+        reviews: [],
+        images: (p.images || []).map((img: any, i: number) => ({
+          name: img.alt || `Image ${i + 1}`,
+          url: img.url,
+        })),
+        variant: [
+          {
+            price: salePrice,
+            size: "Standard",
+            available_quantity: Number(p.stock ?? 10),
+            stock_status: Number(p.stock ?? 10) > 0 ? "in_stock" : "out_of_stock",
+          },
+        ],
+      };
+    });
 
   // Calculate average discount
   const avgDiscount =
@@ -65,16 +85,20 @@ const FlashSaleListing = async () => {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold mb-2">
-                ⚡ Flash Sale
+                {isBn ? "ফ্ল্যাশ সেল" : "Flash Sale"}
               </h1>
               <p className="text-lg opacity-90">
-                {avgDiscount}% পর্যন্ত ছাড়! সীমিত সময়ের অফার
+                {isBn
+                  ? `${avgDiscount}% পর্যন্ত ছাড়! সীমিত সময়ের অফার`
+                  : `Up to ${avgDiscount}% OFF! Limited Time Offers`}
               </p>
             </div>
             <div className="mt-4 md:mt-0">
               <div className="bg-white/20 rounded-lg px-4 py-2">
                 <span className="text-sm font-semibold">
-                  {flashSaleProducts.length} Products on Sale
+                  {isBn
+                    ? `${flashSaleProducts.length}টি পণ্য সেলে আছে`
+                    : `${flashSaleProducts.length} Products on Sale`}
                 </span>
               </div>
             </div>
@@ -84,16 +108,18 @@ const FlashSaleListing = async () => {
         {/* Filter Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
           <div className="flex items-center gap-4">
-            <span className="text-gray-600">Sort by:</span>
+            <span className="text-gray-600">{isBn ? "সাজান:" : "Sort by:"}</span>
             <select className="border border-gray-300 rounded-md px-3 py-2">
-              <option>Discount %</option>
-              <option>Price: Low to High</option>
-              <option>Price: High to Low</option>
-              <option>Newest</option>
+              <option>{isBn ? "ডিসকাউন্ট %" : "Discount %"}</option>
+              <option>{isBn ? "দাম: কম থেকে বেশি" : "Price: Low to High"}</option>
+              <option>{isBn ? "দাম: বেশি থেকে কম" : "Price: High to Low"}</option>
+              <option>{isBn ? "সর্বশেষ" : "Newest"}</option>
             </select>
           </div>
           <div className="text-sm text-gray-600">
-            Showing {flashSaleProducts.length} products
+            {isBn
+              ? `${flashSaleProducts.length}টি পণ্য দেখানো হচ্ছে`
+              : `Showing ${flashSaleProducts.length} products`}
           </div>
         </div>
       </div>
