@@ -752,12 +752,25 @@ export async function cancelOrder(
   const previousStatus = order.status;
 
   if (!performedByUserId) {
-    const created = new Date(order.createdAt);
-    const hoursDiff = (Date.now() - created.getTime()) / (1000 * 60 * 60);
-    if (hoursDiff > 24) {
-      throw BadRequest(
-        'Order can only be cancelled within 24 hours of placement',
-      );
+    if (order.status === 'shipped' || order.status === 'delivered') {
+      throw BadRequest('Shipped or delivered orders cannot be cancelled');
+    }
+    if (order.status === 'processing') {
+      const procStart = order.processingStartedAt || order.updatedAt;
+      const elapsedMs = Date.now() - new Date(procStart).getTime();
+      if (elapsedMs > 60 * 60 * 1000) {
+        throw BadRequest(
+          'প্রসেসিং শুরু হওয়ার ১ ঘণ্টা পর আর অর্ডার বাতিল করা যাবে না।',
+        );
+      }
+    } else {
+      const created = new Date(order.createdAt);
+      const hoursDiff = (Date.now() - created.getTime()) / (1000 * 60 * 60);
+      if (hoursDiff > 24) {
+        throw BadRequest(
+          'Order can only be cancelled within 24 hours of placement',
+        );
+      }
     }
   }
 
@@ -835,6 +848,7 @@ export async function processOrder(
 
   await addStatusHistory(order.id, order.status, 'processing');
   order.status = 'processing';
+  order.processingStartedAt = new Date();
   if (!order.shippingTrackingId) {
     order.shippingTrackingId = generateTrackingId(order.id);
     order.shippingProvider = order.shippingProvider || 'Own Delivery';

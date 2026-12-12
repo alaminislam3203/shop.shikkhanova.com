@@ -28,6 +28,8 @@ interface Order {
   paymentMethod: string;
   customerAddress?: string;
   createdAt: string;
+  updatedAt?: string;
+  processingStartedAt?: string | null;
   items: OrderItem[];
   shippingTrackingId?: string;
   shippingProvider?: string;
@@ -117,6 +119,12 @@ const Orders = () => {
   const [cancelModalOrderId, setCancelModalOrderId] = useState<number | null>(
     null,
   );
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNowTick(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const fetchOrders = useCallback(async () => {
     try {
@@ -135,12 +143,37 @@ const Orders = () => {
     if (userSession?.accessToken) fetchOrders();
   }, [userSession, fetchOrders]);
 
+  const getProcessingCancelRemainingMs = (order: Order): number | null => {
+    if (order.status.toLowerCase() !== 'processing') return null;
+    const startStr = order.processingStartedAt || order.updatedAt;
+    if (!startStr) return null;
+    const deadline = new Date(startStr).getTime() + 60 * 60 * 1000;
+    return Math.max(0, deadline - nowTick);
+  };
+
+  const formatRemainingCountdown = (ms: number): string => {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  };
+
   const isOrderCancellable = (order: Order): boolean => {
-    if (order.status.toLowerCase() === 'cancelled') return false;
-    if (order.status.toLowerCase() === 'delivered') return false;
+    const st = order.status.toLowerCase();
+    if (
+      st === 'cancelled' ||
+      st === 'delivered' ||
+      st === 'shipped' ||
+      st === 'refunded'
+    ) {
+      return false;
+    }
+    if (st === 'processing') {
+      const remaining = getProcessingCancelRemainingMs(order);
+      return remaining !== null && remaining > 0;
+    }
     const hoursDiff =
-      (new Date().getTime() - new Date(order.createdAt).getTime()) /
-      (1000 * 60 * 60);
+      (nowTick - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
     return hoursDiff <= 24;
   };
 
@@ -480,17 +513,27 @@ const Orders = () => {
                       />
                     </>
                   )}
-                  {isOrderCancellable(order) && (
-                    <button
-                      onClick={() => setCancelModalOrderId(order.id)}
-                      disabled={cancellingOrderId === order.id}
-                      className="px-4 py-2 rounded-full bg-black text-white text-xs sm:text-sm font-medium hover:bg-gray-800 disabled:opacity-50 transition-colors"
-                    >
-                      {cancellingOrderId === order.id
-                        ? (d?.cancelling || 'বাতিল করা হচ্ছে...')
-                        : (d?.cancelOrder || 'অর্ডার বাতিল করুন')}
-                    </button>
-                  )}
+                  {isOrderCancellable(order) && (() => {
+                    const procRemaining = getProcessingCancelRemainingMs(order);
+                    return (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          onClick={() => setCancelModalOrderId(order.id)}
+                          disabled={cancellingOrderId === order.id}
+                          className="px-4 py-2 rounded-full bg-black text-white text-xs sm:text-sm font-medium hover:bg-gray-800 disabled:opacity-50 transition-colors cursor-pointer"
+                        >
+                          {cancellingOrderId === order.id
+                            ? (d?.cancelling || 'বাতিল করা হচ্ছে...')
+                            : (d?.cancelOrder || 'অর্ডার বাতিল করুন')}
+                        </button>
+                        {procRemaining !== null && procRemaining > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-800 font-mono">
+                            ⏳ {formatRemainingCountdown(procRemaining)}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {trackingExpandedOrderId === order.id &&

@@ -169,6 +169,10 @@ export async function getDataSource(): Promise<DataSource> {
               ADD COLUMN IF NOT EXISTS "placement" character varying DEFAULT 'hero',
               ADD COLUMN IF NOT EXISTS "bgColor" character varying`,
           );
+          await initialized.query(
+            `ALTER TABLE "orders"
+              ADD COLUMN IF NOT EXISTS "processingStartedAt" timestamp`,
+          );
         } catch (migrationErr) {
           console.warn('Could not auto-ensure location/book columns:', migrationErr);
         }

@@ -91,6 +91,9 @@ export class Order {
   @Column({ nullable: true })
   cancelNote?: string;
 
+  @Column({ type: 'timestamp', nullable: true })
+  processingStartedAt?: Date | null;
+
   @CreateDateColumn()
   createdAt!: Date;
 
