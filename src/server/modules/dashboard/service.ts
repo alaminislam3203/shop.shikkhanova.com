@@ -354,92 +354,62 @@ async function getRecentProducts(companyId: string, limit = 15) {
     id: p.id,
     name: p.name,
     category: p.category?.name || 'Uncategorized',
-    price: `$${Number(p.price).toFixed(2)}`,
+    price: `৳${Number(p.price).toFixed(2)}`,
     stock: p.stock,
   }));
 }
 
-async function getSalesOverviewByPeriod(
-  companyId: string,
-  period: 'daily' | 'weekly' | 'monthly' | 'yearly',
-) {
-  const orderRepo = await getRepo(Order);
+function getPeriodRange(period: 'daily' | 'weekly' | 'monthly' | 'yearly') {
   const now = new Date();
-  let startDate: Date;
   const dayMs = 24 * 60 * 60 * 1000;
+  let startDate: Date;
 
   switch (period) {
     case 'daily':
-      startDate = new Date(now.getTime() - 7 * dayMs);
+      startDate = new Date(now.getTime() - 6 * dayMs);
       break;
     case 'weekly':
-      startDate = new Date(now.getTime() - 7 * 7 * dayMs);
+      startDate = new Date(now.getTime() - 6 * 7 * dayMs);
       break;
     case 'monthly':
-      startDate = new Date(now.getTime() - 12 * 30 * dayMs);
+      startDate = new Date(now.getFullYear(), now.getMonth() - 11, 1);
       break;
     case 'yearly':
-      startDate = new Date(now.getTime() - 5 * 365 * dayMs);
+      startDate = new Date(now.getFullYear() - 4, 0, 1);
       break;
     default:
       startDate = new Date(now.getTime() - 30 * dayMs);
   }
 
-  const orders = await orderRepo.find({
-    where: {
-      companyId,
-      createdAt: Between(startDate, now),
-    },
-  });
-
-  const paidOrders = orders.filter(
-    (o) => o.isPaid || o.status === 'paid' || o.status === 'delivered',
-  );
-
-  const bucketMap = new Map<string, number>();
-  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : allOrders;
-  sourceOrdersForClients.forEach((order) => {
-    const d = new Date(order.createdAt);
-    let key: string;
-    if (period === 'daily') {
-      key = d.toISOString().split('T')[0];
-    } else if (period === 'weekly') {
-      const weekStart = new Date(d);
-      weekStart.setDate(d.getDate() - d.getDay());
-      key = weekStart.toISOString().split('T')[0];
-    } else if (period === 'monthly') {
-      key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    } else {
-      key = String(d.getFullYear());
-    }
-    bucketMap.set(
-      key,
-      (bucketMap.get(key) || 0) + Number(order.totalAmount || 0),
-    );
-  });
-
-  const labels = generatePeriodLabels(period, startDate, now);
-  return labels.map((label, i) => {
-    let val = 0;
-    if (period === 'daily') val = bucketMap.get(label) || 0;
-    else if (period === 'weekly') {
-      const d = new Date(startDate.getTime() + i * 7 * dayMs);
-      val = bucketMap.get(d.toISOString().split('T')[0]) || 0;
-    } else if (period === 'monthly') {
-      const y = startDate.getFullYear() + Math.floor(i / 12);
-      const m = (i % 12) + 1;
-      val = bucketMap.get(`${y}-${String(m).padStart(2, '0')}`) || 0;
-    } else val = bucketMap.get(label) || 0;
-    return { name: label, totalPNL: Math.round(val * 100) / 100 };
-  });
+  return { startDate, now };
 }
 
-function generatePeriodLabels(
-  period: string,
+function getBucketKey(
+  dateInput: Date | string,
+  period: 'daily' | 'weekly' | 'monthly' | 'yearly',
+): string {
+  const d = new Date(dateInput);
+  if (period === 'daily') {
+    return d.toISOString().split('T')[0];
+  }
+  if (period === 'weekly') {
+    const weekStart = new Date(d);
+    weekStart.setHours(0, 0, 0, 0);
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+    return weekStart.toISOString().split('T')[0];
+  }
+  if (period === 'monthly') {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+  return String(d.getFullYear());
+}
+
+function buildPeriodBuckets(
+  period: 'daily' | 'weekly' | 'monthly' | 'yearly',
   start: Date,
   end: Date,
-): string[] {
-  const labels: string[] = [];
+): Array<{ key: string; label: string }> {
+  const buckets: Array<{ key: string; label: string }> = [];
   const dayMs = 24 * 60 * 60 * 1000;
   const months = [
     'Jan',
@@ -457,34 +427,78 @@ function generatePeriodLabels(
   ];
 
   if (period === 'daily') {
-    for (let d = new Date(start); d <= end; d.setTime(d.getTime() + dayMs)) {
-      labels.push(d.toISOString().split('T')[0]);
+    for (let d = new Date(start); d <= end; d = new Date(d.getTime() + dayMs)) {
+      const key = d.toISOString().split('T')[0];
+      buckets.push({
+        key,
+        label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      });
     }
   } else if (period === 'weekly') {
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(start.getTime() + i * 7 * dayMs);
-      if (d <= end) {
-        labels.push(
-          d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        );
-      }
+    const cursor = new Date(start);
+    cursor.setHours(0, 0, 0, 0);
+    cursor.setDate(cursor.getDate() - cursor.getDay());
+    while (cursor <= end) {
+      const key = cursor.toISOString().split('T')[0];
+      buckets.push({
+        key,
+        label: cursor.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      });
+      cursor.setDate(cursor.getDate() + 7);
     }
   } else if (period === 'monthly') {
-    for (let y = start.getFullYear(); y <= end.getFullYear(); y++) {
-      const mStart = y === start.getFullYear() ? start.getMonth() : 0;
-      const mEnd = y === end.getFullYear() ? end.getMonth() : 11;
-      for (let m = mStart; m <= mEnd; m++) {
-        labels.push(months[m]);
-      }
+    const cursor = new Date(start.getFullYear(), start.getMonth(), 1);
+    const endMonth = new Date(end.getFullYear(), end.getMonth(), 1);
+    while (cursor <= endMonth) {
+      const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}`;
+      buckets.push({ key, label: months[cursor.getMonth()] });
+      cursor.setMonth(cursor.getMonth() + 1);
     }
   } else {
     for (let y = start.getFullYear(); y <= end.getFullYear(); y++) {
-      labels.push(String(y));
+      buckets.push({ key: String(y), label: String(y) });
     }
   }
 
-  if (labels.length === 0) labels.push('N/A');
-  return labels;
+  return buckets.length > 0 ? buckets : [{ key: 'N/A', label: 'N/A' }];
+}
+
+async function getSalesOverviewByPeriod(
+  companyId: string,
+  period: 'daily' | 'weekly' | 'monthly' | 'yearly',
+) {
+  const orderRepo = await getRepo(Order);
+  const { startDate, now } = getPeriodRange(period);
+
+  const orders = await orderRepo.find({
+    where: {
+      companyId,
+      createdAt: Between(startDate, now),
+    },
+  });
+
+  const paidOrders = orders.filter(
+    (o) => o.isPaid || o.status === 'paid' || o.status === 'delivered',
+  );
+  const activeOrders = orders.filter(
+    (o) => !['cancelled', 'refunded'].includes((o.status || '').toLowerCase()),
+  );
+  const sourceOrders = paidOrders.length > 0 ? paidOrders : activeOrders;
+
+  const bucketMap = new Map<string, number>();
+  sourceOrders.forEach((order) => {
+    const key = getBucketKey(order.createdAt, period);
+    bucketMap.set(
+      key,
+      (bucketMap.get(key) || 0) + Number(order.totalAmount || 0),
+    );
+  });
+
+  const buckets = buildPeriodBuckets(period, startDate, now);
+  return buckets.map((b) => ({
+    name: b.label,
+    totalPNL: Math.round((bucketMap.get(b.key) || 0) * 100) / 100,
+  }));
 }
 
 async function getSubscriberChartByPeriod(
@@ -492,26 +506,7 @@ async function getSubscriberChartByPeriod(
   period: 'daily' | 'weekly' | 'monthly' | 'yearly',
 ) {
   const userRepo = await getRepo(User);
-  const now = new Date();
-  let startDate: Date;
-  const dayMs = 24 * 60 * 60 * 1000;
-
-  switch (period) {
-    case 'daily':
-      startDate = new Date(now.getTime() - 7 * dayMs);
-      break;
-    case 'weekly':
-      startDate = new Date(now.getTime() - 7 * 7 * dayMs);
-      break;
-    case 'monthly':
-      startDate = new Date(now.getTime() - 12 * 30 * dayMs);
-      break;
-    case 'yearly':
-      startDate = new Date(now.getTime() - 5 * 365 * dayMs);
-      break;
-    default:
-      startDate = new Date(now.getTime() - 30 * dayMs);
-  }
+  const { startDate, now } = getPeriodRange(period);
 
   const users = await userRepo.find({
     where: {
@@ -522,36 +517,15 @@ async function getSubscriberChartByPeriod(
 
   const bucketMap = new Map<string, number>();
   users.forEach((user) => {
-    const d = new Date(user.createdAt);
-    let key: string;
-    if (period === 'daily') {
-      key = d.toISOString().split('T')[0];
-    } else if (period === 'weekly') {
-      const weekStart = new Date(d);
-      weekStart.setDate(d.getDate() - d.getDay());
-      key = weekStart.toISOString().split('T')[0];
-    } else if (period === 'monthly') {
-      key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    } else {
-      key = String(d.getFullYear());
-    }
+    const key = getBucketKey(user.createdAt, period);
     bucketMap.set(key, (bucketMap.get(key) || 0) + 1);
   });
 
-  const labels = generatePeriodLabels(period, startDate, now);
-  return labels.map((label, i) => {
-    let val = 0;
-    if (period === 'daily') val = bucketMap.get(label) || 0;
-    else if (period === 'weekly') {
-      const d = new Date(startDate.getTime() + i * 7 * dayMs);
-      val = bucketMap.get(d.toISOString().split('T')[0]) || 0;
-    } else if (period === 'monthly') {
-      const y = startDate.getFullYear() + Math.floor(i / 12);
-      const m = (i % 12) + 1;
-      val = bucketMap.get(`${y}-${String(m).padStart(2, '0')}`) || 0;
-    } else val = bucketMap.get(label) || 0;
-    return { name: label, value: val };
-  });
+  const buckets = buildPeriodBuckets(period, startDate, now);
+  return buckets.map((b) => ({
+    name: b.label,
+    value: bucketMap.get(b.key) || 0,
+  }));
 }
 
 async function getRecentTransactions(companyId: string, limit = 15) {
@@ -582,8 +556,8 @@ async function getRecentTransactions(companyId: string, limit = 15) {
       name: order.customer?.name || order.customerName || 'Guest',
       inv: `#INV${order.id.toString().padStart(6, '0')}`,
       amount: isPaid
-        ? `+ $${Number(order.totalAmount || 0).toFixed(2)}`
-        : `- $${Number(order.paidAmount || 0).toFixed(2)}`,
+        ? `+ ৳${Number(order.totalAmount || 0).toFixed(2)}`
+        : `- ৳${Number(order.paidAmount || order.totalAmount || 0).toFixed(2)}`,
       type: isPaid ? 'success' : 'danger',
       icon: isPaid ? 'P' : 'S',
       date: dateLabel,
@@ -600,7 +574,19 @@ async function getRecentCustomers(companyId: string, limit = 15) {
     take: limit * 2,
   });
 
-  const seen = new Set<number>();
+  const formatRelativeTime = (dateVal: Date | string) => {
+    const d = new Date(dateVal);
+    const diff = Date.now() - d.getTime();
+    return diff < 2 * 60 * 1000
+      ? '2 min ago'
+      : diff < 60 * 60 * 1000
+        ? `${Math.floor(diff / 60000)} min ago`
+        : diff < 24 * 60 * 60 * 1000
+          ? `${Math.floor(diff / 3600000)} hour ago`
+          : `${Math.floor(diff / 86400000)} days ago`;
+  };
+
+  const seen = new Set<string>();
   const result: Array<{
     id: number;
     user: string;
@@ -609,24 +595,37 @@ async function getRecentCustomers(companyId: string, limit = 15) {
   }> = [];
   for (const order of orders) {
     const cust = order.customer;
-    if (cust?.id && !seen.has(cust.id) && result.length < limit) {
-      seen.add(cust.id);
-      const d = new Date(order.createdAt);
-      const diff = Date.now() - d.getTime();
-      const timeStr =
-        diff < 2 * 60 * 1000
-          ? '2 min ago'
-          : diff < 60 * 60 * 1000
-            ? `${Math.floor(diff / 60000)} min ago`
-            : diff < 24 * 60 * 60 * 1000
-              ? `${Math.floor(diff / 3600000)} hour ago`
-              : `${Math.floor(diff / 86400000)} days ago`;
+    const displayName = cust?.name || order.customerName;
+    const dedupKey = cust?.id ? `u:${cust.id}` : displayName ? `g:${displayName}:${order.customerPhone || ''}` : '';
+    if (dedupKey && displayName && !seen.has(dedupKey) && result.length < limit) {
+      seen.add(dedupKey);
       result.push({
-        id: cust.id,
-        user: cust.name || 'Customer',
-        ip: '—',
-        time: timeStr,
+        id: cust?.id || order.id,
+        user: displayName,
+        ip: order.customerPhone || '—',
+        time: formatRelativeTime(order.createdAt),
       });
+    }
+  }
+  if (result.length < limit) {
+    const userRepo = await getRepo(User);
+    const users = await userRepo.find({
+      where: { companyId },
+      order: { createdAt: 'DESC' },
+      take: limit,
+    });
+    for (const u of users) {
+      if (result.length >= limit) break;
+      const dedupKey = `u:${u.id}`;
+      if (!seen.has(dedupKey)) {
+        seen.add(dedupKey);
+        result.push({
+          id: u.id,
+          user: u.name || u.email || 'Customer',
+          ip: u.phone || '—',
+          time: formatRelativeTime(u.createdAt),
+        });
+      }
     }
   }
   return result;
@@ -873,7 +872,7 @@ async function getBestSellingProducts(companyId: string, limit = 3) {
     { name: string; sales: number; id: number }
   >();
 
-  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : allOrders;
+  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : orders;
   sourceOrdersForClients.forEach((order) => {
     if (order.items && Array.isArray(order.items)) {
       order.items.forEach((item) => {
