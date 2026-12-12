@@ -5,7 +5,7 @@ import { useEffect, useState, useCallback, FormEvent } from 'react';
 import axios from 'axios';
 import { getApiUrl, getApiHeaders } from '../../../lib/api-config';
 import { TbCurrencyTaka } from 'react-icons/tb';
-import { FiPackage, FiTruck } from 'react-icons/fi';
+import { FiClock, FiPackage, FiTruck } from 'react-icons/fi';
 import { IoClose } from 'react-icons/io5';
 import Link from 'next/link';
 import ThemeLoader from '../../../components/shared/ThemeLoader';
@@ -527,8 +527,9 @@ const Orders = () => {
                             : (d?.cancelOrder || 'অর্ডার বাতিল করুন')}
                         </button>
                         {procRemaining !== null && procRemaining > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-800 font-mono">
-                            ⏳ {formatRemainingCountdown(procRemaining)}
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-800 font-mono">
+                            <FiClock size={13} className="shrink-0" />
+                            <span>{formatRemainingCountdown(procRemaining)}</span>
                           </span>
                         )}
                       </div>
