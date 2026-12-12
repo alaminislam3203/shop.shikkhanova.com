@@ -1,47 +1,51 @@
 @import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
 
-/* --- Bangla Font (Hind Siliguri) - Conditional Rules --- */
+/* --- Bangla Font (Li Ador Noirrit) - Conditional & Fallback Rules --- */
 
-/* Automatically apply Hind Siliguri to the admin app when Bangla is selected */
+/* Automatically apply Li Ador Noirrit to the admin app when Bangla is selected */
 html[lang="bn"] .admin-root * {
-  font-family: "Hind Siliguri", sans-serif !important;
+  font-family: var(--font-liAdorNoirrit), "Li Ador Noirrit", sans-serif !important;
 }
 
-/* Specific Font Weight Classes for Hind Siliguri */
-.hind-siliguri-light {
-  font-family: "Hind Siliguri", sans-serif;
+/* Specific Font Weight Classes (mapped to Li Ador Noirrit) */
+.hind-siliguri-light,
+.li-ador-light {
+  font-family: var(--font-liAdorNoirrit), "Li Ador Noirrit", sans-serif;
   font-weight: 300;
   font-style: normal;
 }
 
-.hind-siliguri-regular {
-  font-family: "Hind Siliguri", sans-serif;
+.hind-siliguri-regular,
+.li-ador-regular {
+  font-family: var(--font-liAdorNoirrit), "Li Ador Noirrit", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
-.hind-siliguri-medium {
-  font-family: "Hind Siliguri", sans-serif;
+.hind-siliguri-medium,
+.li-ador-medium {
+  font-family: var(--font-liAdorNoirrit), "Li Ador Noirrit", sans-serif;
   font-weight: 500;
   font-style: normal;
 }
 
-.hind-siliguri-semibold {
-  font-family: "Hind Siliguri", sans-serif;
+.hind-siliguri-semibold,
+.li-ador-semibold {
+  font-family: var(--font-liAdorNoirrit), "Li Ador Noirrit", sans-serif;
   font-weight: 600;
   font-style: normal;
 }
 
-.hind-siliguri-bold {
-  font-family: "Hind Siliguri", sans-serif;
+.hind-siliguri-bold,
+.li-ador-bold {
+  font-family: var(--font-liAdorNoirrit), "Li Ador Noirrit", sans-serif;
   font-weight: 700;
   font-style: normal;
 }
 
-/* --- Default Admin Global Font --- */
+/* --- Default Admin Global Font (with Li Ador Noirrit fallback for Bangla glyphs) --- */
 .admin-root * {
-  font-family: "Bai Jamjuree", sans-serif;
+  font-family: "Bai Jamjuree", var(--font-liAdorNoirrit), "Li Ador Noirrit", sans-serif;
   font-weight: 400;
 }
 

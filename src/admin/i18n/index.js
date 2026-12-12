@@ -27,9 +27,14 @@ i18n
     },
   });
 
-// Update document lang attribute when language changes
+// Update document lang attribute on init and when language changes
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = i18n.language?.startsWith('bn') ? 'bn' : 'en';
+}
 i18n.on('languageChanged', lng => {
-  document.documentElement.lang = lng === 'bn' ? 'bn' : 'en';
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lng?.startsWith('bn') ? 'bn' : 'en';
+  }
 });
 
 export default i18n;

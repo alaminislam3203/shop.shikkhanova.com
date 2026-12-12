@@ -10,6 +10,7 @@ import './index.css';
 
 export default function AdminApp() {
   useEffect(() => {
+    document.documentElement.lang = i18n.language?.startsWith('bn') ? 'bn' : 'en';
     return () => {
       document.documentElement.classList.remove('dark');
       document.documentElement.lang = 'en';
