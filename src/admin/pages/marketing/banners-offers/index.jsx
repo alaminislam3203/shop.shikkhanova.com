@@ -89,7 +89,7 @@ const EMPTY_FORM = {
   title: '',
   subtitle: '',
   imageUrl: '',
-  buttonText: 'অর্ডার করুন',
+  buttonText: '',
   buttonLink: '/offer',
   bgColor: '#0F2C59',
   order: 0,
@@ -163,14 +163,18 @@ export default function BannersOffersPage() {
 
   const handleSave = async e => {
     e.preventDefault();
-    if (!form.title.trim()) {
-      toast.error('অফারের শিরোনাম লিখুন');
+    if (!form.imageUrl.trim() && !form.title.trim()) {
+      toast.error('অনুগ্রহ করে একটি পোস্টার ছবি আপলোড করুন অথবা শিরোনাম লিখুন');
       return;
     }
     try {
       setSaving(true);
       const payload = {
         ...form,
+        title: form.title.trim() || undefined,
+        subtitle: form.subtitle.trim() || undefined,
+        buttonText: form.buttonText.trim() || undefined,
+        imageUrl: form.imageUrl.trim(),
         order: Number(form.order) || 0,
         placement: 'offer_card',
       };
@@ -344,49 +348,41 @@ export default function BannersOffersPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                শিরোনাম (Title) *
+            <div className="sm:col-span-2 lg:col-span-3">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                পোস্টার ছবি আপলোড / URL (শুধু ছবি দিলেই হবে • প্রস্তাবিত রেশিও 9:16, যেমন 300×533)
               </label>
-              <input
-                type="text"
-                required
-                value={form.title}
-                onChange={e => setForm({ ...form, title: e.target.value })}
-                placeholder="যেমন: বই হাতে পেয়ে টাকা পেমেন্ট!"
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
-              />
+              <div className="flex flex-wrap items-center gap-3">
+                <input
+                  type="text"
+                  value={form.imageUrl}
+                  onChange={e => setForm({ ...form, imageUrl: e.target.value })}
+                  placeholder="ছবির লিংক দিন অথবা ডানের বাটন থেকে আপলোড করুন..."
+                  className="flex-1 min-w-[220px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                />
+                <label className="px-4 py-2 rounded-xl bg-[#0F2C59] hover:bg-[#C8102E] text-white text-xs font-bold cursor-pointer transition-colors">
+                  {isUploading ? 'আপলোড হচ্ছে...' : 'ছবি আপলোড করুন'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleImageFile}
+                    disabled={isUploading}
+                  />
+                </label>
+                {form.imageUrl && (
+                  <img
+                    src={form.imageUrl}
+                    alt="Preview"
+                    className="h-16 aspect-[9/16] object-cover rounded-lg border border-slate-200"
+                  />
+                )}
+              </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                সাবটাইটেল (Subtitle)
-              </label>
-              <input
-                type="text"
-                value={form.subtitle}
-                onChange={e => setForm({ ...form, subtitle: e.target.value })}
-                placeholder="যেমন: সারা দেশে ক্যাশ অন ডেলিভারি"
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                বাটন টেক্সট (Button Text)
-              </label>
-              <input
-                type="text"
-                value={form.buttonText}
-                onChange={e => setForm({ ...form, buttonText: e.target.value })}
-                placeholder="অর্ডার করুন"
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                লিংক URL (Link)
+                লিংক URL (ক্লিক করলে কোথায় যাবে)
               </label>
               <input
                 type="text"
@@ -399,7 +395,74 @@ export default function BannersOffersPage() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                কার্ডের কালার (Theme Color)
+                ক্রম (Order)
+              </label>
+              <input
+                type="number"
+                value={form.order}
+                onChange={e => setForm({ ...form, order: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 pt-5">
+              <input
+                id="offer-active"
+                type="checkbox"
+                checked={form.isActive}
+                onChange={e => setForm({ ...form, isActive: e.target.checked })}
+                className="w-4 h-4 accent-blue-600"
+              />
+              <label
+                htmlFor="offer-active"
+                className="text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
+              >
+                সক্রিয় রাখুন (Active)
+              </label>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                শিরোনাম (ঐচ্ছিক - শুধু ছবি দিলে খালি রাখুন)
+              </label>
+              <input
+                type="text"
+                value={form.title}
+                onChange={e => setForm({ ...form, title: e.target.value })}
+                placeholder="ঐচ্ছিক শিরোনাম"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                সাবটাইটেল (ঐচ্ছিক)
+              </label>
+              <input
+                type="text"
+                value={form.subtitle}
+                onChange={e => setForm({ ...form, subtitle: e.target.value })}
+                placeholder="ঐচ্ছিক সাবটাইটেল"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                বাটন টেক্সট (ঐচ্ছিক)
+              </label>
+              <input
+                type="text"
+                value={form.buttonText}
+                onChange={e => setForm({ ...form, buttonText: e.target.value })}
+                placeholder="ঐচ্ছিক বাটন টেক্সট"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-3">
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                কার্ডের ব্যাকগ্রাউন্ড কালার (ঐচ্ছিক — শুধু ছবি না দিলে ব্যবহার হবে)
               </label>
               <div className="flex items-center gap-2 flex-wrap">
                 {COLOR_PRESETS.map(c => (
@@ -421,59 +484,6 @@ export default function BannersOffersPage() {
                   </button>
                 ))}
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                ক্রম (Order)
-              </label>
-              <input
-                type="number"
-                value={form.order}
-                onChange={e => setForm({ ...form, order: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                পোস্টার ছবি URL (প্রস্তাবিত রেশিও 9:16, যেমন 300×533 বা 540×960)
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={form.imageUrl}
-                  onChange={e => setForm({ ...form, imageUrl: e.target.value })}
-                  placeholder="https://... বা আপলোড করুন"
-                  className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:border-blue-500"
-                />
-                <label className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-200">
-                  {isUploading ? 'আপলোড হচ্ছে...' : 'ছবি আপলোড'}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={handleImageFile}
-                    disabled={isUploading}
-                  />
-                </label>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 pt-5">
-              <input
-                id="offer-active"
-                type="checkbox"
-                checked={form.isActive}
-                onChange={e => setForm({ ...form, isActive: e.target.checked })}
-                className="w-4 h-4 accent-blue-600"
-              />
-              <label
-                htmlFor="offer-active"
-                className="text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
-              >
-                সক্রিয় রাখুন (Active)
-              </label>
             </div>
           </div>
 
