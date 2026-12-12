@@ -155,6 +155,132 @@ const OrderViewPage = () => {
     }
   };
 
+  const handlePrintInvoice = () => {
+    const customerName = order.customer?.name || order.customerName || "Guest Customer";
+    const customerPhone = order.customer?.phone || order.customerPhone || "N/A";
+    const customerEmail = order.customer?.email || order.customerEmail || "";
+    const customerAddress = order.shippingAddress || order.customerAddress || order.customer?.address || "N/A";
+    const orderDate = order.createdAt
+      ? new Date(order.createdAt).toLocaleString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : new Date().toLocaleString();
+
+    const escapeHtml = (str = "") =>
+      String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const rowsHtml = (order.items || [])
+      .map(
+        (item, idx) => `
+          <tr>
+            <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">${idx + 1}</td>
+            <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">
+              <div style="font-weight:600;color:#0f172a;">${escapeHtml(item.product?.name || item.name || "Product")}</div>
+              <div style="font-size:11px;color:#64748b;">SKU: ${escapeHtml(item.product?.sku || item.sku || "N/A")}</div>
+            </td>
+            <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:center;">${item.quantity || 1}</td>
+            <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;">৳${formatAmount(item.unitPrice)}</td>
+            <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:600;">৳${formatAmount(item.totalPrice)}</td>
+          </tr>
+        `,
+      )
+      .join("");
+
+    const printWin = window.open("", "_blank", "width=850,height=700");
+    if (!printWin) {
+      window.print();
+      return;
+    }
+
+    printWin.document.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice #${order.id} - Shikkha Nova Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 14mm; }
+    body { font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif; color: #0f172a; margin: 0; padding: 24px; background: #fff; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 16px; margin-bottom: 20px; }
+    .brand h1 { margin: 0; font-size: 22px; color: #4f46e5; }
+    .brand p { margin: 4px 0 0; font-size: 12px; color: #64748b; }
+    .meta { text-align: right; font-size: 13px; }
+    .meta .inv { font-size: 18px; font-weight: 700; }
+    .box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+    .box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc; font-size: 13px; }
+    .box h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; }
+    th { background: #f1f5f9; text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; color: #475569; border-bottom: 2px solid #cbd5e1; }
+    .totals { width: 280px; margin-left: auto; font-size: 13px; }
+    .totals .row { display: flex; justify-content: space-between; padding: 6px 0; }
+    .totals .grand { border-top: 2px solid #0f172a; margin-top: 6px; padding-top: 10px; font-size: 16px; font-weight: 700; color: #4f46e5; }
+    .footer { margin-top: 32px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px dashed #cbd5e1; padding-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <h1>Shikkha Nova Shop</h1>
+      <p>Order Invoice &amp; Delivery Slip</p>
+    </div>
+    <div class="meta">
+      <div class="inv">Invoice #${order.id}</div>
+      <div>Date: ${escapeHtml(orderDate)}</div>
+      <div>Status: <strong>${escapeHtml((order.status || "PENDING").toUpperCase())}</strong></div>
+    </div>
+  </div>
+  <div class="box-grid">
+    <div class="box">
+      <h3>Customer Info</h3>
+      <div><strong>${escapeHtml(customerName)}</strong></div>
+      <div>Phone: ${escapeHtml(customerPhone)}</div>
+      ${customerEmail ? `<div>Email: ${escapeHtml(customerEmail)}</div>` : ""}
+      <div style="margin-top:4px;">Address: ${escapeHtml(customerAddress)}</div>
+    </div>
+    <div class="box">
+      <h3>Payment &amp; Delivery</h3>
+      <div>Payment Method: <strong>${escapeHtml(order.paymentMethod || "COD")}</strong></div>
+      <div>Payment Status: <strong>${order.isPaid ? "PAID" : "UNPAID"}</strong></div>
+      ${order.shippingTrackingId ? `<div>Tracking ID: <strong>${escapeHtml(order.shippingTrackingId)}</strong></div>` : ""}
+      ${order.deliveryType ? `<div>Delivery Type: ${escapeHtml(order.deliveryType)}</div>` : ""}
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40px;">#</th>
+        <th>Item</th>
+        <th style="text-align:center;width:70px;">Qty</th>
+        <th style="text-align:right;width:110px;">Unit Price</th>
+        <th style="text-align:right;width:120px;">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rowsHtml}
+    </tbody>
+  </table>
+  <div class="totals">
+    <div class="row"><span>Subtotal</span><span>৳${formatAmount(subtotal)}</span></div>
+    <div class="row grand"><span>Grand Total</span><span>৳${formatAmount(order.totalAmount)}</span></div>
+  </div>
+  <div class="footer">Thank you for shopping with Shikkha Nova Shop!</div>
+  <script>
+    window.onload = function() { setTimeout(function() { window.print(); }, 350); };
+  </script>
+</body>
+</html>`);
+    printWin.document.close();
+  };
+
   const containerVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
@@ -237,7 +363,8 @@ const OrderViewPage = () => {
             <>
               <Button
                 variant="outline"
-                className="flex-1 lg:flex-none h-11 rounded-xl border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium"
+                onClick={handlePrintInvoice}
+                className="flex-1 lg:flex-none h-11 rounded-xl border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium cursor-pointer"
               >
                 <Printer className="h-4 w-4 mr-2" />
                 {t("common.print", "Print Invoice")}
