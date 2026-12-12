@@ -24,7 +24,7 @@ const AiLiveFeedPage = () => {
 
   const { data, isLoading, isError } = useGetAiLiveMessagesQuery(
     { companyId: authUser?.companyId },
-    { skip: !authUser?.companyId, pollingInterval: 5000 },
+    { skip: !authUser?.companyId, pollingInterval: 30000 },
   );
 
   const [translateReport, { isLoading: isTranslating }] =

@@ -371,7 +371,8 @@ async function getSalesOverviewByPeriod(
   );
 
   const bucketMap = new Map<string, number>();
-  paidOrders.forEach((order) => {
+  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : allOrders;
+  sourceOrdersForClients.forEach((order) => {
     const d = new Date(order.createdAt);
     let key: string;
     if (period === 'daily') {
@@ -687,15 +688,44 @@ export async function getStatistics(companyId: string) {
     });
   }
 
-  const countryStats = [
-    { country: 'Canada', users: '0', flag: '🇨🇦' },
-    { country: 'Japan', users: '0', flag: '🇯🇵' },
-    { country: 'USA', users: '0', flag: '🇺🇸' },
-    { country: 'New Zealand', users: '0', flag: '🇳🇿' },
-    { country: 'India', users: '0', flag: '🇮🇳' },
-    { country: 'Germany', users: '0', flag: '🇩🇪' },
-    { country: 'Denmark', users: '0', flag: '🇩🇰' },
+  const districtCounts = new Map<string, number>();
+  const bdRegions = [
+    { name: 'Dhaka', flag: '🇧🇩' },
+    { name: 'Chattogram', flag: '🇧🇩' },
+    { name: 'Rajshahi', flag: '🇧🇩' },
+    { name: 'Khulna', flag: '🇧🇩' },
+    { name: 'Sylhet', flag: '🇧🇩' },
+    { name: 'Rangpur', flag: '🇧🇩' },
+    { name: 'Barishal', flag: '🇧🇩' },
+    { name: 'Mymensingh', flag: '🇧🇩' },
   ];
+
+  allOrders.forEach((order) => {
+    const addr = `${order.customerAddress || ''} ${order.customer?.district || ''}`.toLowerCase();
+    const matched = bdRegions.find((r) => addr.includes(r.name.toLowerCase()));
+    const key = matched
+      ? matched.name
+      : order.deliveryType === 'INSIDEDHAKA'
+        ? 'Dhaka'
+        : 'Outside Dhaka';
+    districtCounts.set(key, (districtCounts.get(key) || 0) + 1);
+  });
+
+  const countryStats =
+    districtCounts.size > 0
+      ? Array.from(districtCounts.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 7)
+          .map(([region, count]) => ({
+            country: region,
+            users: String(count),
+            flag: '🇧🇩',
+          }))
+      : bdRegions.slice(0, 6).map((r) => ({
+          country: r.name,
+          users: '0',
+          flag: r.flag,
+        }));
 
   const customerTotals = new Map<
     string,
@@ -710,7 +740,8 @@ export async function getStatistics(companyId: string) {
     }
   >();
 
-  paidOrders.forEach((order) => {
+  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : allOrders;
+  sourceOrdersForClients.forEach((order) => {
     const key = order.customer?.id
       ? `customer_${order.customer.id}`
       : `guest_${order.customerEmail || order.customerName || 'unknown'}`;
@@ -752,25 +783,13 @@ export async function getStatistics(companyId: string) {
     return {
       id: index + 1,
       name: customer.name,
-      email: customer.email || `customer${index + 1}@example.com`,
-      contact: customer.phone || '+91 00000 00000',
+      email: customer.email || `customer${index + 1}@shikkhanova.com`,
+      contact: customer.phone || 'N/A',
       product: productName,
-      amount: `$ ${customer.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`,
-      avatar: `https://i.pravatar.cc/150?u=${customer.email || index + 1}`,
+      amount: `৳ ${customer.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`,
+      avatar: `https://i.pravatar.cc/150?u=${encodeURIComponent(customer.email || String(index + 1))}`,
     };
   });
-
-  while (paymentData.length < 4) {
-    paymentData.push({
-      id: paymentData.length + 1,
-      name: 'N/A',
-      email: 'N/A',
-      contact: 'N/A',
-      product: 'N/A',
-      amount: '$ 0',
-      avatar: 'https://i.pravatar.cc/150?u=default',
-    });
-  }
 
   return {
     chartData,
@@ -828,7 +847,8 @@ async function getBestSellingProducts(companyId: string, limit = 3) {
     { name: string; sales: number; id: number }
   >();
 
-  paidOrders.forEach((order) => {
+  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : allOrders;
+  sourceOrdersForClients.forEach((order) => {
     if (order.items && Array.isArray(order.items)) {
       order.items.forEach((item) => {
         if (item.productId) {
@@ -1110,11 +1130,21 @@ Generate a brief daily report with: 1) Executive summary, 2) Key highlights, 3) 
       error?.response?.data?.error?.message ||
       error?.message ||
       'Unknown error';
-    console.error('AI report generation failed:', errMsg);
-    return {
-      report: `AI report generation failed: ${errMsg}. Please ensure AIDAILYREPORT is valid. Get a free key at https://console.groq.com`,
-      generatedAt: new Date().toISOString(),
-    };
+    console.error('AI report generation failed, using DB summary fallback:', errMsg);
+    try {
+      const dashboardData = await getDashboardData(companyId);
+      const m = dashboardData.overviewMetrics;
+      const top = dashboardData.bestSellers?.[0];
+      return {
+        report: `Executive Summary: Your store currently has ${m.totalProducts} products, ${m.totalSales} total orders, ${m.totalStoreViews} customers, and ৳${m.totalRevenue} total revenue.\n\nKey Highlights: ${top ? `Top selling item is "${top.name}" (${top.sales} units sold).` : 'New orders and customer registrations are being tracked in real time.'}\n\nRecommendation: Promote your top-performing books and stationery items on the homepage and verify pending orders promptly.`,
+        generatedAt: new Date().toISOString(),
+      };
+    } catch {
+      return {
+        report: `AI report generation failed: ${errMsg}. Please ensure AIDAILYREPORT or GROQ_API_KEY is valid.`,
+        generatedAt: new Date().toISOString(),
+      };
+    }
   }
 }
 
@@ -1210,17 +1240,48 @@ Best sellers: ${JSON.stringify(bestSellers)}`;
       error?.response?.data?.error?.message ||
       error?.message ||
       'Unknown error';
-    console.error('AI live messages failed:', errMsg);
-    return {
-      messages: [
-        {
-          text: `AI messages unavailable: ${errMsg}`,
-          type: 'info',
-          timestamp: new Date().toISOString(),
-        },
-      ],
-      generatedAt: new Date().toISOString(),
-    };
+    console.error('AI live messages failed, using DB fallback:', errMsg);
+    try {
+      const dashboardData = await getDashboardData(companyId);
+      const m = dashboardData.overviewMetrics;
+      const top = dashboardData.bestSellers?.[0];
+      const nowIso = new Date().toISOString();
+      return {
+        messages: [
+          {
+            text: `Total Revenue: ৳${m.totalRevenue} across ${m.totalSales} orders.`,
+            type: 'sales',
+            timestamp: nowIso,
+          },
+          {
+            text: `Active catalog has ${m.totalProducts} products and ${m.totalStoreViews} customers.`,
+            type: 'insight',
+            timestamp: nowIso,
+          },
+          ...(top
+            ? [
+                {
+                  text: `Best seller: ${top.name} (${top.sales} sold).`,
+                  type: 'insight',
+                  timestamp: nowIso,
+                },
+              ]
+            : []),
+        ],
+        generatedAt: nowIso,
+      };
+    } catch {
+      return {
+        messages: [
+          {
+            text: `AI messages unavailable: ${errMsg}`,
+            type: 'info',
+            timestamp: new Date().toISOString(),
+          },
+        ],
+        generatedAt: new Date().toISOString(),
+      };
+    }
   }
 }
 
@@ -1228,7 +1289,7 @@ export async function getAiSalesDirection(companyId: string): Promise<{
   directions: Array<{ title: string; action: string; priority: string }>;
   generatedAt: string;
 }> {
-  const groqApiKey = process.env.AISALE ?? '';
+  const groqApiKey = process.env.AISALE || process.env.GROQ_API_KEY || '';
   if (!groqApiKey) {
     return {
       directions: [
@@ -1332,17 +1393,51 @@ Recent orders: ${JSON.stringify(recentOrders.slice(0, 3))}`;
       error?.response?.data?.error?.message ||
       error?.message ||
       'Unknown error';
-    console.error('AI sales direction failed:', errMsg);
-    return {
-      directions: [
-        {
-          title: 'AI unavailable',
-          action: `Sales direction unavailable. ${errMsg}`,
-          priority: 'low',
-        },
-      ],
-      generatedAt: new Date().toISOString(),
-    };
+    console.error('AI sales direction failed, using DB fallback:', errMsg);
+    try {
+      const dashboardData = await getDashboardData(companyId);
+      const productStats = await getProductStats(companyId);
+      const top = dashboardData.bestSellers?.[0];
+      return {
+        directions: [
+          ...(productStats.lowStockProducts > 0 || productStats.outOfStockProducts > 0
+            ? [
+                {
+                  title: 'Inventory Alert',
+                  action: `${productStats.lowStockProducts} low-stock and ${productStats.outOfStockProducts} out-of-stock products need restocking.`,
+                  priority: 'high',
+                },
+              ]
+            : []),
+          ...(top
+            ? [
+                {
+                  title: 'Promote Best Seller',
+                  action: `Feature "${top.name}" (${top.sales} sold) in banners and flash sales to boost conversions.`,
+                  priority: 'high',
+                },
+              ]
+            : []),
+          {
+            title: 'Order Follow-up',
+            action: `You have ${dashboardData.overviewMetrics.totalSales} total orders and ${dashboardData.overviewMetrics.totalStoreViews} customers—process pending orders quickly.`,
+            priority: 'medium',
+          },
+        ],
+        generatedAt: new Date().toISOString(),
+      };
+    } catch {
+      return {
+        directions: [
+          {
+            title: 'AI unavailable',
+            action: `Sales direction unavailable. ${errMsg}`,
+            priority: 'low',
+          },
+        ],
+        generatedAt: new Date().toISOString(),
+      };
+    }
   }
 }
 

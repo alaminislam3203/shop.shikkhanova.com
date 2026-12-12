@@ -57,28 +57,14 @@ export default function StatisticsPage() {
     () => {
       if (!statsData?.countryStats) {
         return [
-          { country: t("statistics.canada"), users: "0", flag: "🇨🇦" },
-          { country: t("statistics.japan"), users: "0", flag: "🇯🇵" },
-          { country: t("statistics.usa"), users: "0", flag: "🇺🇸" },
-          { country: t("statistics.newZealand"), users: "0", flag: "🇳🇿" },
-          { country: t("statistics.india"), users: "0", flag: "🇮🇳" },
-          { country: t("statistics.germany"), users: "0", flag: "🇩🇪" },
-          { country: t("statistics.denmark"), users: "0", flag: "🇩🇰" },
+          { country: 'Dhaka', users: '0', flag: '🇧🇩' },
+          { country: 'Chattogram', users: '0', flag: '🇧🇩' },
+          { country: 'Rajshahi', users: '0', flag: '🇧🇩' },
+          { country: 'Sylhet', users: '0', flag: '🇧🇩' },
+          { country: 'Rangpur', users: '0', flag: '🇧🇩' },
         ];
       }
-      const countryNameMap = {
-        'Canada': t("statistics.canada"),
-        'Japan': t("statistics.japan"),
-        'USA': t("statistics.usa"),
-        'New Zealand': t("statistics.newZealand"),
-        'India': t("statistics.india"),
-        'Germany': t("statistics.germany"),
-        'Denmark': t("statistics.denmark"),
-      };
-      return statsData.countryStats.map((item) => ({
-        ...item,
-        country: countryNameMap[item.country] || item.country,
-      }));
+      return statsData.countryStats;
     },
     [statsData?.countryStats, t]
   );
@@ -86,15 +72,15 @@ export default function StatisticsPage() {
   // Top Client Data from API (product name translated)
   const paymentData = useMemo(
     () => {
-      if (!statsData?.paymentData) {
+      if (!statsData?.paymentData || statsData.paymentData.length === 0) {
         return [
           {
             id: 1,
-            name: "N/A",
-            email: "N/A",
-            contact: "N/A",
+            name: "No orders yet",
+            email: "-",
+            contact: "-",
             product: t("statistics.paymentPage"),
-            amount: "$ 0",
+            amount: "৳ 0",
             avatar: "https://i.pravatar.cc/150?u=default",
           },
         ];
@@ -116,9 +102,9 @@ export default function StatisticsPage() {
     { x1: 75, y1: 40, x2: 80, y2: 70 }, // Asia to Aus
   ];
 
-  // Calculate total live users from country stats
+  // Calculate total live users from region stats
   const totalLiveUsers = useMemo(() => {
-    if (!countryStats || countryStats.length === 0) return 450000;
+    if (!countryStats || countryStats.length === 0) return 0;
     return countryStats.reduce((sum, item) => {
       const users = parseFloat(String(item.users || "0").replace(/[^0-9.-]+/g, "")) || 0;
       return sum + users;
