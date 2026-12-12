@@ -39,12 +39,37 @@ export interface OpenLibraryBookItem {
   editionCount?: number;
 }
 
+async function resolveAuthorPortrait(authorBn?: string, authorEn?: string): Promise<string> {
+  const cached = [...(cachedAllAuthors || []), ...(cachedPopularAuthors || [])].find(
+    (a) =>
+      (authorBn && a.nameBn === authorBn) ||
+      (authorEn && a.nameEn.toLowerCase() === authorEn.toLowerCase()),
+  );
+  if (cached?.imageUrl) return cached.imageUrl;
+
+  const target = (authorBn || '').trim().replace(/\s+/g, '_');
+  if (!target) return '';
+  try {
+    const res = await axios.get(
+      `https://bn.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(target)}`,
+      {
+        headers: { 'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)' },
+        timeout: 4000,
+      },
+    );
+    return res.data?.thumbnail?.source || '';
+  } catch {
+    return '';
+  }
+}
+
 async function fetchWikisourceAsBooks(
   query: string,
   fallbackAuthor: string,
   limit: number = 12,
+  coverImageUrl: string = '',
 ): Promise<OpenLibraryBookItem[]> {
-  if (!query.trim() || isBlockedQuery(query)) return [];
+  if (!query.trim() || isBlockedQuery(query) || !coverImageUrl) return [];
   try {
     const res = await axios.get('https://bn.wikisource.org/w/api.php', {
       params: {
@@ -69,7 +94,7 @@ async function fetchWikisourceAsBooks(
           workId: `ws:${title}`,
           title,
           authors: fallbackAuthor ? [fallbackAuthor] : ['বাংলা সাহিত্য'],
-          coverUrl: '/images/demo/book-placeholder.jpg',
+          coverUrl: coverImageUrl,
           hasFulltext: true,
           isFreeDownload: false,
           isBengali: true,
@@ -182,17 +207,19 @@ const routes: RouteDef[] = [
 
       try {
         if (q || author || subject.toLowerCase() === 'bengali') {
+          const isExplicitSearch = Boolean(q);
           const searchQuery = author
-            ? `author:"${author}"`
+            ? `author:"${author}" language:ben`
             : q || 'language:ben';
           const isTop = sort === 'top' || (!q && !author && subject.toLowerCase() === 'bengali');
           const shouldIncludeWikisource =
             page === 1 &&
-            (Boolean(authorBn) ||
-              /[\u0980-\u09FF]/.test(q) ||
-              subject.toLowerCase() === 'bengali');
+            (Boolean(authorBn) || /[\u0980-\u09FF]/.test(q));
 
-          const wsQuery = authorBn || q || 'গীতাঞ্জলি OR অগ্নিবীণা OR নকশী কাঁথার মাঠ OR দেবদাস OR রূপসী বাংলা';
+          const wsQuery = authorBn || q;
+          const wsCoverUrl = shouldIncludeWikisource
+            ? await resolveAuthorPortrait(authorBn || 'রবীন্দ্রনাথ ঠাকুর', author)
+            : '';
 
           const [res, wsBooks] = await Promise.all([
             axios.get(`${OPEN_LIBRARY_BASE}/search.json`, {
@@ -200,22 +227,28 @@ const routes: RouteDef[] = [
                 q: searchQuery,
                 ...(isTop ? { sort: 'readinglog' } : {}),
                 page,
-                limit,
+                limit: Math.min(40, limit * 2),
                 fields:
                   'key,title,author_name,first_publish_year,cover_i,ia,has_fulltext,ebook_access,public_scan_b,subject,language,edition_count',
               },
               timeout: 15000,
             }),
-            shouldIncludeWikisource
-              ? fetchWikisourceAsBooks(wsQuery, authorBn || author, 10)
+            shouldIncludeWikisource && wsCoverUrl
+              ? fetchWikisourceAsBooks(wsQuery, authorBn || author, 10, wsCoverUrl)
               : Promise.resolve([]),
           ]);
 
           const docs = Array.isArray(res.data?.docs) ? res.data.docs : [];
           const olBooks = sortBengaliFirst(
-            docs.map(mapSearchDoc).filter((b): b is OpenLibraryBookItem => Boolean(b)),
+            docs
+              .map(mapSearchDoc)
+              .filter((b): b is OpenLibraryBookItem => Boolean(b))
+              // Always require a real cover photo
+              .filter((b) => !b.coverUrl.includes('book-placeholder'))
+              // Without explicit search query, only allow Bengali books
+              .filter((b) => (isExplicitSearch ? true : Boolean(b.isBengali))),
           );
-          const books = [...wsBooks, ...olBooks];
+          const books = [...wsBooks, ...olBooks].slice(0, limit);
           return {
             total: Number(res.data?.numFound || 0) + wsBooks.length,
             page,
@@ -226,13 +259,17 @@ const routes: RouteDef[] = [
 
         const safeSubject = encodeURIComponent(subject.toLowerCase().replace(/\s+/g, '_'));
         const res = await axios.get(`${OPEN_LIBRARY_BASE}/subjects/${safeSubject}.json`, {
-          params: { limit, offset },
+          params: { limit: Math.min(40, limit * 2), offset },
           timeout: 15000,
         });
         const works = Array.isArray(res.data?.works) ? res.data.works : [];
         const books = sortBengaliFirst(
-          works.map(mapSubjectWork).filter((b): b is OpenLibraryBookItem => Boolean(b)),
-        );
+          works
+            .map(mapSubjectWork)
+            .filter((b): b is OpenLibraryBookItem => Boolean(b))
+            .filter((b) => !b.coverUrl.includes('book-placeholder'))
+            .filter((b) => Boolean(b.isBengali)),
+        ).slice(0, limit);
         return {
           total: Number(res.data?.work_count || books.length),
           page,
