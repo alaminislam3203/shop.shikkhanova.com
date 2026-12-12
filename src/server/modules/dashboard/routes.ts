@@ -158,6 +158,37 @@ const routes: RouteDef[] = [
       };
     },
   },
+  {
+    method: 'GET',
+    path: '/dashboard/tts',
+    handler: async (ctx) => {
+      const text = (ctx.query.get('text') || '').trim().slice(0, 200);
+      const rawLang = (ctx.query.get('lang') || 'bn').toLowerCase();
+      const tl = rawLang.startsWith('bn') ? 'bn' : 'en';
+      if (!text) {
+        return new Response('Missing text', { status: 400 });
+      }
+      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(text)}`;
+      const upstream = await fetch(ttsUrl, {
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
+          Referer: 'https://translate.google.com/',
+        },
+      });
+      if (!upstream.ok) {
+        return new Response('TTS upstream error', { status: 502 });
+      }
+      const audioBuffer = await upstream.arrayBuffer();
+      return new Response(audioBuffer, {
+        status: 200,
+        headers: {
+          'Content-Type': 'audio/mpeg',
+          'Cache-Control': 'public, max-age=3600',
+        },
+      });
+    },
+  },
 ];
 
 export default routes;

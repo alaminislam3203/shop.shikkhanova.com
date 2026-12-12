@@ -1,10 +1,37 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useTranslateReportMutation } from "@/admin/features/dashboard/dashboardApiSlice";
+import { getApiUrl } from "@/lib/api-config";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import toast from "react-hot-toast";
 import { formatDateTime } from "@/admin/utils/banglaFormatter";
+
+const splitTtsChunks = (text = "", maxLen = 160) => {
+  const sentences = text
+    .split(/(?<=[।.!?])\s+|\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const chunks = [];
+  for (const sentence of sentences) {
+    if (sentence.length <= maxLen) {
+      chunks.push(sentence);
+    } else {
+      const words = sentence.split(/\s+/);
+      let current = "";
+      for (const w of words) {
+        if ((current + " " + w).trim().length > maxLen) {
+          if (current) chunks.push(current.trim());
+          current = w;
+        } else {
+          current = (current + " " + w).trim();
+        }
+      }
+      if (current) chunks.push(current.trim());
+    }
+  }
+  return chunks;
+};
 
 const stripMarkdown = (text = "") =>
   String(text)
@@ -43,6 +70,7 @@ export function useReportText(data, currentLang, dashboardData = null) {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [showPdfPreview, setShowPdfPreview] = useState(false);
   const speechSynthRef = useRef(null);
+  const audioRef = useRef(null);
   const isUserStoppedRef = useRef(false);
 
   const [translateReport, { isLoading: isTranslating }] =
@@ -103,13 +131,6 @@ export function useReportText(data, currentLang, dashboardData = null) {
 
   const handleSpeak = async (targetLang) => {
     if (!reportText?.trim()) return;
-    if (typeof window === "undefined" || !window.speechSynthesis) {
-      toast.error(
-        t("aiReport.speakNotSupported") ||
-          "Text-to-speech is not supported in your browser.",
-      );
-      return;
-    }
 
     let textToSpeak = getTextForLang(targetLang);
     if (!textToSpeak) {
@@ -128,77 +149,114 @@ export function useReportText(data, currentLang, dashboardData = null) {
     }
 
     const cleanSpeechText = stripMarkdown(textToSpeak);
-    const voices = await getAvailableVoices();
-    const matchedVoice =
-      targetLang === "bn"
-        ? voices.find((v) => v.lang?.toLowerCase().startsWith("bn-bd")) ||
-          voices.find((v) => v.lang?.toLowerCase().startsWith("bn")) ||
-          voices.find((v) => /bengali|bangla|বাংলা/i.test(v.name || ""))
-        : voices.find((v) => v.lang?.toLowerCase().startsWith("en-us")) ||
-          voices.find((v) => v.lang?.toLowerCase().startsWith("en-gb")) ||
-          voices.find((v) => v.lang?.toLowerCase().startsWith("en"));
+    const chunks = splitTtsChunks(cleanSpeechText, 160);
+    if (chunks.length === 0) return;
 
-    window.speechSynthesis.cancel();
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
     isUserStoppedRef.current = false;
 
-    const chunks = cleanSpeechText
-      .split(/(?<=[।.!?])\s+|\n+/)
-      .map((c) => c.trim())
-      .filter(Boolean);
+    const speakWithBrowserFallback = async () => {
+      if (typeof window === "undefined" || !window.speechSynthesis) {
+        setIsSpeaking(false);
+        toast.error(
+          t("aiReport.speakNotSupported") ||
+            "Text-to-speech is not supported in your browser.",
+        );
+        return;
+      }
+      const voices = await getAvailableVoices();
+      const matchedVoice =
+        targetLang === "bn"
+          ? voices.find((v) => v.lang?.toLowerCase().startsWith("bn-bd")) ||
+            voices.find((v) => v.lang?.toLowerCase().startsWith("bn")) ||
+            voices.find((v) => /bengali|bangla|বাংলা/i.test(v.name || ""))
+          : voices.find((v) => v.lang?.toLowerCase().startsWith("en-us")) ||
+            voices.find((v) => v.lang?.toLowerCase().startsWith("en-gb")) ||
+            voices.find((v) => v.lang?.toLowerCase().startsWith("en"));
 
-    const speakChunk = (idx) => {
+      const speakChunk = (idx) => {
+        if (isUserStoppedRef.current || idx >= chunks.length) {
+          setIsSpeaking(false);
+          isUserStoppedRef.current = false;
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+          utterance.lang = matchedVoice.lang;
+        } else {
+          utterance.lang = targetLang === "bn" ? "bn-BD" : "en-US";
+        }
+        utterance.rate = 0.95;
+        utterance.onend = () => speakChunk(idx + 1);
+        utterance.onerror = () => {
+          setIsSpeaking(false);
+          isUserStoppedRef.current = false;
+        };
+        speechSynthRef.current = utterance;
+        window.speechSynthesis.speak(utterance);
+      };
+      speakChunk(0);
+    };
+
+    const playAudioChunk = (idx) => {
       if (isUserStoppedRef.current || idx >= chunks.length) {
         setIsSpeaking(false);
+        audioRef.current = null;
         isUserStoppedRef.current = false;
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(chunks[idx]);
-      if (matchedVoice) {
-        utterance.voice = matchedVoice;
-        utterance.lang = matchedVoice.lang;
-      } else {
-        utterance.lang = targetLang === "bn" ? "bn-BD" : "en-US";
-      }
-      utterance.rate = 0.95;
-      utterance.onend = () => speakChunk(idx + 1);
-      utterance.onerror = () => {
-        setIsSpeaking(false);
-        isUserStoppedRef.current = false;
+      const ttsSrc = getApiUrl(
+        `/dashboard/tts?lang=${targetLang === "bn" ? "bn" : "en"}&text=${encodeURIComponent(chunks[idx])}`,
+      );
+      const audio = new Audio(ttsSrc);
+      audioRef.current = audio;
+      audio.onended = () => playAudioChunk(idx + 1);
+      audio.onerror = () => {
+        audioRef.current = null;
+        speakWithBrowserFallback();
       };
-      speechSynthRef.current = utterance;
-      window.speechSynthesis.speak(utterance);
+      audio.play().catch(() => {
+        audioRef.current = null;
+        speakWithBrowserFallback();
+      });
     };
 
     setIsSpeaking(true);
-    speakChunk(0);
-
-    if (targetLang === "bn" && !matchedVoice) {
-      toast(
-        currentLang === "bn"
-          ? "আপনার ব্রাউজারে বাংলা ভয়েস না থাকলে ডিফল্ট ভয়েসে পড়া হবে।"
-          : "No dedicated Bengali voice found in browser; using default voice.",
-        { icon: "🔊" },
-      );
-    } else {
-      toast.success(
-        targetLang === "bn"
-          ? t("aiReport.listeningBengali") || "বাংলায় শোনানো হচ্ছে"
-          : t("aiReport.listeningEnglish") || "Listening in English",
-      );
-    }
+    toast.success(
+      targetLang === "bn"
+        ? t("aiReport.listeningBengali") || "বাংলায় শোনানো হচ্ছে"
+        : t("aiReport.listeningEnglish") || "Listening in English",
+    );
+    playAudioChunk(0);
   };
 
   const handleStopSpeak = () => {
-    if (typeof window !== "undefined" && window.speechSynthesis) {
-      isUserStoppedRef.current = true;
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      toast.success(t("aiReport.speakStopped") || "Stopped speaking");
+    isUserStoppedRef.current = true;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
     }
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
+    toast.success(t("aiReport.speakStopped") || "Stopped speaking");
   };
 
   useEffect(() => {
     return () => {
+      isUserStoppedRef.current = true;
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
       if (typeof window !== "undefined" && window.speechSynthesis) {
         window.speechSynthesis.cancel();
       }
