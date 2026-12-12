@@ -94,49 +94,51 @@ export default function OfferCarouselClient({
           {offers.map((offer, idx) => {
             const bg = offer.bgColor || '#0F2C59';
             const href = offer.buttonLink || '/offer';
+            const hasImage = Boolean(offer.imageUrl && offer.imageUrl.trim());
             return (
               <Link
                 key={offer.id || idx}
                 href={href}
-                className="shrink-0 w-[47%] min-[480px]:w-[32%] sm:w-[24%] md:w-[19%] snap-start rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between p-4 sm:p-5 h-[250px] sm:h-[280px] text-white"
+                className="shrink-0 w-[47%] min-[480px]:w-[32%] sm:w-[24%] md:w-[19%] snap-start rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between aspect-[9/16] text-white"
                 style={{ backgroundColor: bg }}
               >
-                {/* Subtle Grid Texture */}
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-10"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)',
-                    backgroundSize: '20px 20px',
-                  }}
-                />
-
-                <div className="relative z-10 space-y-2 text-center my-auto">
-                  <h3 className="text-base sm:text-lg font-black leading-snug text-[#facc15] drop-shadow-xs">
-                    {offer.title}
-                  </h3>
-                  {offer.subtitle && (
-                    <p className="text-xs sm:text-[13px] font-bold text-white/95 leading-snug">
-                      {offer.subtitle}
-                    </p>
-                  )}
-                </div>
-
-                {offer.imageUrl ? (
-                  <div className="relative z-10 flex justify-center pt-2">
-                    <img
-                      src={offer.imageUrl}
-                      alt={offer.title || 'Offer'}
-                      loading="lazy"
-                      className="h-20 sm:h-24 w-auto object-contain drop-shadow-md"
-                    />
-                  </div>
+                {hasImage ? (
+                  <img
+                    src={offer.imageUrl}
+                    alt={offer.title || 'Offer'}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
-                  <div className="relative z-10 flex justify-center pt-2">
-                    <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold text-white">
-                      {offer.buttonText || (isBn ? 'অফার দেখুন' : 'View Offer')}
-                    </span>
-                  </div>
+                  <>
+                    {/* Subtle Grid Texture */}
+                    <div
+                      className="pointer-events-none absolute inset-0 opacity-10"
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)',
+                        backgroundSize: '20px 20px',
+                      }}
+                    />
+
+                    <div className="relative z-10 space-y-2 text-center my-auto p-4 sm:p-5">
+                      <h3 className="text-base sm:text-lg font-black leading-snug text-[#facc15] drop-shadow-xs">
+                        {offer.title}
+                      </h3>
+                      {offer.subtitle && (
+                        <p className="text-xs sm:text-[13px] font-bold text-white/95 leading-snug">
+                          {offer.subtitle}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="relative z-10 flex justify-center pb-4">
+                      <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold text-white">
+                        {offer.buttonText ||
+                          (isBn ? 'অফার দেখুন' : 'View Offer')}
+                      </span>
+                    </div>
+                  </>
                 )}
               </Link>
             );

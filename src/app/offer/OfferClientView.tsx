@@ -159,38 +159,43 @@ export default function OfferClientView({
             <span>{isBn ? 'সকল অফার ও সুবিধাসমূহ' : 'All Offers & Benefits'}</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {offers.map((offer, idx) => (
-              <Link
-                key={offer.id || idx}
-                href={offer.buttonLink || '/products'}
-                className="rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between p-5 min-h-[240px] text-white"
-                style={{ backgroundColor: offer.bgColor || '#0F2C59' }}
-              >
-                <div className="space-y-2 text-center my-auto relative z-10">
-                  <h3 className="text-lg font-black leading-snug text-[#facc15]">
-                    {offer.title}
-                  </h3>
-                  {offer.subtitle && (
-                    <p className="text-xs font-semibold text-white/90 leading-relaxed">
-                      {offer.subtitle}
-                    </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            {offers.map((offer, idx) => {
+              const hasImage = Boolean(offer.imageUrl && offer.imageUrl.trim());
+              return (
+                <Link
+                  key={offer.id || idx}
+                  href={offer.buttonLink || '/products'}
+                  className="rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between aspect-[9/16] text-white"
+                  style={{ backgroundColor: offer.bgColor || '#0F2C59' }}
+                >
+                  {hasImage ? (
+                    <img
+                      src={offer.imageUrl}
+                      alt={offer.title || 'Offer'}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div className="space-y-2 text-center my-auto relative z-10">
+                        <h3 className="text-lg font-black leading-snug text-[#facc15]">
+                          {offer.title}
+                        </h3>
+                        {offer.subtitle && (
+                          <p className="text-xs font-semibold text-white/90 leading-relaxed">
+                            {offer.subtitle}
+                          </p>
+                        )}
+                      </div>
+                      <span className="mx-auto mt-2 inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+                        {offer.buttonText ||
+                          (isBn ? 'বিস্তারিত দেখুন' : 'View Details')}
+                      </span>
+                    </div>
                   )}
-                </div>
-
-                {offer.imageUrl ? (
-                  <img
-                    src={offer.imageUrl}
-                    alt={offer.title || 'Offer'}
-                    className="h-20 w-auto object-contain mx-auto pt-2"
-                  />
-                ) : (
-                  <span className="mx-auto mt-2 inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
-                    {offer.buttonText || (isBn ? 'বিস্তারিত দেখুন' : 'View Details')}
-                  </span>
-                )}
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </section>
       </div>

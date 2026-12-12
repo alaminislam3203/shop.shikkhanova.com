@@ -437,7 +437,7 @@ export default function BannersOffersPage() {
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                ছবি URL (ঐচ্ছিক - দিলে ব্যাকগ্রাউন্ড/আইকন ছবি হিসেবে দেখাবে)
+                পোস্টার ছবি URL (প্রস্তাবিত রেশিও 9:16, যেমন 300×533 বা 540×960)
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -516,52 +516,55 @@ export default function BannersOffersPage() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {offers.map(offer => (
-            <div
-              key={offer.id}
-              className="rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-slate-900"
-            >
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {offers.map(offer => {
+            const hasImage = Boolean(offer.imageUrl && offer.imageUrl.trim());
+            return (
               <div
-                className="p-5 text-white min-h-[210px] flex flex-col justify-between relative overflow-hidden"
-                style={{ backgroundColor: offer.bgColor || '#0F2C59' }}
+                key={offer.id}
+                className="rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-slate-900"
               >
-                <div className="flex items-center justify-between gap-2 relative z-10">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20">
-                    #{offer.order ?? 0}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleToggleActive(offer)}
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer ${
-                      offer.isActive
-                        ? 'bg-emerald-400 text-slate-950'
-                        : 'bg-slate-900/60 text-white'
-                    }`}
-                  >
-                    {offer.isActive ? 'Active' : 'Hidden'}
-                  </button>
-                </div>
+                <div
+                  className="text-white aspect-[9/16] flex flex-col justify-between relative overflow-hidden"
+                  style={{ backgroundColor: offer.bgColor || '#0F2C59' }}
+                >
+                  {hasImage && (
+                    <img
+                      src={offer.imageUrl}
+                      alt={offer.title || 'Offer'}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  )}
+                  <div className="flex items-center justify-between gap-2 relative z-10 p-3">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/50 text-white">
+                      #{offer.order ?? 0}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleActive(offer)}
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer ${
+                        offer.isActive
+                          ? 'bg-emerald-400 text-slate-950'
+                          : 'bg-slate-900/70 text-white'
+                      }`}
+                    >
+                      {offer.isActive ? 'Active' : 'Hidden'}
+                    </button>
+                  </div>
 
-                <div className="relative z-10 space-y-1.5 my-auto py-3">
-                  <h3 className="text-base font-black leading-snug text-amber-300">
-                    {offer.title}
-                  </h3>
-                  {offer.subtitle && (
-                    <p className="text-xs text-white/90 leading-relaxed">
-                      {offer.subtitle}
-                    </p>
+                  {!hasImage && (
+                    <div className="relative z-10 space-y-1.5 my-auto p-5 text-center">
+                      <h3 className="text-base font-black leading-snug text-amber-300">
+                        {offer.title}
+                      </h3>
+                      {offer.subtitle && (
+                        <p className="text-xs text-white/90 leading-relaxed">
+                          {offer.subtitle}
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
-
-                {offer.imageUrl && (
-                  <img
-                    src={offer.imageUrl}
-                    alt={offer.title}
-                    className="w-16 h-16 object-contain rounded-lg self-end relative z-10 bg-white/10 p-1"
-                  />
-                )}
-              </div>
 
               <div className="p-3 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
                 <span className="text-[11px] font-semibold text-slate-500 truncate">
@@ -587,7 +590,8 @@ export default function BannersOffersPage() {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
