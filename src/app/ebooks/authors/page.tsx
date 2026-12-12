@@ -137,7 +137,7 @@ export default function AllAuthorsPage() {
                 </div>
 
                 <div className="flex-1 border-l border-slate-200 pl-5 sm:pl-8">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
                     {list.map((author) => {
                       const displayName = isBn ? author.nameBn : author.nameEn;
                       const count = Number(author.bookCount || 0);
@@ -145,9 +145,9 @@ export default function AllAuthorsPage() {
                         <Link
                           key={author.id}
                           href={`/ebooks?author=${encodeURIComponent(author.nameEn)}&authorBn=${encodeURIComponent(author.nameBn)}`}
-                          className="group rounded-2xl bg-white border border-slate-200 hover:border-[#0d6efd] hover:shadow-md p-5 flex flex-col items-center gap-3 transition-all"
+                          className="group rounded-2xl bg-white border border-slate-200 hover:border-[#0d6efd] hover:shadow-md p-3 sm:p-5 flex flex-col items-center gap-2 sm:gap-3 transition-all"
                         >
-                          <div className="w-20 h-20 rounded-full overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-[#0d6efd] transition-colors flex items-center justify-center">
+                          <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-[#0d6efd] transition-colors flex items-center justify-center">
                             {author.imageUrl ? (
                               <img
                                 src={author.imageUrl}

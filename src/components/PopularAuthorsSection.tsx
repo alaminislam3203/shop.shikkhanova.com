@@ -59,24 +59,24 @@ export default function PopularAuthorsSection({
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3">
             {Array.from({ length: 16 }).map((_, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-slate-100 bg-slate-50 p-4 flex flex-col items-center gap-2.5 animate-pulse"
+                className="rounded-2xl border border-slate-100 bg-slate-50 p-3 sm:p-4 flex flex-col items-center gap-2.5 animate-pulse"
               >
-                <div className="w-16 h-16 rounded-full bg-slate-200" />
-                <div className="h-3 w-20 bg-slate-200 rounded" />
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-slate-200" />
+                <div className="h-3 w-16 sm:w-20 bg-slate-200 rounded" />
               </div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3">
             {authors.map((author) => {
               const displayName = isBn ? author.nameBn : author.nameEn;
               const content = (
                 <>
-                  <div className="w-16 h-16 rounded-full overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-[#0d6efd] transition-colors flex items-center justify-center shrink-0">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-[#0d6efd] transition-colors flex items-center justify-center shrink-0">
                     {author.imageUrl ? (
                       <img
                         src={author.imageUrl}
@@ -85,10 +85,10 @@ export default function PopularAuthorsSection({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <User className="w-7 h-7 text-slate-400" />
+                      <User className="w-6 h-6 sm:w-7 sm:h-7 text-slate-400" />
                     )}
                   </div>
-                  <span className="text-xs font-bold text-slate-800 group-hover:text-[#0F2C59] text-center line-clamp-1 w-full">
+                  <span className="text-[11px] sm:text-xs font-bold text-slate-800 group-hover:text-[#0F2C59] text-center line-clamp-1 w-full">
                     {displayName}
                   </span>
                 </>
@@ -100,7 +100,7 @@ export default function PopularAuthorsSection({
                     key={author.id}
                     type="button"
                     onClick={() => onSelectAuthor(author.nameEn, author.nameBn)}
-                    className="group rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-[#0d6efd] p-3.5 flex flex-col items-center gap-2.5 transition-all shadow-2xs"
+                    className="group rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-[#0d6efd] p-2.5 sm:p-3.5 flex flex-col items-center gap-2 sm:gap-2.5 transition-all shadow-2xs"
                   >
                     {content}
                   </button>
@@ -111,7 +111,7 @@ export default function PopularAuthorsSection({
                 <Link
                   key={author.id}
                   href={`/ebooks?author=${encodeURIComponent(author.nameEn)}&authorBn=${encodeURIComponent(author.nameBn)}`}
-                  className="group rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-[#0d6efd] p-3.5 flex flex-col items-center gap-2.5 transition-all shadow-2xs"
+                  className="group rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-[#0d6efd] p-2.5 sm:p-3.5 flex flex-col items-center gap-2 sm:gap-2.5 transition-all shadow-2xs"
                 >
                   {content}
                 </Link>

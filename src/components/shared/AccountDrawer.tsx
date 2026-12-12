@@ -6,6 +6,7 @@ import Image, { StaticImageData } from 'next/image';
 import Man_Avatar from '../../../public/images/avatar/man.png';
 import { FaRegUser } from 'react-icons/fa6';
 import {
+  IoBookmarkOutline,
   IoLocationOutline,
   IoLogInOutline,
   IoHeartOutline,
@@ -138,6 +139,13 @@ const AccountDrawer: React.FC<AccountDrawerProps> = ({ open, onClose }) => {
       name: m?.reviews || 'Reviews',
       icon: <MdOutlineReviews size={20} />,
       link: '/my-account/reviews',
+      badge: null as string | null,
+    },
+    {
+      id: 4.5,
+      name: lang === 'bn' ? 'সংরক্ষিত ই-বুক' : 'Saved E-Books',
+      icon: <IoBookmarkOutline size={20} />,
+      link: '/my-account/saved-ebooks',
       badge: null as string | null,
     },
     {
