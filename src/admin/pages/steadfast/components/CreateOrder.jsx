@@ -204,6 +204,8 @@ const CreateOrder = () => {
                 options={orderOptions}
                 setSelectedOption={handleOrderSelect}
                 className="w-full"
+                searchable
+                searchPlaceholder={t("common.searchOrders", "Search by order ID, name or phone...")}
               >
                 {selectedOrder?.label || t("steadfast.selectOrderPlaceholder", "Select an order to auto-fill")}
               </Dropdown>

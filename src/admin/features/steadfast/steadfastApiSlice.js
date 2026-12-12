@@ -1,12 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-// Steadfast Courier API Configuration
-const STEADFAST_BASE_URL = "https://portal.packzy.com/api/v1";
+// Steadfast Courier API Configuration (proxied through Next.js backend to avoid browser CORS)
+const STEADFAST_BASE_URL = "/api/backend/courier/steadfast";
 
 // Function to get credentials from localStorage or environment variables
 const getCredentials = () => {
-  const API_KEY = localStorage.getItem("steadfastApiKey") || process.env.NEXT_PUBLIC_STEADFAST_API_KEY || "ynl1e3u6p3bnxqu1lspdmz4zt1lpcxd2";
-  const SECRET_KEY = localStorage.getItem("steadfastSecretKey") || process.env.NEXT_PUBLIC_STEADFAST_SECRET_KEY || "brzlqfob09jelb5g06cblbon";
+  const ls = typeof window !== "undefined" ? window.localStorage : null;
+  const API_KEY = ls?.getItem("steadfastApiKey") || process.env.NEXT_PUBLIC_STEADFAST_API_KEY || "ynl1e3u6p3bnxqu1lspdmz4zt1lpcxd2";
+  const SECRET_KEY = ls?.getItem("steadfastSecretKey") || process.env.NEXT_PUBLIC_STEADFAST_SECRET_KEY || "brzlqfob09jelb5g06cblbon";
   return { API_KEY, SECRET_KEY };
 };
 

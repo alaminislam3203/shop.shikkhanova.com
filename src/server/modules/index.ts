@@ -30,6 +30,7 @@ import saleInvoiceRoutes from './sale-invoice/routes';
 import creditNoteRoutes from './credit-note/routes';
 import settingRoutes from './setting/routes';
 import policiesRoutes from './policies/routes';
+import courierRoutes from './courier/routes';
 
 const allRoutes: RouteDef[][] = [
   appRoutes,
@@ -62,6 +63,7 @@ const allRoutes: RouteDef[][] = [
   creditNoteRoutes,
   settingRoutes,
   policiesRoutes,
+  courierRoutes,
 ];
 
 const globalForRouter = globalThis as unknown as { __shikkhaNovaRouter?: ApiRouter };
