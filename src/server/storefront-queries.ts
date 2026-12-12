@@ -48,10 +48,20 @@ function normalizeProduct(raw: any): Product {
 
 export async function getServerBanners(companyId?: string): Promise<Banner[]> {
   try {
-    const banners = await findAllBanners(resolveCid(companyId));
+    const banners = await findAllBanners(resolveCid(companyId), 'hero');
     return toPlain(banners) as unknown as Banner[];
   } catch (err) {
     console.error('getServerBanners failed:', err);
+    return [];
+  }
+}
+
+export async function getServerOfferCards(companyId?: string): Promise<any[]> {
+  try {
+    const banners = await findAllBanners(resolveCid(companyId), 'offer_card');
+    return toPlain(banners).filter((b: any) => b.isActive !== false);
+  } catch (err) {
+    console.error('getServerOfferCards failed:', err);
     return [];
   }
 }

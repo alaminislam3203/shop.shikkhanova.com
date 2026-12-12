@@ -7,6 +7,7 @@ import { Suspense } from 'react';
 import FlashSale from './_components/Flash Sale/FlashSale';
 import TopProduct from './_components/Top Products/TopProduct';
 import TrendingProducts from './_components/TrendingProducts';
+import OfferCarousel from './_components/OfferCarousel';
 import ScrollAnimation from '../components/shared/ScrollAnimation';
 import FlashSaleBanner from '@/components/FlashSaleBanner';
 
@@ -36,6 +37,12 @@ export default function Home() {
       <ScrollAnimation delay={0.08}>
         <Suspense fallback={<Skeleton />}>
           <TrendingProducts />
+        </Suspense>
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.09}>
+        <Suspense fallback={<Skeleton height="h-64" />}>
+          <OfferCarousel />
         </Suspense>
       </ScrollAnimation>
 
