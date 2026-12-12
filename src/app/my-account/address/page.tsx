@@ -19,6 +19,7 @@ interface UserProfile {
   division?: string;
   district?: string;
   upazila?: string;
+  thana?: string;
   postcode?: string;
   dhakaArea?: string;
 }
@@ -35,6 +36,7 @@ export default function Address() {
     division: "",
     district: "",
     upazila: "",
+    thana: "",
     postcode: "",
     dhakaArea: "",
     phone: "",
@@ -54,6 +56,7 @@ export default function Address() {
         division: userData.division || "",
         district: userData.district || "",
         upazila: userData.upazila || "",
+        thana: userData.thana || "",
         postcode: userData.postcode || "",
         dhakaArea: userData.dhakaArea || "",
         phone: userData.phone || "",
@@ -94,6 +97,7 @@ export default function Address() {
         division: profile.division || "",
         district: profile.district || "",
         upazila: profile.upazila || "",
+        thana: profile.thana || "",
         postcode: profile.postcode || "",
         dhakaArea: profile.dhakaArea || "",
         phone: profile.phone || "",
@@ -222,6 +226,7 @@ export default function Address() {
               divisionValue={formData.division}
               districtValue={formData.district}
               upazilaValue={formData.upazila}
+              thanaValue={formData.thana}
               postcodeValue={formData.postcode}
               dhakaAreaValue={formData.dhakaArea}
               onDistrictChange={(districtName) =>
@@ -238,6 +243,7 @@ export default function Address() {
                   division: loc.divisionName || "",
                   district: loc.districtName || "",
                   upazila: loc.upazilaName || "",
+                  thana: loc.thanaName || "",
                   postcode: loc.postcode || "",
                   dhakaArea: loc.dhakaArea || "",
                   address: summary && !prev.address ? summary : prev.address,
@@ -287,7 +293,16 @@ export default function Address() {
                   {d?.district || "জেলা"}
                 </p>
                 <p className="text-sm font-medium text-gray-900">
-                  {profile.district || (d?.notProvided || "প্রদান করা হয়নি")}
+                  {[
+                    profile.dhakaArea,
+                    profile.thana,
+                    profile.upazila,
+                    profile.district,
+                    profile.division,
+                    profile.postcode,
+                  ]
+                    .filter(Boolean)
+                    .join(", ") || (d?.notProvided || "প্রদান করা হয়নি")}
                 </p>
               </div>
             </div>
