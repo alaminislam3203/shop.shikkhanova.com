@@ -406,6 +406,125 @@ const routes: RouteDef[] = [
       return { authors };
     },
   },
+  {
+    method: 'GET',
+    path: '/ebooks/wikisource/search',
+    handler: async (ctx) => {
+      const q = ctx.query.get('q')?.trim() || '';
+      const limit = Math.min(30, Math.max(6, Number(ctx.query.get('limit') || 18)));
+
+      if (isBlockedQuery(q)) {
+        return { total: 0, books: [], blocked: true };
+      }
+
+      const searchTerm = q || 'রবীন্দ্রনাথ ঠাকুর OR কাজী নজরুল ইসলাম OR শরৎচন্দ্র চট্টোপাধ্যায়';
+      try {
+        const res = await axios.get('https://bn.wikisource.org/w/api.php', {
+          params: {
+            action: 'query',
+            list: 'search',
+            srsearch: searchTerm,
+            srnamespace: 0,
+            srlimit: limit,
+            format: 'json',
+          },
+          headers: {
+            'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)',
+          },
+          timeout: 12000,
+        });
+
+        const list = Array.isArray(res.data?.query?.search)
+          ? res.data.query.search
+          : [];
+        const books = list
+          .filter((item: any) => !isBlockedBook({ title: item.title, description: item.snippet }))
+          .map((item: any) => ({
+            pageId: item.pageid,
+            title: String(item.title || ''),
+            snippet: String(item.snippet || '').replace(/<[^>]+>/g, ''),
+            wordcount: Number(item.wordcount || 0),
+          }));
+
+        return {
+          total: Number(res.data?.query?.searchinfo?.totalhits || books.length),
+          books,
+        };
+      } catch (err: any) {
+        console.error('Wikisource search error:', err?.message);
+        return { total: 0, books: [] };
+      }
+    },
+  },
+  {
+    method: 'GET',
+    path: '/ebooks/wikisource/page',
+    handler: async (ctx) => {
+      const title = ctx.query.get('title')?.trim();
+      if (!title) {
+        throw new HttpError(400, 'title is required');
+      }
+      if (isBlockedQuery(title)) {
+        throw new HttpError(404, 'Content not available');
+      }
+
+      try {
+        const res = await axios.get('https://bn.wikisource.org/w/api.php', {
+          params: {
+            action: 'parse',
+            page: title,
+            prop: 'text|displaytitle|links|sections',
+            redirects: 1,
+            disableeditsection: 1,
+            format: 'json',
+          },
+          headers: {
+            'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)',
+          },
+          timeout: 15000,
+        });
+
+        const parsed = res.data?.parse;
+        if (!parsed) {
+          throw new HttpError(404, 'Page not found');
+        }
+
+        let html = String(parsed.text?.['*'] || '');
+        // Strip MediaWiki edit/nav/metadata clutter for a clean blog-like reading experience
+        html = html
+          .replace(/<div[^>]*class="[^"]*(?:ws-noexport|noprint|headerContainer|subpage-header|navbox|catlinks)[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '')
+          .replace(/<table[^>]*class="[^"]*(?:ws-noexport|noprint|metadata|ambox|navbox)[^"]*"[^>]*>[\s\S]*?<\/table>/gi, '')
+          .replace(/<span[^>]*class="mw-editsection"[^>]*>[\s\S]*?<\/span>/gi, '')
+          // Rewrite internal Wikisource links to our in-site reader
+          .replace(/href="\/wiki\/([^"#]+)(#[^"]*)?"/gi, (_m, p1) => {
+            const decoded = decodeURIComponent(p1).replace(/_/g, ' ');
+            return `href="/ebooks/read?title=${encodeURIComponent(decoded)}"`;
+          });
+
+        const rawLinks = Array.isArray(parsed.links) ? parsed.links : [];
+        const basePrefix = `${parsed.title}/`;
+        const chapters = rawLinks
+          .filter(
+            (l: any) =>
+              l.ns === 0 &&
+              l.exists !== undefined &&
+              String(l['*'] || '').startsWith(basePrefix),
+          )
+          .map((l: any) => String(l['*']))
+          .slice(0, 60);
+
+        return {
+          title: String(parsed.title || title),
+          displayTitle: String(parsed.displaytitle || parsed.title || title).replace(/<[^>]+>/g, ''),
+          html,
+          chapters,
+        };
+      } catch (err: any) {
+        if (err instanceof HttpError) throw err;
+        throw new HttpError(502, err?.message || 'Failed to load Wikisource page');
+      }
+    },
+  },
 ];
 
 const POPULAR_BENGALI_AUTHORS = [

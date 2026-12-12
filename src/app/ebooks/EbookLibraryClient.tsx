@@ -272,6 +272,13 @@ export default function EbookLibraryClient({
             </div>
 
             <div className="flex flex-wrap gap-3">
+              <Link
+                href="/ebooks/read"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 text-slate-900 text-sm font-bold shadow-lg hover:bg-amber-300 transition-colors"
+              >
+                <BookOpen className="w-4 h-4" />
+                {isBn ? 'বাংলা টেক্সট পড়ুন (ব্লগ ভিউ)' : 'Read Bengali Text'}
+              </Link>
               <button
                 type="button"
                 onClick={() => setDonateOpen(true)}
@@ -427,19 +434,31 @@ export default function EbookLibraryClient({
                     : `Available books: ${total.toLocaleString()}`}
             </span>
             {(activeQuery || activeAuthor) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveQuery('');
-                  setSearchInput('');
-                  setActiveAuthor('');
-                  setActiveAuthorLabel('');
-                  setPage(1);
-                }}
-                className="text-[#C8102E] font-semibold hover:underline"
-              >
-                {isBn ? 'ফিল্টার মুছুন' : 'Clear filter'}
-              </button>
+              <div className="flex items-center gap-3">
+                {activeAuthor && (
+                  <Link
+                    href={`/ebooks/read?q=${encodeURIComponent(activeAuthorLabel)}`}
+                    className="text-xs font-bold text-[#0d6efd] hover:underline"
+                  >
+                    {isBn
+                      ? `${activeAuthorLabel}-এর বাংলা টেক্সট বই পড়ুন →`
+                      : `Read ${activeAuthorLabel} in Bengali Text →`}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveQuery('');
+                    setSearchInput('');
+                    setActiveAuthor('');
+                    setActiveAuthorLabel('');
+                    setPage(1);
+                  }}
+                  className="text-[#C8102E] font-semibold hover:underline"
+                >
+                  {isBn ? 'ফিল্টার মুছুন' : 'Clear filter'}
+                </button>
+              </div>
             )}
           </div>
 
