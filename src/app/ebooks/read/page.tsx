@@ -33,7 +33,7 @@ export async function generateMetadata({
 
 export default function WikisourceReadPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#fbf6ea]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F4F6F9]" />}>
       <WikisourceReaderClient />
     </Suspense>
   );

@@ -65,7 +65,7 @@ export default function WikisourceReaderClient() {
   const [pageError, setPageError] = useState('');
 
   const [fontSize, setFontSize] = useState(18);
-  const [theme, setTheme] = useState<'light' | 'sepia' | 'dark'>('sepia');
+  const [theme, setTheme] = useState<'light' | 'sepia' | 'dark'>('light');
   const [showChapters, setShowChapters] = useState(true);
   const [donateOpen, setDonateOpen] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -147,17 +147,17 @@ export default function WikisourceReaderClient() {
 
   const themeClasses =
     theme === 'dark'
-      ? 'bg-[#12161f] text-slate-200'
+      ? 'bg-[#061224] text-slate-200'
       : theme === 'sepia'
         ? 'bg-[#fbf6ea] text-[#2b2418]'
-        : 'bg-[#F4F6F9] text-slate-900';
+        : 'bg-[#F4F6F9] text-[#1A202C]';
 
   const cardClasses =
     theme === 'dark'
-      ? 'bg-[#1b2230] border-slate-700 text-slate-100'
+      ? 'bg-[#0A1E3C] border-[#163E7A] text-slate-100'
       : theme === 'sepia'
         ? 'bg-[#fffdf7] border-[#e8dec8] text-[#2b2418]'
-        : 'bg-white border-slate-200 text-slate-900';
+        : 'bg-white border-slate-200 text-[#1A202C]';
 
   // Sibling chapter navigation if reading a subpage (e.g. "গীতাঞ্জলি/১")
   const parentTitle = activeTitle.includes('/')
@@ -170,14 +170,14 @@ export default function WikisourceReaderClient() {
       {activeTitle && (
         <div className="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent">
           <div
-            className="h-full bg-[#0d6efd] transition-all duration-150"
+            className="h-full bg-[#C8102E] transition-all duration-150"
             style={{ width: `${progress}%` }}
           />
         </div>
       )}
 
       {/* Reader Top Bar */}
-      <div className="sticky top-0 z-30 border-b border-slate-200/70 backdrop-blur-md bg-white/90 text-slate-900">
+      <div className="sticky top-0 z-30 border-b border-slate-200 backdrop-blur-md bg-white/95 text-[#1A202C] shadow-2xs">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
@@ -275,7 +275,8 @@ export default function WikisourceReaderClient() {
           <div className="space-y-8">
             {/* Curated Classics Grid */}
             <section className={`rounded-3xl border p-6 shadow-sm ${cardClasses}`}>
-              <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 mb-4">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#0F2C59] flex items-center gap-2.5 mb-5">
+                <span className="w-1 h-6 rounded-full bg-[#C8102E] inline-block" />
                 <BookOpen className="w-6 h-6 text-[#0d6efd]" />
                 {isBn
                   ? 'বাংলা বই ও সাহিত্য পড়ুন (ব্লগ / টেক্সট রিডার)'
@@ -286,9 +287,9 @@ export default function WikisourceReaderClient() {
                   <Link
                     key={item.title}
                     href={`/ebooks/read?title=${encodeURIComponent(item.title)}`}
-                    className="rounded-2xl border border-slate-200/80 bg-white/80 hover:bg-[#0F2C59] hover:text-white p-4 transition-all group shadow-2xs"
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-[#0F2C59] hover:border-[#0F2C59] hover:text-white p-4 transition-all group shadow-2xs"
                   >
-                    <p className="text-sm font-bold text-slate-900 group-hover:text-white">
+                    <p className="text-sm font-bold text-[#0F2C59] group-hover:text-white">
                       {item.title}
                     </p>
                     <p className="text-xs text-slate-500 group-hover:text-white/80 mt-1">
@@ -301,7 +302,8 @@ export default function WikisourceReaderClient() {
 
             {/* Search Results */}
             <section className={`rounded-3xl border p-6 shadow-sm ${cardClasses}`}>
-              <h2 className="text-lg font-bold mb-4">
+              <h2 className="text-lg font-bold text-[#0F2C59] flex items-center gap-2 mb-4">
+                <span className="w-1 h-5 rounded-full bg-[#C8102E] inline-block" />
                 {activeQuery
                   ? isBn
                     ? `"${activeQuery}" এর বাংলা টেক্সট বই ও রচনা`
@@ -374,7 +376,7 @@ export default function WikisourceReaderClient() {
             {/* Article / Book Body */}
             <article className={`rounded-3xl border p-6 sm:p-10 shadow-sm ${cardClasses}`}>
               <div className="flex items-center justify-between gap-3 pb-5 mb-6 border-b border-current/10">
-                <h1 className="text-2xl sm:text-3xl font-bold leading-snug">
+                <h1 className={`text-2xl sm:text-3xl font-bold leading-snug ${theme === 'light' ? 'text-[#0F2C59]' : ''}`}>
                   {pageData.displayTitle}
                 </h1>
                 {pageData.chapters.length > 0 && (
