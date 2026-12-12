@@ -77,6 +77,9 @@ interface ProductProps {
   reviews: Review[];
   variant: VariantProps[];
   companyId?: string;
+  productType?: 'physical' | 'ebook' | 'both';
+  bookMeta?: Product['bookMeta'];
+  samplePdfUrl?: string;
 }
 
 // Helper function to map REST API product to component format
@@ -185,6 +188,9 @@ function mapProductToComponentFormat(
     reviews,
     variant,
     companyId,
+    productType: apiProduct.productType,
+    bookMeta: apiProduct.bookMeta,
+    samplePdfUrl: apiProduct.samplePdfUrl,
   };
 }
 

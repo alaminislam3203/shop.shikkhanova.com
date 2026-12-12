@@ -13,6 +13,7 @@ import {
   RiVisaLine,
 } from 'react-icons/ri';
 import { TbCurrencyTaka, TbTruckReturn } from 'react-icons/tb';
+import { FiBookOpen, FiX, FiExternalLink } from 'react-icons/fi';
 import ProductCart from './ProductCart';
 import Variant from './Variant';
 import { Review } from '../../../../types/review';
@@ -71,13 +72,30 @@ interface ProductProps {
     images: ImageProps[];
     reviews: Review[];
     variant: VariantProps[];
+    productType?: 'physical' | 'ebook' | 'both';
+    bookMeta?: {
+      isBook?: boolean;
+      author?: string;
+      authorBn?: string;
+      publisher?: string;
+      isbn?: string;
+      edition?: string;
+      pages?: number | string;
+      language?: string;
+      classLevel?: string;
+      subject?: string;
+      binding?: string;
+    };
+    samplePdfUrl?: string;
   };
   promos?: PromoCode[];
 }
 
 const ProductDetails: React.FC<ProductProps> = ({ product, promos }) => {
-  const { dict } = useLanguage();
+  const { lang, dict } = useLanguage();
   const d = dict.productDetails;
+  const isBn = lang === 'bn';
+  const [sampleOpen, setSampleOpen] = useState(false);
 
   const [price, setPrice] = useState(
     Number(product?.price ?? product?.variant[0]?.price ?? 0),
@@ -343,6 +361,159 @@ const ProductDetails: React.FC<ProductProps> = ({ product, promos }) => {
         </div>
       )}
       {/* product specific promo codes end */}
+
+      {/* Book Metadata & Look Inside Sample Preview */}
+      {(product?.bookMeta?.isBook ||
+        product?.bookMeta?.author ||
+        product?.bookMeta?.authorBn ||
+        product?.bookMeta?.publisher ||
+        product?.bookMeta?.isbn ||
+        product?.bookMeta?.classLevel ||
+        product?.samplePdfUrl) && (
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5 my-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#0F2C59] uppercase tracking-wide flex items-center gap-1.5">
+              <FiBookOpen className="text-[#C8102E]" size={14} />
+              {isBn ? 'বইয়ের বিবরণ' : 'Book Details'}
+            </span>
+            {product?.productType && product.productType !== 'physical' && (
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                {product.productType === 'ebook'
+                  ? isBn
+                    ? 'ডিজিটাল ই-বুক (PDF)'
+                    : 'Digital E-Book'
+                  : isBn
+                    ? 'প্রিন্টেড + ই-বুক'
+                    : 'Print + E-Book'}
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+            {(product.bookMeta?.authorBn || product.bookMeta?.author) && (
+              <div>
+                <span className="text-slate-500">{isBn ? 'লেখক: ' : 'Author: '}</span>
+                <span className="font-semibold text-slate-900">
+                  {isBn
+                    ? product.bookMeta.authorBn || product.bookMeta.author
+                    : product.bookMeta.author || product.bookMeta.authorBn}
+                </span>
+              </div>
+            )}
+            {product.bookMeta?.publisher && (
+              <div>
+                <span className="text-slate-500">{isBn ? 'প্রকাশনী: ' : 'Publisher: '}</span>
+                <span className="font-semibold text-slate-900">
+                  {product.bookMeta.publisher}
+                </span>
+              </div>
+            )}
+            {product.bookMeta?.classLevel && (
+              <div>
+                <span className="text-slate-500">{isBn ? 'শ্রেণি: ' : 'Class: '}</span>
+                <span className="font-semibold text-slate-900">
+                  {product.bookMeta.classLevel}
+                </span>
+              </div>
+            )}
+            {product.bookMeta?.subject && (
+              <div>
+                <span className="text-slate-500">{isBn ? 'বিষয়: ' : 'Subject: '}</span>
+                <span className="font-semibold text-slate-900">
+                  {product.bookMeta.subject}
+                </span>
+              </div>
+            )}
+            {product.bookMeta?.edition && (
+              <div>
+                <span className="text-slate-500">{isBn ? 'সংস্করণ: ' : 'Edition: '}</span>
+                <span className="font-semibold text-slate-900">
+                  {product.bookMeta.edition}
+                </span>
+              </div>
+            )}
+            {product.bookMeta?.pages && (
+              <div>
+                <span className="text-slate-500">{isBn ? 'পৃষ্ঠা: ' : 'Pages: '}</span>
+                <span className="font-semibold text-slate-900">
+                  {product.bookMeta.pages}
+                </span>
+              </div>
+            )}
+            {product.bookMeta?.binding && (
+              <div>
+                <span className="text-slate-500">{isBn ? 'বাঁধাই: ' : 'Binding: '}</span>
+                <span className="font-semibold text-slate-900">
+                  {product.bookMeta.binding}
+                </span>
+              </div>
+            )}
+            {product.bookMeta?.isbn && (
+              <div>
+                <span className="text-slate-500">ISBN: </span>
+                <span className="font-mono font-semibold text-slate-900">
+                  {product.bookMeta.isbn}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {product?.samplePdfUrl && (
+            <button
+              type="button"
+              onClick={() => setSampleOpen(true)}
+              className="w-full mt-1 inline-flex items-center justify-center gap-2 rounded-lg border border-[#0F2C59] bg-white hover:bg-[#0F2C59] text-[#0F2C59] hover:text-white py-2 px-3 text-xs font-bold transition-colors cursor-pointer"
+            >
+              <FiBookOpen size={14} />
+              <span>{isBn ? 'একটু পড়ে দেখুন (Sample PDF)' : 'Look Inside (Read Sample)'}</span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {sampleOpen && product?.samplePdfUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSampleOpen(false)}
+        >
+          <div
+            className="bg-white rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+              <div className="flex items-center gap-2">
+                <FiBookOpen className="text-[#C8102E]" size={18} />
+                <span className="text-sm font-bold text-[#0A1E3C] truncate">
+                  {product.title} — {isBn ? 'নমুনা অংশ' : 'Sample Preview'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={product.samplePdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F2C59] hover:text-[#C8102E] px-2.5 py-1 rounded-lg border border-slate-200 bg-white"
+                >
+                  <FiExternalLink size={13} />
+                  <span>{isBn ? 'নতুন ট্যাবে খুলুন' : 'Open PDF'}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSampleOpen(false)}
+                  className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 cursor-pointer"
+                >
+                  <FiX size={18} />
+                </button>
+              </div>
+            </div>
+            <iframe
+              src={product.samplePdfUrl}
+              title={`${product.title} sample preview`}
+              className="w-full flex-1 border-0"
+            />
+          </div>
+        </div>
+      )}
 
       {/* cart & buy now button start */}
       <div>

@@ -26,6 +26,7 @@ import {
   ProductPricingSection,
   ProductAttributeGroupSection,
   ProductVariantCombinationSection,
+  ProductBookSection,
   ProductFormActions,
 } from '@/admin/pages/products/components/sections';
 
@@ -134,6 +135,10 @@ function CreateProductPage() {
   const [isAddingVariant, setIsAddingVariant] = useState(false);
   const [newVariantName, setNewVariantName] = useState('');
   const [newVariantColor, setNewVariantColor] = useState('#6366f1');
+  const [bookMeta, setBookMeta] = useState({ isBook: false });
+  const [productType, setProductType] = useState('physical');
+  const [samplePdfUrl, setSamplePdfUrl] = useState('');
+  const [ebookUrl, setEbookUrl] = useState('');
   const handlePaste = useCallback(e => {
     const items = e.clipboardData?.items;
     for (let item of items) {
@@ -396,6 +401,10 @@ function CreateProductPage() {
           breadth: data.breadth ? parseFloat(data.breadth) : undefined,
           width: data.width ? parseFloat(data.width) : undefined,
           unit: 'Piece',
+          productType,
+          bookMeta: bookMeta?.isBook || productType !== 'physical' ? bookMeta : undefined,
+          samplePdfUrl: samplePdfUrl.trim() || undefined,
+          ebookUrl: ebookUrl.trim() || undefined,
         };
 
         // Create product
@@ -438,6 +447,10 @@ function CreateProductPage() {
       variants,
       attributeGroups,
       variantCombinations,
+      bookMeta,
+      productType,
+      samplePdfUrl,
+      ebookUrl,
       uploadImage,
       createProduct,
       user,
@@ -484,6 +497,16 @@ function CreateProductPage() {
               categoryOptions={categoryOptions}
               categoryOption={categoryOption}
               setCategoryOption={setCategoryOption}
+            />
+            <ProductBookSection
+              bookMeta={bookMeta}
+              setBookMeta={setBookMeta}
+              productType={productType}
+              setProductType={setProductType}
+              samplePdfUrl={samplePdfUrl}
+              setSamplePdfUrl={setSamplePdfUrl}
+              ebookUrl={ebookUrl}
+              setEbookUrl={setEbookUrl}
             />
 
             <ProductDescriptionSection
