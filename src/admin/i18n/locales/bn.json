@@ -4,6 +4,9 @@
     "description": "বিবরণ",
     "order": "ক্রম",
     "export": "এক্সপোর্ট",
+    "searchPlaceholder": "খুঁজুন...",
+    "noResultsFound": "কোনো ফলাফল পাওয়া যায়নি",
+    "searchOrders": "অর্ডার আইডি, নাম বা ফোন দিয়ে খুঁজুন...",
     "inactive": "নিষ্ক্রিয়",
     "updatePassword": "পাসওয়ার্ড আপডেট করুন",
     "all": "সব",
@@ -731,6 +734,9 @@
     "startDate": "শুরুর তারিখ",
     "endDate": "শেষ তারিখ",
     "export": "এক্সপোর্ট",
+    "searchPlaceholder": "খুঁজুন...",
+    "noResultsFound": "কোনো ফলাফল পাওয়া যায়নি",
+    "searchOrders": "অর্ডার আইডি, নাম বা ফোন দিয়ে খুঁজুন...",
     "exportSuccess": "অর্ডার সফলভাবে এক্সপোর্ট করা হয়েছে",
     "noOrdersToExport": "এক্সপোর্ট করার জন্য কোন অর্ডার নেই",
     "noSearchResults": "কোন অর্ডার পাওয়া যায়নি",
@@ -791,6 +797,9 @@
     "title": "রিফান্ড ও বাতিল অর্ডার",
     "subtitle": "বাতিল অর্ডার পরিচালনা এবং রিফান্ড প্রক্রিয়া করুন",
     "export": "এক্সপোর্ট",
+    "searchPlaceholder": "খুঁজুন...",
+    "noResultsFound": "কোনো ফলাফল পাওয়া যায়নি",
+    "searchOrders": "অর্ডার আইডি, নাম বা ফোন দিয়ে খুঁজুন...",
     "exportOptions": "এক্সপোর্ট অপশন",
     "exportCurrentView": "বর্তমান ভিউ এক্সপোর্ট",
     "exportAllRecords": "সমস্ত রেকর্ড এক্সপোর্ট",
@@ -2626,6 +2635,8 @@
     "locations": "লোকেশন",
     "priceCalculator": "মূল্য ক্যালকুলেটর",
     "createNewOrder": "নতুন পাঠাও অর্ডার তৈরি",
+    "storeAndOrderInfo": "স্টোর ও অর্ডারের তথ্য",
+    "parcelDetails": "পার্সেলের বিবরণ",
     "selectProcessingOrder": "প্রসেসিং অর্ডার নির্বাচন করুন (অটো-ফিল)",
     "loadingProcessingOrders": "প্রসেসিং অর্ডার লোড হচ্ছে...",
     "noProcessingOrders": "কোন প্রসেসিং অর্ডার পাওয়া যায়নি। নিচে ম্যানুয়ালি অর্ডার তৈরি করুন।",
@@ -3385,5 +3396,8 @@
     "activeDomains": "সক্রিয় ডোমেইন",
     "brandedLogo": "ব্র্যান্ডেড (লোগো)",
     "fullyStyled": "সম্পূর্ণ স্টাইলড"
+  },
+  "courier": {
+    "selectDeliveryLocation": "ডেলিভারি লোকেশন নির্বাচন করুন (বাংলাদেশ GeoJSON)"
   }
 }

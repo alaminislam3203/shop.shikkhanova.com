@@ -1,6 +1,9 @@
 {
   "common": {
     "export": "Export",
+    "searchPlaceholder": "Search...",
+    "noResultsFound": "No results found",
+    "searchOrders": "Search by order ID, name or phone...",
     "inactive": "Inactive",
     "updatePassword": "Update Password",
     "all": "All",
@@ -551,6 +554,9 @@
     "deletePermanentlyAction": "Delete Permanently",
     "deleteAction": "Delete",
     "export": "Export",
+    "searchPlaceholder": "Search...",
+    "noResultsFound": "No results found",
+    "searchOrders": "Search by order ID, name or phone...",
     "periodWeekly": "Weekly",
     "periodMonthly": "Monthly",
     "periodYearly": "Yearly",
@@ -731,6 +737,9 @@
     "startDate": "Start Date",
     "endDate": "End Date",
     "export": "Export",
+    "searchPlaceholder": "Search...",
+    "noResultsFound": "No results found",
+    "searchOrders": "Search by order ID, name or phone...",
     "exportSuccess": "Orders exported successfully",
     "noOrdersToExport": "No orders to export",
     "noSearchResults": "No orders found",
@@ -791,6 +800,9 @@
     "title": "Refunds & Cancelled Orders",
     "subtitle": "Manage cancelled orders and process refunds",
     "export": "Export",
+    "searchPlaceholder": "Search...",
+    "noResultsFound": "No results found",
+    "searchOrders": "Search by order ID, name or phone...",
     "exportOptions": "Export Options",
     "exportCurrentView": "Export Current View",
     "exportAllRecords": "Export All Records",
@@ -2624,6 +2636,8 @@
     "locations": "Locations",
     "priceCalculator": "Price Calculator",
     "createNewOrder": "Create New Pathao Order",
+    "storeAndOrderInfo": "Store & Order Information",
+    "parcelDetails": "Parcel Details",
     "selectProcessingOrder": "Select Processing Order (Auto-fill)",
     "loadingProcessingOrders": "Loading processing orders...",
     "noProcessingOrders": "No processing orders found. Create order manually below.",
@@ -3383,5 +3397,8 @@
     "activeDomains": "Active Domains",
     "brandedLogo": "Branded (Logo)",
     "fullyStyled": "Fully Styled"
+  },
+  "courier": {
+    "selectDeliveryLocation": "Select Delivery Location (Bangladesh GeoJSON)"
   }
 }
