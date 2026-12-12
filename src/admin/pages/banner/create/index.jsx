@@ -43,8 +43,10 @@ function CreateBannerPage() {
             t('banners.validation.urlOrEmpty'),
             function (value) {
               if (!value || value.trim() === '') return true;
+              const trimmed = value.trim();
+              if (trimmed.startsWith('/')) return true;
               try {
-                new URL(value);
+                new URL(trimmed);
                 return true;
               } catch {
                 return false;
@@ -63,8 +65,10 @@ function CreateBannerPage() {
             t('banners.validation.urlOrEmpty'),
             function (value) {
               if (!value || value.trim() === '') return true;
+              const trimmed = value.trim();
+              if (trimmed.startsWith('/')) return true;
               try {
-                new URL(value);
+                new URL(trimmed);
                 return true;
               } catch {
                 return false;
