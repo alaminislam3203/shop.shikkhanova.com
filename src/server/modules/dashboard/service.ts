@@ -678,6 +678,10 @@ export async function getStatistics(companyId: string) {
     (o) => o.isPaid || o.status === 'paid' || o.status === 'delivered',
   );
 
+  const activeOrders = orders.filter(
+    (o) => !['cancelled', 'refunded'].includes((o.status || '').toLowerCase()),
+  );
+
   const chartData: Array<{
     name: string;
     earning: number;
@@ -693,17 +697,22 @@ export async function getStatistics(companyId: string) {
     const nextDate = new Date(date);
     nextDate.setDate(nextDate.getDate() + 1);
 
-    const dayOrders = paidOrders.filter((o) => {
+    const dayPaidOrders = paidOrders.filter((o) => {
+      const orderDate = new Date(o.createdAt);
+      return orderDate >= date && orderDate < nextDate;
+    });
+    const dayActiveOrders = activeOrders.filter((o) => {
       const orderDate = new Date(o.createdAt);
       return orderDate >= date && orderDate < nextDate;
     });
 
-    const earning = dayOrders.reduce(
+    const earningSource = dayPaidOrders.length > 0 ? dayPaidOrders : dayActiveOrders;
+    const earning = earningSource.reduce(
       (sum, o) => sum + Number(o.totalAmount || 0),
       0,
     );
-    const sells = dayOrders.length;
-    const visit = dayOrders.length;
+    const sells = dayActiveOrders.length;
+    const visit = dayActiveOrders.length;
 
     chartData.push({
       name: dayNames[date.getDay()],
@@ -713,44 +722,83 @@ export async function getStatistics(companyId: string) {
     });
   }
 
-  const districtCounts = new Map<string, number>();
   const bdRegions = [
-    { name: 'Dhaka', flag: '🇧🇩' },
-    { name: 'Chattogram', flag: '🇧🇩' },
-    { name: 'Rajshahi', flag: '🇧🇩' },
-    { name: 'Khulna', flag: '🇧🇩' },
-    { name: 'Sylhet', flag: '🇧🇩' },
-    { name: 'Rangpur', flag: '🇧🇩' },
-    { name: 'Barishal', flag: '🇧🇩' },
-    { name: 'Mymensingh', flag: '🇧🇩' },
+    { name: 'Dhaka', nameBn: 'ঢাকা', flag: '🇧🇩', lat: 23.8103, lng: 90.4125, aliases: ['dhaka', 'ঢাকা', 'gazipur', 'narayanganj', 'savar', 'mirpur', 'uttara', 'dhanmondi'] },
+    { name: 'Chattogram', nameBn: 'চট্টগ্রাম', flag: '🇧🇩', lat: 22.3569, lng: 91.7832, aliases: ['chattogram', 'chittagong', 'চট্টগ্রাম', 'cox', 'cumilla', 'comilla'] },
+    { name: 'Rajshahi', nameBn: 'রাজশাহী', flag: '🇧🇩', lat: 24.3745, lng: 88.6042, aliases: ['rajshahi', 'রাজশাহী', 'bogra', 'bogura', 'pabna', 'natore'] },
+    { name: 'Khulna', nameBn: 'খুলনা', flag: '🇧🇩', lat: 22.8456, lng: 89.5403, aliases: ['khulna', 'খুলনা', 'jashore', 'jessore', 'kushtia', 'satkhira'] },
+    { name: 'Sylhet', nameBn: 'সিলেট', flag: '🇧🇩', lat: 24.8949, lng: 91.8687, aliases: ['sylhet', 'সিলেট', 'moulvibazar', 'habiganj', 'sunamganj'] },
+    { name: 'Rangpur', nameBn: 'রংপুর', flag: '🇧🇩', lat: 25.7439, lng: 89.2752, aliases: ['rangpur', 'রংপুর', 'dinajpur', 'nilphamari', 'saidpur', 'kurigram'] },
+    { name: 'Barishal', nameBn: 'বরিশাল', flag: '🇧🇩', lat: 22.701, lng: 90.3535, aliases: ['barishal', 'barisal', 'বরিশাল', 'bhola', 'patuakhali'] },
+    { name: 'Mymensingh', nameBn: 'ময়মনসিংহ', flag: '🇧🇩', lat: 24.7471, lng: 90.4203, aliases: ['mymensingh', 'ময়মনসিংহ', 'ময়মনসিংহ', 'jamalpur', 'netrokona', 'sherpur'] },
   ];
 
-  allOrders.forEach((order) => {
-    const addr = `${order.customerAddress || ''} ${order.customer?.district || ''}`.toLowerCase();
-    const matched = bdRegions.find((r) => addr.includes(r.name.toLowerCase()));
-    const key = matched
+  const regionStatsMap = new Map<
+    string,
+    {
+      id: number;
+      city: string;
+      cityBn: string;
+      latitude: number;
+      longitude: number;
+      totalOrders: number;
+      deliveredOrders: number;
+      pendingOrders: number;
+      totalRevenue: number;
+    }
+  >();
+
+  bdRegions.forEach((r, idx) => {
+    regionStatsMap.set(r.name, {
+      id: idx + 1,
+      city: r.name,
+      cityBn: r.nameBn,
+      latitude: r.lat,
+      longitude: r.lng,
+      totalOrders: 0,
+      deliveredOrders: 0,
+      pendingOrders: 0,
+      totalRevenue: 0,
+    });
+  });
+
+  orders.forEach((order) => {
+    const addr = `${order.customerAddress || ''} ${order.shippingAddress || ''} ${order.customer?.division || ''} ${order.customer?.district || ''}`.toLowerCase();
+    const matched = bdRegions.find((r) =>
+      r.aliases.some((alias) => addr.includes(alias)),
+    );
+    const regionKey = matched
       ? matched.name
       : order.deliveryType === 'INSIDEDHAKA'
         ? 'Dhaka'
-        : 'Outside Dhaka';
-    districtCounts.set(key, (districtCounts.get(key) || 0) + 1);
+        : 'Chattogram';
+    const entry = regionStatsMap.get(regionKey);
+    if (entry) {
+      entry.totalOrders += 1;
+      const st = (order.status || '').toLowerCase();
+      if (st === 'delivered' || st === 'paid' || order.isPaid) {
+        entry.deliveredOrders += 1;
+      } else if (st !== 'cancelled' && st !== 'refunded') {
+        entry.pendingOrders += 1;
+      }
+      if (st !== 'cancelled' && st !== 'refunded') {
+        entry.totalRevenue += Number(order.totalAmount || 0);
+      }
+    }
   });
 
-  const countryStats =
-    districtCounts.size > 0
-      ? Array.from(districtCounts.entries())
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 7)
-          .map(([region, count]) => ({
-            country: region,
-            users: String(count),
-            flag: '🇧🇩',
-          }))
-      : bdRegions.slice(0, 6).map((r) => ({
-          country: r.name,
-          users: '0',
-          flag: r.flag,
-        }));
+  const cityCoverage = Array.from(regionStatsMap.values())
+    .sort((a, b) => b.totalOrders - a.totalOrders || b.totalRevenue - a.totalRevenue)
+    .map((c) => ({
+      ...c,
+      totalRevenue: Math.round(c.totalRevenue),
+    }));
+
+  const countryStats = cityCoverage.slice(0, 7).map((c) => ({
+    country: c.city,
+    users: String(c.totalOrders),
+    flag: '🇧🇩',
+  }));
 
   const customerTotals = new Map<
     string,
@@ -765,7 +813,7 @@ export async function getStatistics(companyId: string) {
     }
   >();
 
-  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : allOrders;
+  const sourceOrdersForClients = paidOrders.length > 0 ? paidOrders : orders;
   sourceOrdersForClients.forEach((order) => {
     const key = order.customer?.id
       ? `customer_${order.customer.id}`
@@ -819,6 +867,7 @@ export async function getStatistics(companyId: string) {
   return {
     chartData,
     countryStats,
+    cityCoverage,
     paymentData,
   };
 }

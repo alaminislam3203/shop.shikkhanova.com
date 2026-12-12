@@ -13,10 +13,10 @@ import TopCustomersTable from "./components/TopCustomersTable";
 export default function StatisticsPage() {
   const { t } = useTranslation();
   const authUser = useSelector((s) => s?.auth?.user);
-  const { data: statsData } = useGetStatisticsQuery(
-    { companyId: authUser?.companyId },
-    { skip: !authUser?.companyId }
-  );
+  const effectiveCompanyId = authUser?.companyId || "COMP-000001";
+  const { data: statsData, isLoading } = useGetStatisticsQuery({
+    companyId: effectiveCompanyId,
+  });
 
   // Map day names from API to translated names
   const dayNameMap = {
@@ -120,9 +120,10 @@ export default function StatisticsPage() {
 
         {/* Live Statistics Map Component */}
         <LiveStatisticsMap
+          cityCoverage={statsData?.cityCoverage}
           countryStats={countryStats}
           totalLiveUsers={totalLiveUsers}
-          connections={connections}
+          isLoading={isLoading}
         />
       </div>
 
