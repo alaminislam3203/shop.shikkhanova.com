@@ -8,6 +8,7 @@ import FlashSale from './_components/Flash Sale/FlashSale';
 import TopProduct from './_components/Top Products/TopProduct';
 import TrendingProducts from './_components/TrendingProducts';
 import OfferCarousel from './_components/OfferCarousel';
+import EbookLibrarySection from './_components/EbookLibrarySection';
 import ScrollAnimation from '../components/shared/ScrollAnimation';
 import FlashSaleBanner from '@/components/FlashSaleBanner';
 
@@ -44,6 +45,10 @@ export default function Home() {
         <Suspense fallback={<Skeleton height="h-64" />}>
           <OfferCarousel />
         </Suspense>
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.095}>
+        <EbookLibrarySection />
       </ScrollAnimation>
 
       <ScrollAnimation delay={0.1}>

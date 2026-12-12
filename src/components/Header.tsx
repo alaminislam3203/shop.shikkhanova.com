@@ -142,6 +142,7 @@ const HeaderContent = () => {
 
   const navItems = [
     { href: "/products", label: dict.nav.products },
+    { href: "/ebooks", label: lang === "bn" ? "ফ্রি ই-বুক" : "Free E-Books" },
     { href: "/flashSell", label: dict.nav.flashSale },
     { href: "/contact-us", label: dict.nav.contactUs },
     { href: "/order-tracking", label: dict.nav.orderTracking },

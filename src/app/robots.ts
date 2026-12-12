@@ -12,6 +12,8 @@ export default function robots(): MetadataRoute.Robots {
           '/',
           '/products',
           '/products/',
+          '/ebooks',
+          '/ebooks/',
           '/offer',
           '/flashSell/all',
           '/categories',
