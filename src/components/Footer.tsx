@@ -23,7 +23,7 @@ import { MdOutlineEmail } from "react-icons/md";
 
 const Footer = () => {
   const { userSession } = useAuth();
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const f = dict?.footer;
 
   const [companyInfo, setCompanyInfo] = useState<SystemUser | null>(null);
