@@ -59,6 +59,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'i.ibb.co' },
       { protocol: 'https', hostname: 'covers.openlibrary.org' },
       { protocol: 'https', hostname: 'archive.org' },
+      { protocol: 'https', hostname: 'upload.wikimedia.org' },
       {
         protocol: 'https',
         hostname: 'g8izugtr3lsr8cfx.public.blob.vercel-storage.com',

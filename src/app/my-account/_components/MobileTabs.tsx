@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { cn } from "../../../utils/cn";
 import { useAuth } from "../../../context/AuthContext";
 import { MdLogout, MdOutlineFeed, MdOutlineLocationOn, MdOutlineReviews } from "react-icons/md";
-import { IoHeartOutline, IoSettingsOutline } from "react-icons/io5";
+import { IoBookmarkOutline, IoHeartOutline, IoSettingsOutline } from "react-icons/io5";
 import { RiHome5Line } from "react-icons/ri";
 import { Button, Modal } from "antd";
 import { useLanguage } from "@/context/LanguageContext";
@@ -16,7 +16,8 @@ const MobileTabs = () => {
   const { logout } = useAuth();
   const router = useRouter();
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
+  const isBn = lang === "bn";
   const m = dict.menu;
   const mt = dict.mobileTabs;
 
@@ -50,6 +51,13 @@ const MobileTabs = () => {
       name: m?.reviews || "Reviews",
       icon: <MdOutlineReviews size={20} />,
       link: "reviews",
+      badge: null as string | null,
+    },
+    {
+      id: 5.5,
+      name: isBn ? "সংরক্ষিত ই-বুক" : "Saved E-Books",
+      icon: <IoBookmarkOutline size={20} />,
+      link: "saved-ebooks",
       badge: null as string | null,
     },
     {

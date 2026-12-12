@@ -8,12 +8,13 @@ import {
   MdOutlineReviews,
 } from "react-icons/md";
 import { RiHome5Line } from "react-icons/ri";
-import { IoHeartOutline, IoSettingsOutline } from "react-icons/io5";
+import { IoBookmarkOutline, IoHeartOutline, IoSettingsOutline } from "react-icons/io5";
 import { useLanguage } from "@/context/LanguageContext";
 
 const Menu = () => {
   const path = usePathname().split("/").pop();
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
+  const isBn = lang === "bn";
   const m = dict.menu;
 
   const menuItems = [
@@ -50,6 +51,13 @@ const Menu = () => {
       name: m?.reviews || "Reviews",
       icon: <MdOutlineReviews size={20} />,
       link: "reviews",
+      badge: null as string | null,
+    },
+    {
+      id: 5.5,
+      name: isBn ? "সংরক্ষিত ই-বুক" : "Saved E-Books",
+      icon: <IoBookmarkOutline size={20} />,
+      link: "saved-ebooks",
       badge: null as string | null,
     },
     {

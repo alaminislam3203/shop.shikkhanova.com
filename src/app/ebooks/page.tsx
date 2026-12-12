@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { SHOP_SITE_NAME, SHOP_SITE_URL } from '@/lib/seoConfig';
 import { getServerProducts } from '@/server/storefront-queries';
@@ -28,5 +29,9 @@ export default async function EbooksPage() {
     (p) => p.productType === 'ebook' || p.productType === 'both',
   );
 
-  return <EbookLibraryClient storeEbooks={storeEbooks} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F4F6F9]" />}>
+      <EbookLibraryClient storeEbooks={storeEbooks} />
+    </Suspense>
+  );
 }

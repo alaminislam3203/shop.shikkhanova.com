@@ -9,6 +9,8 @@ import TopProduct from './_components/Top Products/TopProduct';
 import TrendingProducts from './_components/TrendingProducts';
 import OfferCarousel from './_components/OfferCarousel';
 import EbookLibrarySection from './_components/EbookLibrarySection';
+import PopularCategoriesSection from '@/components/PopularCategoriesSection';
+import PopularAuthorsSection from '@/components/PopularAuthorsSection';
 import ScrollAnimation from '../components/shared/ScrollAnimation';
 import FlashSaleBanner from '@/components/FlashSaleBanner';
 
@@ -49,6 +51,14 @@ export default function Home() {
 
       <ScrollAnimation delay={0.095}>
         <EbookLibrarySection />
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.097}>
+        <PopularCategoriesSection />
+      </ScrollAnimation>
+
+      <ScrollAnimation delay={0.099}>
+        <PopularAuthorsSection />
       </ScrollAnimation>
 
       <ScrollAnimation delay={0.1}>

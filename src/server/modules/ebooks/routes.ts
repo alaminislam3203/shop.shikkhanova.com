@@ -121,20 +121,23 @@ const routes: RouteDef[] = [
     path: '/ebooks/openlibrary/search',
     handler: async (ctx) => {
       const q = ctx.query.get('q')?.trim() || '';
+      const author = ctx.query.get('author')?.trim() || '';
       const subject = ctx.query.get('subject')?.trim() || 'bengali';
       const sort = ctx.query.get('sort')?.trim() || '';
       const page = Math.max(1, Number(ctx.query.get('page') || 1));
       const limit = Math.min(40, Math.max(6, Number(ctx.query.get('limit') || 24)));
       const offset = (page - 1) * limit;
 
-      if (isBlockedQuery(q) || isBlockedQuery(subject)) {
+      if (isBlockedQuery(q) || isBlockedQuery(author) || isBlockedQuery(subject)) {
         return { total: 0, page, limit, books: [], blocked: true };
       }
 
       try {
-        if (q || subject.toLowerCase() === 'bengali') {
-          const searchQuery = q || 'language:ben';
-          const isTop = sort === 'top' || (!q && subject.toLowerCase() === 'bengali');
+        if (q || author || subject.toLowerCase() === 'bengali') {
+          const searchQuery = author
+            ? `author:"${author}"`
+            : q || 'language:ben';
+          const isTop = sort === 'top' || (!q && !author && subject.toLowerCase() === 'bengali');
           const res = await axios.get(`${OPEN_LIBRARY_BASE}/search.json`, {
             params: {
               q: searchQuery,
@@ -366,6 +369,65 @@ const routes: RouteDef[] = [
       };
     },
   },
+  {
+    method: 'GET',
+    path: '/ebooks/authors',
+    handler: async () => {
+      if (cachedPopularAuthors && Date.now() - cachedAuthorsAt < 6 * 60 * 60 * 1000) {
+        return { authors: cachedPopularAuthors };
+      }
+
+      const authors = await Promise.all(
+        POPULAR_BENGALI_AUTHORS.map(async (item) => {
+          let imageUrl = '';
+          try {
+            const res = await axios.get(
+              `https://bn.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wikiBn)}`,
+              {
+                headers: { 'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)' },
+                timeout: 6000,
+              },
+            );
+            imageUrl = res.data?.thumbnail?.source || '';
+          } catch {
+            imageUrl = '';
+          }
+          return {
+            id: item.id,
+            nameBn: item.nameBn,
+            nameEn: item.nameEn,
+            imageUrl,
+          };
+        }),
+      );
+
+      cachedPopularAuthors = authors;
+      cachedAuthorsAt = Date.now();
+      return { authors };
+    },
+  },
 ];
+
+const POPULAR_BENGALI_AUTHORS = [
+  { id: 'rabindranath', nameBn: 'রবীন্দ্রনাথ ঠাকুর', nameEn: 'Rabindranath Tagore', wikiBn: 'রবীন্দ্রনাথ_ঠাকুর' },
+  { id: 'nazrul', nameBn: 'কাজী নজরুল ইসলাম', nameEn: 'Kazi Nazrul Islam', wikiBn: 'কাজী_নজরুল_ইসলাম' },
+  { id: 'humayun-ahmed', nameBn: 'হুমায়ূন আহমেদ', nameEn: 'Humayun Ahmed', wikiBn: 'হুমায়ূন_আহমেদ' },
+  { id: 'satyajit-ray', nameBn: 'সত্যজিৎ রায়', nameEn: 'Satyajit Ray', wikiBn: 'সত্যজিৎ_রায়' },
+  { id: 'manik', nameBn: 'মানিক বন্দ্যোপাধ্যায়', nameEn: 'Manik Bandopadhyay', wikiBn: 'মানিক_বন্দ্যোপাধ্যায়' },
+  { id: 'bibhutibhushan', nameBn: 'বিভূতিভূষণ বন্দ্যোপাধ্যায়', nameEn: 'Bibhutibhushan Bandyopadhyay', wikiBn: 'বিভূতিভূষণ_বন্দ্যোপাধ্যায়' },
+  { id: 'zahir-raihan', nameBn: 'জহির রায়হান', nameEn: 'Zahir Raihan', wikiBn: 'জহির_রায়হান' },
+  { id: 'ahmed-sofa', nameBn: 'আহমদ ছফা', nameEn: 'Ahmed Sofa', wikiBn: 'আহমদ_ছফা' },
+  { id: 'mujtaba-ali', nameBn: 'সৈয়দ মুজতবা আলী', nameEn: 'Syed Mujtaba Ali', wikiBn: 'সৈয়দ_মুজতবা_আলী' },
+  { id: 'shamsul-haq', nameBn: 'সৈয়দ শামসুল হক', nameEn: 'Syed Shamsul Haq', wikiBn: 'সৈয়দ_শামসুল_হক' },
+  { id: 'humayun-azad', nameBn: 'হুমায়ূন আজাদ', nameEn: 'Humayun Azad', wikiBn: 'হুমায়ূন_আজাদ' },
+  { id: 'samaresh', nameBn: 'সমরেশ মজুমদার', nameEn: 'Samaresh Majumdar', wikiBn: 'সমরেশ_মজুমদার' },
+  { id: 'sunil', nameBn: 'সুনীল গঙ্গোপাধ্যায়', nameEn: 'Sunil Gangopadhyay', wikiBn: 'সুনীল_গঙ্গোপাধ্যায়' },
+  { id: 'imdadul-haq', nameBn: 'ইমদাদুল হক মিলন', nameEn: 'Imdadul Haq Milan', wikiBn: 'ইমদাদুল_হক_মিলন' },
+  { id: 'zafar-iqbal', nameBn: 'মুহম্মদ জাফর ইকবাল', nameEn: 'Muhammed Zafar Iqbal', wikiBn: 'মুহম্মদ_জাফর_ইকবাল' },
+  { id: 'shirshendu', nameBn: 'শীর্ষেন্দু মুখোপাধ্যায়', nameEn: 'Shirshendu Mukhopadhyay', wikiBn: 'শীর্ষেন্দু_মুখোপাধ্যায়' },
+];
+
+let cachedPopularAuthors: Array<{ id: string; nameBn: string; nameEn: string; imageUrl: string }> | null = null;
+let cachedAuthorsAt = 0;
 
 export default routes;

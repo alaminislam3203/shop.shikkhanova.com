@@ -2,6 +2,9 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import PopularCategoriesSection from '@/components/PopularCategoriesSection';
+import PopularAuthorsSection from '@/components/PopularAuthorsSection';
 import {
   BookOpen,
   Search,
@@ -65,10 +68,13 @@ export default function EbookLibraryClient({
 }) {
   const { lang } = useLanguage();
   const isBn = lang === 'bn';
+  const searchParams = useSearchParams();
 
   const [subject, setSubject] = useState('bengali');
   const [searchInput, setSearchInput] = useState('');
   const [activeQuery, setActiveQuery] = useState('');
+  const [activeAuthor, setActiveAuthor] = useState('');
+  const [activeAuthorLabel, setActiveAuthorLabel] = useState('');
   const [page, setPage] = useState(1);
   const [books, setBooks] = useState<OpenLibraryBook[]>([]);
   const [total, setTotal] = useState(0);
@@ -118,6 +124,29 @@ export default function EbookLibraryClient({
   const [reqAuthor, setReqAuthor] = useState('');
   const [reqSubmitting, setReqSubmitting] = useState(false);
 
+  useEffect(() => {
+    const qParam = searchParams.get('q')?.trim() || '';
+    const authorParam = searchParams.get('author')?.trim() || '';
+    const authorBnParam = searchParams.get('authorBn')?.trim() || '';
+    if (authorParam) {
+      setActiveAuthor(authorParam);
+      setActiveAuthorLabel(authorBnParam || authorParam);
+      setActiveQuery('');
+      setSearchInput('');
+      setShowSavedOnly(false);
+      setPage(1);
+      scrollToResults();
+    } else if (qParam) {
+      setActiveQuery(qParam);
+      setSearchInput(qParam);
+      setActiveAuthor('');
+      setActiveAuthorLabel('');
+      setShowSavedOnly(false);
+      setPage(1);
+      scrollToResults();
+    }
+  }, [searchParams]);
+
   const fetchBooks = useCallback(async () => {
     setLoading(true);
     try {
@@ -125,7 +154,9 @@ export default function EbookLibraryClient({
         page: String(page),
         limit: '24',
       });
-      if (activeQuery) {
+      if (activeAuthor) {
+        params.set('author', activeAuthor);
+      } else if (activeQuery) {
         params.set('q', activeQuery);
       } else {
         params.set('subject', subject);
@@ -139,7 +170,7 @@ export default function EbookLibraryClient({
     } finally {
       setLoading(false);
     }
-  }, [subject, activeQuery, page]);
+  }, [subject, activeQuery, activeAuthor, page]);
 
   useEffect(() => {
     fetchBooks();
@@ -149,7 +180,29 @@ export default function EbookLibraryClient({
     e.preventDefault();
     setPage(1);
     setShowSavedOnly(false);
+    setActiveAuthor('');
+    setActiveAuthorLabel('');
     setActiveQuery(searchInput.trim());
+    scrollToResults();
+  };
+
+  const handleSelectAuthor = (nameEn: string, nameBn: string) => {
+    setPage(1);
+    setShowSavedOnly(false);
+    setActiveQuery('');
+    setSearchInput('');
+    setActiveAuthor(nameEn);
+    setActiveAuthorLabel(isBn ? nameBn : nameEn);
+    scrollToResults();
+  };
+
+  const handleSelectCategory = (query: string) => {
+    setPage(1);
+    setShowSavedOnly(false);
+    setActiveAuthor('');
+    setActiveAuthorLabel('');
+    setActiveQuery(query);
+    setSearchInput(query);
     scrollToResults();
   };
 
@@ -359,25 +412,31 @@ export default function EbookLibraryClient({
           {/* Status Bar */}
           <div className="flex items-center justify-between text-xs text-slate-500 mb-4">
             <span>
-              {activeQuery
+              {activeAuthor
                 ? isBn
-                  ? `"${activeQuery}" এর জন্য ফলাফল: ${total.toLocaleString()}টি বই`
-                  : `Results for "${activeQuery}": ${total.toLocaleString()} books`
-                : isBn
-                  ? `মোট উপলব্ধ বই: ${total.toLocaleString()}`
-                  : `Available books: ${total.toLocaleString()}`}
+                  ? `লেখক "${activeAuthorLabel}" এর বই: ${total.toLocaleString()}টি ফলাফল`
+                  : `Books by "${activeAuthorLabel}": ${total.toLocaleString()} results`
+                : activeQuery
+                  ? isBn
+                    ? `"${activeQuery}" এর জন্য ফলাফল: ${total.toLocaleString()}টি বই`
+                    : `Results for "${activeQuery}": ${total.toLocaleString()} books`
+                  : isBn
+                    ? `মোট উপলব্ধ বই: ${total.toLocaleString()}`
+                    : `Available books: ${total.toLocaleString()}`}
             </span>
-            {activeQuery && (
+            {(activeQuery || activeAuthor) && (
               <button
                 type="button"
                 onClick={() => {
                   setActiveQuery('');
                   setSearchInput('');
+                  setActiveAuthor('');
+                  setActiveAuthorLabel('');
                   setPage(1);
                 }}
                 className="text-[#C8102E] font-semibold hover:underline"
               >
-                {isBn ? 'সার্চ মুছুন' : 'Clear search'}
+                {isBn ? 'ফিল্টার মুছুন' : 'Clear filter'}
               </button>
             )}
           </div>
@@ -525,6 +584,12 @@ export default function EbookLibraryClient({
             </div>
           )}
         </section>
+      </div>
+
+      {/* Popular Authors & Categories in Shop Theme */}
+      <div className="mt-8 space-y-4">
+        <PopularAuthorsSection onSelectAuthor={handleSelectAuthor} />
+        <PopularCategoriesSection onSelectCategory={handleSelectCategory} />
       </div>
 
       {/* Donate Modal */}
