@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 
-const POPULAR_CATEGORIES = [
+export const POPULAR_CATEGORIES = [
   { bn: 'ছোট গল্প', en: 'Short Stories', query: 'Bengali short stories' },
   { bn: 'রহস্য রোমাঞ্চ', en: 'Mystery & Suspense', query: 'Mystery' },
   { bn: 'শিশু সাহিত্য', en: 'Children Literature', query: 'Children' },
@@ -55,7 +55,7 @@ export default function PopularCategoriesSection({
             {isBn ? 'জনপ্রিয় ক্যাটাগরি' : 'Popular Book Categories'}
           </h2>
           <Link
-            href="/ebooks"
+            href="/ebooks/categories"
             className="text-xs sm:text-sm font-bold text-[#0d6efd] hover:underline"
           >
             {isBn ? 'সব দেখুন' : 'View All'}

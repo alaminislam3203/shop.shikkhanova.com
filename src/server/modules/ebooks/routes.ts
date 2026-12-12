@@ -372,23 +372,46 @@ const routes: RouteDef[] = [
   {
     method: 'GET',
     path: '/ebooks/authors',
-    handler: async () => {
-      if (cachedPopularAuthors && Date.now() - cachedAuthorsAt < 6 * 60 * 60 * 1000) {
+    handler: async (ctx) => {
+      const showAll = ctx.query.get('all') === 'true';
+
+      if (!showAll && cachedPopularAuthors && Date.now() - cachedAuthorsAt < 6 * 60 * 60 * 1000) {
         return { authors: cachedPopularAuthors };
       }
+      if (showAll && cachedAllAuthors && Date.now() - cachedAllAuthorsAt < 6 * 60 * 60 * 1000) {
+        return { authors: cachedAllAuthors };
+      }
+
+      const sourceList = showAll
+        ? [...POPULAR_BENGALI_AUTHORS, ...EXTRA_BENGALI_AND_CLASSIC_AUTHORS]
+        : POPULAR_BENGALI_AUTHORS;
 
       const authors = await Promise.all(
-        POPULAR_BENGALI_AUTHORS.map(async (item) => {
+        sourceList.map(async (item) => {
           let imageUrl = '';
+          let bookCount = 0;
           try {
-            const res = await axios.get(
-              `https://bn.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wikiBn)}`,
-              {
-                headers: { 'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)' },
-                timeout: 6000,
-              },
-            );
-            imageUrl = res.data?.thumbnail?.source || '';
+            const [wikiRes, countRes] = await Promise.all([
+              axios
+                .get(
+                  `https://bn.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wikiBn)}`,
+                  {
+                    headers: { 'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)' },
+                    timeout: 6000,
+                  },
+                )
+                .catch(() => null),
+              showAll
+                ? axios
+                    .get(`${OPEN_LIBRARY_BASE}/search.json`, {
+                      params: { author: item.nameEn, limit: 1, fields: 'key' },
+                      timeout: 6000,
+                    })
+                    .catch(() => null)
+                : Promise.resolve(null),
+            ]);
+            imageUrl = wikiRes?.data?.thumbnail?.source || '';
+            bookCount = Number(countRes?.data?.numFound || 0);
           } catch {
             imageUrl = '';
           }
@@ -397,12 +420,18 @@ const routes: RouteDef[] = [
             nameBn: item.nameBn,
             nameEn: item.nameEn,
             imageUrl,
+            bookCount,
           };
         }),
       );
 
-      cachedPopularAuthors = authors;
-      cachedAuthorsAt = Date.now();
+      if (showAll) {
+        cachedAllAuthors = authors;
+        cachedAllAuthorsAt = Date.now();
+      } else {
+        cachedPopularAuthors = authors;
+        cachedAuthorsAt = Date.now();
+      }
       return { authors };
     },
   },
@@ -546,7 +575,28 @@ const POPULAR_BENGALI_AUTHORS = [
   { id: 'shirshendu', nameBn: 'শীর্ষেন্দু মুখোপাধ্যায়', nameEn: 'Shirshendu Mukhopadhyay', wikiBn: 'শীর্ষেন্দু_মুখোপাধ্যায়' },
 ];
 
-let cachedPopularAuthors: Array<{ id: string; nameBn: string; nameEn: string; imageUrl: string }> | null = null;
+const EXTRA_BENGALI_AND_CLASSIC_AUTHORS = [
+  { id: 'atin', nameBn: 'অতীন বন্দ্যোপাধ্যায়', nameEn: 'Atin Bandyopadhyay', wikiBn: 'অতীন_বন্দ্যোপাধ্যায়' },
+  { id: 'adwaita', nameBn: 'অদ্বৈত মল্লবর্মণ', nameEn: 'Adwaita Mallabarman', wikiBn: 'অদ্বৈত_মল্লবর্মণ' },
+  { id: 'abanindranath', nameBn: 'অবনীন্দ্রনাথ ঠাকুর', nameEn: 'Abanindranath Tagore', wikiBn: 'অবনীন্দ্রনাথ_ঠাকুর' },
+  { id: 'agatha', nameBn: 'আগাথা ক্রিস্টি', nameEn: 'Agatha Christie', wikiBn: 'আগাথা_ক্রিস্টি' },
+  { id: 'asimov', nameBn: 'আইজাক আসিমভ', nameEn: 'Isaac Asimov', wikiBn: 'আইজাক_আসিমভ' },
+  { id: 'akhtaruzzaman', nameBn: 'আখতারুজ্জামান ইলিয়াস', nameEn: 'Akhtaruzzaman Elias', wikiBn: 'আখতারুজ্জামান_ইলিয়াস' },
+  { id: 'anne-frank', nameBn: 'আনা ফ্রাঙ্ক', nameEn: 'Anne Frank', wikiBn: 'আনা_ফ্রাঙ্ক' },
+  { id: 'jibanananda', nameBn: 'জীবনানন্দ দাশ', nameEn: 'Jibanananda Das', wikiBn: 'জীবনানন্দ_দাশ' },
+  { id: 'jasimuddin', nameBn: 'জসীম উদ্‌দীন', nameEn: 'Jasimuddin', wikiBn: 'জসীম_উদ্‌দীন' },
+  { id: 'jules-verne', nameBn: 'জুল ভার্ন', nameEn: 'Jules Verne', wikiBn: 'জুল_ভার্ণ' },
+  { id: 'bankim', nameBn: 'বঙ্কিমচন্দ্র চট্টোপাধ্যায়', nameEn: 'Bankim Chandra Chatterjee', wikiBn: 'বঙ্কিমচন্দ্র_চট্টোপাধ্যায়' },
+  { id: 'begum-rokeya', nameBn: 'বেগম রোকেয়া', nameEn: 'Begum Rokeya', wikiBn: 'বেগম_রোকেয়া' },
+  { id: 'michael', nameBn: 'মাইকেল মধুসূদন দত্ত', nameEn: 'Michael Madhusudan Dutt', wikiBn: 'মাইকেল_মধুসূদন_দত্ত' },
+  { id: 'sarat', nameBn: 'শরৎচন্দ্র চট্টোপাধ্যায়', nameEn: 'Sarat Chandra Chattopadhyay', wikiBn: 'শরৎচন্দ্র_চট্টোপাধ্যায়' },
+  { id: 'sukumar', nameBn: 'সুকুমার রায়', nameEn: 'Sukumar Ray', wikiBn: 'সুকুমার_রায়' },
+  { id: 'arthur-conan', nameBn: 'আর্থার কোনান ডয়েল', nameEn: 'Arthur Conan Doyle', wikiBn: 'আর্থার_কোনান_ডয়েল' },
+];
+
+let cachedPopularAuthors: Array<{ id: string; nameBn: string; nameEn: string; imageUrl: string; bookCount: number }> | null = null;
 let cachedAuthorsAt = 0;
+let cachedAllAuthors: Array<{ id: string; nameBn: string; nameEn: string; imageUrl: string; bookCount: number }> | null = null;
+let cachedAllAuthorsAt = 0;
 
 export default routes;

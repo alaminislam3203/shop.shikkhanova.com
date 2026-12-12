@@ -248,51 +248,46 @@ export default function EbookLibraryClient({
 
   return (
     <div className="min-h-screen bg-[#F4F6F9] pb-16">
-      {/* Hero Banner */}
-      <section className="bg-[#0F2C59] text-white py-10 md:py-14">
+      {/* Compact Hero Banner */}
+      <section className="bg-[#0F2C59] text-white py-5 md:py-7">
         <div className="max-w-7xl mx-auto px-5">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
-                <BookOpen className="w-4 h-4 text-amber-300" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold mb-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-amber-300" />
                 {isBn
                   ? 'উন্মুক্ত ডিজিটাল ই-বুক লাইব্রেরি'
                   : 'Open Digital E-Book Library'}
               </div>
-              <h1 className="text-2xl sm:text-4xl font-bold leading-tight">
+              <h1 className="text-xl sm:text-2xl font-bold leading-snug">
                 {isBn
                   ? 'লক্ষ লক্ষ বই পড়ুন ও ডাউনলোড করুন সম্পূর্ণ ফ্রি!'
                   : 'Read & Download Millions of Free E-Books'}
               </h1>
-              <p className="text-sm sm:text-base text-white/80 mt-2.5">
-                {isBn
-                  ? 'বিজ্ঞান, গণিত, প্রোগ্রামিং, সাহিত্য, ইতিহাস, ইসলামিক ও একাডেমিক সব ধরনের বই — অনলাইনে পড়ুন, PDF ডাউনলোড করুন এবং AI বাংলা সারসংক্ষেপ দেখুন।'
-                  : 'Explore Science, Math, Programming, Fiction, History, and Academic e-books powered by Open Library alongside Shikkha Nova Shop books.'}
-              </p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2">
               <Link
                 href="/ebooks/read"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 text-slate-900 text-sm font-bold shadow-lg hover:bg-amber-300 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 text-slate-900 text-xs font-bold shadow hover:bg-amber-300 transition-colors"
               >
-                <BookOpen className="w-4 h-4" />
+                <BookOpen className="w-3.5 h-3.5" />
                 {isBn ? 'বাংলা টেক্সট পড়ুন (ব্লগ ভিউ)' : 'Read Bengali Text'}
               </Link>
               <button
                 type="button"
                 onClick={() => setDonateOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#C8102E] text-white text-sm font-bold shadow-lg hover:opacity-95 transition-opacity"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C8102E] text-white text-xs font-bold shadow hover:opacity-95 transition-opacity"
               >
-                <Heart className="w-4 h-4 fill-white" />
+                <Heart className="w-3.5 h-3.5 fill-white" />
                 {isBn ? 'অনুদান দিন' : 'Donate / Support'}
               </button>
               <button
                 type="button"
                 onClick={() => setRequestOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#0F2C59] text-sm font-bold shadow hover:bg-slate-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#0F2C59] text-xs font-bold shadow hover:bg-slate-100 transition-colors"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-3.5 h-3.5" />
                 {isBn ? 'বই রিকোয়েস্ট করুন' : 'Request a Book'}
               </button>
             </div>
@@ -301,25 +296,25 @@ export default function EbookLibraryClient({
           {/* Search Bar */}
           <form
             onSubmit={handleSearch}
-            className="mt-7 flex flex-col sm:flex-row gap-3 max-w-3xl"
+            className="mt-4 flex flex-col sm:flex-row gap-2.5 max-w-2xl"
           >
             <div className="relative flex-1">
-              <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={
                   isBn
-                    ? 'বইয়ের নাম, লেখক বা ISBN লিখে খুঁজুন (যেমন: Physics, Python, Shakespeare)...'
-                    : 'Search by book title, author or ISBN (e.g. Physics, Python, History)...'
+                    ? 'বইয়ের নাম, লেখক বা ISBN লিখে খুঁজুন (যেমন: রবীন্দ্রনাথ, Physics, Python)...'
+                    : 'Search by book title, author or ISBN...'
                 }
-                className="w-full h-12 pl-11 pr-4 rounded-xl bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-300"
+                className="w-full h-10 pl-10 pr-4 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-300"
               />
             </div>
             <button
               type="submit"
-              className="h-12 px-7 rounded-xl bg-[#0d6efd] text-white text-sm font-bold hover:bg-blue-600 transition-colors shrink-0"
+              className="h-10 px-6 rounded-xl bg-[#0d6efd] text-white text-xs sm:text-sm font-bold hover:bg-blue-600 transition-colors shrink-0"
             >
               {isBn ? 'বই খুঁজুন' : 'Search Books'}
             </button>
@@ -327,99 +322,16 @@ export default function EbookLibraryClient({
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-5 mt-8 space-y-10">
-        {/* Store E-Books Section (if any in DB) */}
-        {storeEbooks && storeEbooks.length > 0 && (
-          <section>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-[#0F2C59] flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#C8102E]" />
-                {isBn
-                  ? 'শিক্ষানোভা শপের নিজস্ব ই-বুক ও বাংলা বই'
-                  : 'Shikkha Nova Shop E-Books'}
-              </h2>
-              <Link
-                href="/products"
-                className="text-xs font-semibold text-[#0d6efd] hover:underline"
-              >
-                {isBn ? 'সব শপ বই দেখুন →' : 'View All Shop Books →'}
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {storeEbooks.slice(0, 6).map((p) => (
-                <Link
-                  key={p.id}
-                  href={`/products/${p.sku || p.id}`}
-                  className="group bg-white rounded-2xl border border-slate-200 p-3 hover:shadow-md transition-all flex flex-col"
-                >
-                  <div className="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2.5">
-                    <img
-                      src={p.images?.[0]?.url || '/images/demo/book-placeholder.jpg'}
-                      alt={getProductName(p, lang)}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <h3 className="text-xs font-bold text-slate-900 line-clamp-2">
-                    {getProductName(p, lang)}
-                  </h3>
-                  <p className="text-xs font-bold text-[#C8102E] mt-auto pt-2">
-                    ৳{p.discountPrice ?? p.price}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+      {/* Popular Authors & Categories right after Hero */}
+      <div className="mt-4 space-y-2">
+        <PopularAuthorsSection onSelectAuthor={handleSelectAuthor} />
+        <PopularCategoriesSection onSelectCategory={handleSelectCategory} />
+      </div>
 
-        {/* Subject Filter Chips */}
+      <div className="max-w-7xl mx-auto px-5 mt-6 space-y-10">
         <section ref={resultsRef} className="scroll-mt-24">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex flex-wrap gap-2">
-              {SUBJECTS.map((sub) => {
-                const active = !activeQuery && !showSavedOnly && subject === sub.id;
-                return (
-                  <button
-                    key={sub.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveQuery('');
-                      setSearchInput('');
-                      setActiveAuthor('');
-                      setActiveAuthorLabel('');
-                      setShowSavedOnly(false);
-                      setSubject(sub.id);
-                      setPage(1);
-                    }}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
-                      active
-                        ? 'bg-[#0F2C59] text-white border-[#0F2C59] shadow-sm'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-[#0F2C59]'
-                    }`}
-                  >
-                    {isBn ? sub.bn : sub.en}
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowSavedOnly((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
-                showSavedOnly
-                  ? 'bg-amber-50 text-amber-800 border-amber-300'
-                  : 'bg-white text-slate-700 border-slate-200'
-              }`}
-            >
-              <Bookmark className="w-3.5 h-3.5" />
-              {isBn
-                ? `সংরক্ষিত (${savedBooks.length})`
-                : `Saved (${savedBooks.length})`}
-            </button>
-          </div>
-
-          {/* Status Bar */}
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-4">
+          {/* Status & Saved Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 mb-4">
             <span>
               {activeAuthor
                 ? isBn
@@ -433,33 +345,49 @@ export default function EbookLibraryClient({
                     ? `মোট উপলব্ধ বই: ${total.toLocaleString()}`
                     : `Available books: ${total.toLocaleString()}`}
             </span>
-            {(activeQuery || activeAuthor) && (
-              <div className="flex items-center gap-3">
-                {activeAuthor && (
-                  <Link
-                    href={`/ebooks/read?q=${encodeURIComponent(activeAuthorLabel)}`}
-                    className="text-xs font-bold text-[#0d6efd] hover:underline"
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowSavedOnly((v) => !v)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                  showSavedOnly
+                    ? 'bg-amber-50 text-amber-800 border-amber-300'
+                    : 'bg-white text-slate-700 border-slate-200'
+                }`}
+              >
+                <Bookmark className="w-3.5 h-3.5" />
+                {isBn
+                  ? `সংরক্ষিত (${savedBooks.length})`
+                  : `Saved (${savedBooks.length})`}
+              </button>
+              {(activeQuery || activeAuthor) && (
+                <>
+                  {activeAuthor && (
+                    <Link
+                      href={`/ebooks/read?q=${encodeURIComponent(activeAuthorLabel)}`}
+                      className="text-xs font-bold text-[#0d6efd] hover:underline"
+                    >
+                      {isBn
+                        ? `${activeAuthorLabel}-এর বাংলা টেক্সট বই পড়ুন →`
+                        : `Read ${activeAuthorLabel} in Bengali Text →`}
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveQuery('');
+                      setSearchInput('');
+                      setActiveAuthor('');
+                      setActiveAuthorLabel('');
+                      setPage(1);
+                    }}
+                    className="text-[#C8102E] font-semibold hover:underline"
                   >
-                    {isBn
-                      ? `${activeAuthorLabel}-এর বাংলা টেক্সট বই পড়ুন →`
-                      : `Read ${activeAuthorLabel} in Bengali Text →`}
-                  </Link>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveQuery('');
-                    setSearchInput('');
-                    setActiveAuthor('');
-                    setActiveAuthorLabel('');
-                    setPage(1);
-                  }}
-                  className="text-[#C8102E] font-semibold hover:underline"
-                >
-                  {isBn ? 'ফিল্টার মুছুন' : 'Clear filter'}
-                </button>
-              </div>
-            )}
+                    {isBn ? 'ফিল্টার মুছুন' : 'Clear filter'}
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
           {/* Books Grid */}
@@ -605,12 +533,49 @@ export default function EbookLibraryClient({
             </div>
           )}
         </section>
-      </div>
 
-      {/* Popular Authors & Categories in Shop Theme */}
-      <div className="mt-8 space-y-4">
-        <PopularAuthorsSection onSelectAuthor={handleSelectAuthor} />
-        <PopularCategoriesSection onSelectCategory={handleSelectCategory} />
+        {/* Store E-Books Section at the bottom */}
+        {storeEbooks && storeEbooks.length > 0 && (
+          <section className="pt-4">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-bold text-[#0F2C59] flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#C8102E]" />
+                {isBn
+                  ? 'শিক্ষানোভা শপের নিজস্ব ই-বুক ও বাংলা বই'
+                  : 'Shikkha Nova Shop E-Books'}
+              </h2>
+              <Link
+                href="/products"
+                className="text-xs font-semibold text-[#0d6efd] hover:underline"
+              >
+                {isBn ? 'সব শপ বই দেখুন →' : 'View All Shop Books →'}
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              {storeEbooks.slice(0, 6).map((p) => (
+                <Link
+                  key={p.id}
+                  href={`/products/${p.sku || p.id}`}
+                  className="group bg-white rounded-2xl border border-slate-200 p-3 hover:shadow-md transition-all flex flex-col"
+                >
+                  <div className="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2.5">
+                    <img
+                      src={p.images?.[0]?.url || '/images/demo/book-placeholder.jpg'}
+                      alt={getProductName(p, lang)}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <h3 className="text-xs font-bold text-slate-900 line-clamp-2">
+                    {getProductName(p, lang)}
+                  </h3>
+                  <p className="text-xs font-bold text-[#C8102E] mt-auto pt-2">
+                    ৳{p.discountPrice ?? p.price}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* Donate Modal */}

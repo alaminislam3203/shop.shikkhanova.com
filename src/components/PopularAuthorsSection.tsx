@@ -51,7 +51,7 @@ export default function PopularAuthorsSection({
             {isBn ? 'জনপ্রিয় লেখক' : 'Popular Bengali Authors'}
           </h2>
           <Link
-            href="/ebooks"
+            href="/ebooks/authors"
             className="text-xs sm:text-sm font-bold text-[#0d6efd] hover:underline"
           >
             {isBn ? 'সব দেখুন' : 'View All'}
