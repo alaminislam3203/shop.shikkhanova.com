@@ -154,6 +154,7 @@ export async function getDataSource(): Promise<DataSource> {
             `ALTER TABLE "tbl_users"
               ADD COLUMN IF NOT EXISTS "division" character varying,
               ADD COLUMN IF NOT EXISTS "upazila" character varying,
+              ADD COLUMN IF NOT EXISTS "thana" character varying,
               ADD COLUMN IF NOT EXISTS "postcode" character varying,
               ADD COLUMN IF NOT EXISTS "dhakaArea" character varying`,
           );
