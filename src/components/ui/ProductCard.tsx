@@ -43,6 +43,13 @@ interface ProductProps {
   reviews?: Review[]; // Array of reviews
   images?: Image[]; // Array of images
   variant?: Variant[]; // Array of price variants
+  bookMeta?: {
+    isBook?: boolean;
+    author?: string;
+    authorBn?: string;
+    publisher?: string;
+    classLevel?: string;
+  };
 }
 
 const ProductCard = ({ product }: { product: ProductProps }) => {
@@ -248,6 +255,13 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
         <h2 className="text-sm sm:text-[15px] font-bold text-[#1A202C] group-hover/product:text-[#0F2C59] transition-colors line-clamp-2 min-h-[2.5rem]">
           {product?.title || product?.name}
         </h2>
+        {(product?.bookMeta?.authorBn || product?.bookMeta?.author) && (
+          <p className="text-[11px] font-medium text-[#0F2C59] truncate">
+            ✍️ {lang === 'bn'
+              ? product.bookMeta.authorBn || product.bookMeta.author
+              : product.bookMeta.author || product.bookMeta.authorBn}
+          </p>
+        )}
         <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-2 min-h-[2rem]">
           {productDescription || ''}
         </p>

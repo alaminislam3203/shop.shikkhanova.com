@@ -1,5 +1,6 @@
 import ActiveFilter from "./ActiveFilter";
 import Availability from "./Availability";
+import BookFilters from "./BookFilters";
 import PriceFilter from "./PriceFilter";
 import ShopByCategory from "./ShopByCategory";
 
@@ -10,6 +11,7 @@ const SideBar = () => {
         <ActiveFilter />
         <PriceFilter />
         <Availability />
+        <BookFilters />
         <ShopByCategory />
       </div>
     </div>

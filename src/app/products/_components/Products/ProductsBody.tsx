@@ -36,6 +36,7 @@ interface ProductProps {
   createdAt?: string | Date;
   description?: string;
   shortDescription?: string;
+  bookMeta?: Product['bookMeta'];
 }
 
 const extractDescription = (d: any): string => {
@@ -101,6 +102,7 @@ function mapProductToCardFormat(apiProduct: Product, lang: Lang): ProductProps {
         ? apiProduct.description_bn || apiProduct.description_en
         : apiProduct.description_en || apiProduct.description,
     ),
+    bookMeta: apiProduct.bookMeta,
   };
 }
 
@@ -115,6 +117,8 @@ const ProductsBody = () => {
   const minPriceParam = searchParams.get('minPrice');
   const maxPriceParam = searchParams.get('maxPrice');
   const sortParam = searchParams.get('sort') || '';
+  const classLevelParam = searchParams.get('classLevel') || '';
+  const authorParam = searchParams.get('author') || '';
   const [products, setProducts] = useState<ProductProps[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -163,7 +167,21 @@ const ProductsBody = () => {
 
           const matchesSearch = normalizedSearch
             ? p.title.toLowerCase().includes(normalizedSearch) ||
-            p.SKU.toLowerCase().includes(normalizedSearch)
+              p.SKU.toLowerCase().includes(normalizedSearch) ||
+              (p.bookMeta?.author || '').toLowerCase().includes(normalizedSearch) ||
+              (p.bookMeta?.authorBn || '').toLowerCase().includes(normalizedSearch) ||
+              (p.bookMeta?.publisher || '').toLowerCase().includes(normalizedSearch)
+            : true;
+
+          const matchesClassLevel = classLevelParam
+            ? (p.bookMeta?.classLevel || '').toLowerCase() ===
+              classLevelParam.toLowerCase()
+            : true;
+
+          const matchesAuthor = authorParam
+            ? `${p.bookMeta?.author || ''} ${p.bookMeta?.authorBn || ''} ${p.bookMeta?.publisher || ''}`
+                .toLowerCase()
+                .includes(authorParam.trim().toLowerCase())
             : true;
 
           const basePrice = p.variant?.[0]?.price ?? 0;
@@ -180,7 +198,9 @@ const ProductsBody = () => {
             matchesCategory &&
             matchesSearch &&
             matchesPrice &&
-            matchesAvailability
+            matchesAvailability &&
+            matchesClassLevel &&
+            matchesAuthor
           );
         });
 
@@ -243,6 +263,8 @@ const ProductsBody = () => {
     minPriceParam,
     maxPriceParam,
     sortParam,
+    classLevelParam,
+    authorParam,
     companyId,
     lang,
   ]);
