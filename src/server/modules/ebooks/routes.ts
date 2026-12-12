@@ -386,44 +386,70 @@ const routes: RouteDef[] = [
         ? [...POPULAR_BENGALI_AUTHORS, ...EXTRA_BENGALI_AND_CLASSIC_AUTHORS]
         : POPULAR_BENGALI_AUTHORS;
 
-      const authors = await Promise.all(
-        sourceList.map(async (item) => {
-          let imageUrl = '';
-          let bookCount = 0;
-          try {
-            const [wikiRes, countRes] = await Promise.all([
-              axios
-                .get(
-                  `https://bn.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wikiBn)}`,
-                  {
-                    headers: { 'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)' },
-                    timeout: 6000,
-                  },
-                )
-                .catch(() => null),
-              showAll
-                ? axios
-                    .get(`${OPEN_LIBRARY_BASE}/search.json`, {
-                      params: { author: item.nameEn, limit: 1, fields: 'key' },
-                      timeout: 6000,
-                    })
-                    .catch(() => null)
-                : Promise.resolve(null),
-            ]);
-            imageUrl = wikiRes?.data?.thumbnail?.source || '';
-            bookCount = Number(countRes?.data?.numFound || 0);
-          } catch {
-            imageUrl = '';
-          }
-          return {
-            id: item.id,
-            nameBn: item.nameBn,
-            nameEn: item.nameEn,
-            imageUrl,
-            bookCount,
-          };
-        }),
-      );
+      // Batch requests in chunks of 12 to avoid upstream rate limits
+      const authors: Array<{
+        id: string;
+        nameBn: string;
+        nameEn: string;
+        imageUrl: string;
+        bookCount: number;
+      }> = [];
+
+      const BATCH_SIZE = 12;
+      for (let i = 0; i < sourceList.length; i += BATCH_SIZE) {
+        const chunk = sourceList.slice(i, i + BATCH_SIZE);
+        const batchResults = await Promise.all(
+          chunk.map(async (item) => {
+            let imageUrl = '';
+            let bookCount = 0;
+            try {
+              const [bnWikiRes, countRes] = await Promise.all([
+                axios
+                  .get(
+                    `https://bn.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wikiBn)}`,
+                    {
+                      headers: { 'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)' },
+                      timeout: 5000,
+                    },
+                  )
+                  .catch(() => null),
+                showAll
+                  ? axios
+                      .get(`${OPEN_LIBRARY_BASE}/search.json`, {
+                        params: { author: item.nameEn, limit: 1, fields: 'key' },
+                        timeout: 5000,
+                      })
+                      .catch(() => null)
+                  : Promise.resolve(null),
+              ]);
+              imageUrl = bnWikiRes?.data?.thumbnail?.source || '';
+              if (!imageUrl) {
+                const enWikiRes = await axios
+                  .get(
+                    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.nameEn.replace(/\s+/g, '_'))}`,
+                    {
+                      headers: { 'User-Agent': 'ShikkhaNovaShop/1.0 (https://shop.shikkhanova.com)' },
+                      timeout: 5000,
+                    },
+                  )
+                  .catch(() => null);
+                imageUrl = enWikiRes?.data?.thumbnail?.source || '';
+              }
+              bookCount = Number(countRes?.data?.numFound || 0);
+            } catch {
+              imageUrl = '';
+            }
+            return {
+              id: item.id,
+              nameBn: item.nameBn,
+              nameEn: item.nameEn,
+              imageUrl,
+              bookCount,
+            };
+          }),
+        );
+        authors.push(...batchResults);
+      }
 
       if (showAll) {
         cachedAllAuthors = authors;
@@ -577,21 +603,68 @@ const POPULAR_BENGALI_AUTHORS = [
 
 const EXTRA_BENGALI_AND_CLASSIC_AUTHORS = [
   { id: 'atin', nameBn: 'অতীন বন্দ্যোপাধ্যায়', nameEn: 'Atin Bandyopadhyay', wikiBn: 'অতীন_বন্দ্যোপাধ্যায়' },
+  { id: 'atul-sur', nameBn: 'অতুল সুর', nameEn: 'Atul Sur', wikiBn: 'অতুল_সুর' },
   { id: 'adwaita', nameBn: 'অদ্বৈত মল্লবর্মণ', nameEn: 'Adwaita Mallabarman', wikiBn: 'অদ্বৈত_মল্লবর্মণ' },
   { id: 'abanindranath', nameBn: 'অবনীন্দ্রনাথ ঠাকুর', nameEn: 'Abanindranath Tagore', wikiBn: 'অবনীন্দ্রনাথ_ঠাকুর' },
+  { id: 'annadashankar', nameBn: 'অন্নদাশঙ্কর রায়', nameEn: 'Annada Shankar Ray', wikiBn: 'অন্নদাশঙ্কর_রায়' },
+  { id: 'anish-deb', nameBn: 'অনীশ দেব', nameEn: 'Anish Deb', wikiBn: 'অনীশ_দেব' },
+  { id: 'amarendra', nameBn: 'অমরেন্দ্র চক্রবর্তী', nameEn: 'Amarendra Chakraborty', wikiBn: 'অমরেন্দ্র_চক্রবর্তী' },
   { id: 'agatha', nameBn: 'আগাথা ক্রিস্টি', nameEn: 'Agatha Christie', wikiBn: 'আগাথা_ক্রিস্টি' },
   { id: 'asimov', nameBn: 'আইজাক আসিমভ', nameEn: 'Isaac Asimov', wikiBn: 'আইজাক_আসিমভ' },
+  { id: 'akbar-ali', nameBn: 'আকবর আলি খান', nameEn: 'Akbar Ali Khan', wikiBn: 'আকবর_আলি_খান' },
   { id: 'akhtaruzzaman', nameBn: 'আখতারুজ্জামান ইলিয়াস', nameEn: 'Akhtaruzzaman Elias', wikiBn: 'আখতারুজ্জামান_ইলিয়াস' },
   { id: 'anne-frank', nameBn: 'আনা ফ্রাঙ্ক', nameEn: 'Anne Frank', wikiBn: 'আনা_ফ্রাঙ্ক' },
+  { id: 'arthur-conan', nameBn: 'আর্থার কোনান ডয়েল', nameEn: 'Arthur Conan Doyle', wikiBn: 'আর্থার_কোনান_ডয়েল' },
+  { id: 'al-mahmud', nameBn: 'আল মাহমুদ', nameEn: 'Al Mahmud', wikiBn: 'আল_মাহমুদ' },
+  { id: 'alauddin', nameBn: 'আলাউদ্দিন আল আজাদ', nameEn: 'Alauddin Al-Azad', wikiBn: 'আলাউদ্দিন_আল_আজাদ' },
+  { id: 'ahsan-habib', nameBn: 'আহসান হাবীব', nameEn: 'Ahsan Habib', wikiBn: 'আহসান_হাবীব' },
+  { id: 'abu-ishaq', nameBn: 'আবু ইসহাক', nameEn: 'Abu Ishaque', wikiBn: 'আবু_ইসহাক' },
+  { id: 'abul-mansur', nameBn: 'আবুল মনসুর আহমদ', nameEn: 'Abul Mansur Ahmad', wikiBn: 'আবুল_মনসুর_আহমদ' },
+  { id: 'abul-fazal', nameBn: 'আবুল ফজল', nameEn: 'Abul Fazal', wikiBn: 'আবুল_ফজল' },
+  { id: 'anisuzzaman', nameBn: 'আনিসুজ্জামান', nameEn: 'Anisuzzaman', wikiBn: 'আনিসুজ্জামান' },
+  { id: 'anisul-hoque', nameBn: 'আনিসুল হক', nameEn: 'Anisul Hoque', wikiBn: 'আনিসুল_হক' },
+  { id: 'ishwarchandra', nameBn: 'ঈশ্বরচন্দ্র বিদ্যাসাগর', nameEn: 'Ishwar Chandra Vidyasagar', wikiBn: 'ঈশ্বরচন্দ্র_বিদ্যাসাগর' },
+  { id: 'kazi-anwar', nameBn: 'কাজী আনোয়ার হোসেন', nameEn: 'Qazi Anwar Husain', wikiBn: 'কাজী_আনোয়ার_হোসেন' },
+  { id: 'kamini-roy', nameBn: 'কামিনী রায়', nameEn: 'Kamini Roy', wikiBn: 'কামিনী_রায়' },
+  { id: 'kusumkumari', nameBn: 'কুসুমকুমারী দাশ', nameEn: 'Kusumkumari Das', wikiBn: 'কুসুমকুমারী_দাশ' },
+  { id: 'girindramohini', nameBn: 'গিরীন্দ্রমোহিনী দাসী', nameEn: 'Girindramohini Dasi', wikiBn: 'গিরীন্দ্রমোহিনী_দাসী' },
   { id: 'jibanananda', nameBn: 'জীবনানন্দ দাশ', nameEn: 'Jibanananda Das', wikiBn: 'জীবনানন্দ_দাশ' },
   { id: 'jasimuddin', nameBn: 'জসীম উদ্‌দীন', nameEn: 'Jasimuddin', wikiBn: 'জসীম_উদ্‌দীন' },
   { id: 'jules-verne', nameBn: 'জুল ভার্ন', nameEn: 'Jules Verne', wikiBn: 'জুল_ভার্ণ' },
+  { id: 'taslima', nameBn: 'তসলিমা নাসরিন', nameEn: 'Taslima Nasrin', wikiBn: 'তসলিমা_নাসরিন' },
+  { id: 'tarashankar', nameBn: 'তারাশঙ্কর বন্দ্যোপাধ্যায়', nameEn: 'Tarasankar Bandyopadhyay', wikiBn: 'তারাশঙ্কর_বন্দ্যোপাধ্যায়' },
+  { id: 'dinabandhu', nameBn: 'দীনবন্ধু মিত্র', nameEn: 'Dinabandhu Mitra', wikiBn: 'দীনবন্ধু_মিত্র' },
+  { id: 'dwijendralal', nameBn: 'দ্বিজেন্দ্রলাল রায়', nameEn: 'Dwijendralal Ray', wikiBn: 'দ্বিজেন্দ্রলাল_রায়' },
+  { id: 'nabaneeta', nameBn: 'নবনীতা দেবসেন', nameEn: 'Nabaneeta Dev Sen', wikiBn: 'নবনীতা_দেবসেন' },
+  { id: 'nirmalendu', nameBn: 'নির্মলেন্দু গুণ', nameEn: 'Nirmalendu Goon', wikiBn: 'নির্মলেন্দু_গুণ' },
+  { id: 'pramatha', nameBn: 'প্রমথ চৌধুরী', nameEn: 'Pramatha Chaudhuri', wikiBn: 'প্রমথ_চৌধুরী' },
   { id: 'bankim', nameBn: 'বঙ্কিমচন্দ্র চট্টোপাধ্যায়', nameEn: 'Bankim Chandra Chatterjee', wikiBn: 'বঙ্কিমচন্দ্র_চট্টোপাধ্যায়' },
+  { id: 'bande-ali', nameBn: 'বন্দে আলী মিয়া', nameEn: 'Bande Ali Mia', wikiBn: 'বন্দে_আলী_মিয়া' },
+  { id: 'buddhadeb', nameBn: 'বুদ্ধদেব বসু', nameEn: 'Buddhadeva Bose', wikiBn: 'বুদ্ধদেব_বসু' },
   { id: 'begum-rokeya', nameBn: 'বেগম রোকেয়া', nameEn: 'Begum Rokeya', wikiBn: 'বেগম_রোকেয়া' },
+  { id: 'mir-mosharraf', nameBn: 'মীর মশাররফ হোসেন', nameEn: 'Mir Mosharraf Hossain', wikiBn: 'মীর_মশাররফ_হোসেন' },
   { id: 'michael', nameBn: 'মাইকেল মধুসূদন দত্ত', nameEn: 'Michael Madhusudan Dutt', wikiBn: 'মাইকেল_মধুসূদন_দত্ত' },
+  { id: 'shahidullah', nameBn: 'মুহম্মদ শহীদুল্লাহ্', nameEn: 'Muhammad Shahidullah', wikiBn: 'মুহম্মদ_শহীদুল্লাহ' },
+  { id: 'munier', nameBn: 'মুনীর চৌধুরী', nameEn: 'Munier Choudhury', wikiBn: 'মুনীর_চৌধুরী' },
+  { id: 'mahmudul-haq', nameBn: 'মাহমুদুল হক', nameEn: 'Mahmudul Haque', wikiBn: 'মাহমুদুল_হক' },
+  { id: 'rammohan', nameBn: 'রামমোহন রায়', nameEn: 'Ram Mohan Roy', wikiBn: 'রামমোহন_রায়' },
+  { id: 'rudra', nameBn: 'রুদ্র মুহম্মদ শহিদুল্লাহ', nameEn: 'Rudra Mohammad Shahidullah', wikiBn: 'রুদ্র_মুহম্মদ_শহিদুল্লাহ' },
+  { id: 'lalon', nameBn: 'লালন শাহ', nameEn: 'Lalon', wikiBn: 'লালন_শাহ' },
+  { id: 'shawkat-osman', nameBn: 'শওকত ওসমান', nameEn: 'Shawkat Osman', wikiBn: 'শওকত_ওসমান' },
+  { id: 'shamsur-rahman', nameBn: 'শামসুর রাহমান', nameEn: 'Shamsur Rahman', wikiBn: 'শামসুর_রাহমান' },
   { id: 'sarat', nameBn: 'শরৎচন্দ্র চট্টোপাধ্যায়', nameEn: 'Sarat Chandra Chattopadhyay', wikiBn: 'শরৎচন্দ্র_চট্টোপাধ্যায়' },
+  { id: 'shankha-ghosh', nameBn: 'শঙ্খ ঘোষ', nameEn: 'Sankha Ghosh', wikiBn: 'শঙ্খ_ঘোষ' },
+  { id: 'shahidullah-kaiser', nameBn: 'শহীদুল্লাহ কায়সার', nameEn: 'Shahidullah Kaiser', wikiBn: 'শহীদুল্লাহ_কায়সার' },
+  { id: 'shahid-qadri', nameBn: 'শহীদ কাদরী', nameEn: 'Shaheed Quaderi', wikiBn: 'শহীদ_কাদরী' },
+  { id: 'satyendranath', nameBn: 'সত্যেন্দ্রনাথ দত্ত', nameEn: 'Satyendranath Dutta', wikiBn: 'সত্যেন্দ্রনাথ_দত্ত' },
+  { id: 'samaresh-basu', nameBn: 'সমরেশ বসু', nameEn: 'Samaresh Basu', wikiBn: 'সমরেশ_বসু' },
   { id: 'sukumar', nameBn: 'সুকুমার রায়', nameEn: 'Sukumar Ray', wikiBn: 'সুকুমার_রায়' },
-  { id: 'arthur-conan', nameBn: 'আর্থার কোনান ডয়েল', nameEn: 'Arthur Conan Doyle', wikiBn: 'আর্থার_কোনান_ডয়েল' },
+  { id: 'sukanta', nameBn: 'সুকান্ত ভট্টাচার্য', nameEn: 'Sukanta Bhattacharya', wikiBn: 'সুকান্ত_ভট্টাচার্য' },
+  { id: 'sufia-kamal', nameBn: 'সুফিয়া কামাল', nameEn: 'Sufia Kamal', wikiBn: 'সুফিয়া_কামাল' },
+  { id: 'waliullah', nameBn: 'সৈয়দ ওয়ালীউল্লাহ', nameEn: 'Syed Waliullah', wikiBn: 'সৈয়দ_ওয়ালীউল্লাহ' },
+  { id: 'hasan-azizul', nameBn: 'হাসান আজিজুল হক', nameEn: 'Hasan Azizul Huq', wikiBn: 'হাসান_আজিজুল_হক' },
+  { id: 'helal-hafiz', nameBn: 'হেলাল হাফিজ', nameEn: 'Helal Hafiz', wikiBn: 'হেলাল_হাফিজ' },
+  { id: 'humayun-kabir', nameBn: 'হুমায়ুন কবির', nameEn: 'Humayun Kabir', wikiBn: 'হুমায়ুন_কবির' },
 ];
 
 let cachedPopularAuthors: Array<{ id: string; nameBn: string; nameEn: string; imageUrl: string; bookCount: number }> | null = null;

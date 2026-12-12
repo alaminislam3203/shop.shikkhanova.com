@@ -36,6 +36,33 @@ export const POPULAR_CATEGORIES = [
   { bn: 'কমিক্স', en: 'Comics', query: 'Comics' },
   { bn: 'ইসলামিক', en: 'Islamic', query: 'Islam' },
   { bn: 'অর্থনীতি', en: 'Economics', query: 'Economics' },
+  { bn: 'অঙ্ক ও গণিত', en: 'Mathematics', query: 'Mathematics' },
+  { bn: 'আইন ও বিচার', en: 'Law & Justice', query: 'Law' },
+  { bn: 'ইংরেজি শিক্ষা', en: 'English Learning', query: 'English grammar' },
+  { bn: 'উচ্চশিক্ষা ও গবেষণা', en: 'Higher Education', query: 'University research' },
+  { bn: 'একাডেমিক ও পাঠ্যবই', en: 'Academic & Textbooks', query: 'Textbook' },
+  { bn: 'কুরআন ও তাফসীর', en: 'Quran & Tafsir', query: 'Quran' },
+  { bn: 'কম্পিউটার ও প্রোগ্রামিং', en: 'Computer & Programming', query: 'Programming' },
+  { bn: 'ক্যারিয়ার ও দক্ষতা', en: 'Career & Skills', query: 'Career skills' },
+  { bn: 'খাদ্য ও পুষ্টি', en: 'Food & Nutrition', query: 'Nutrition' },
+  { bn: 'চিকিৎসা ও স্বাস্থ্য', en: 'Medicine & Health', query: 'Medicine' },
+  { bn: 'জীববিজ্ঞান', en: 'Biology', query: 'Biology' },
+  { bn: 'তথ্যপ্রযুক্তি ও এআই', en: 'IT & Artificial Intelligence', query: 'Artificial intelligence' },
+  { bn: 'ধর্ম ও আধ্যাত্মিকতা', en: 'Religion & Spirituality', query: 'Religion' },
+  { bn: 'নারী ও সমাজ', en: 'Women & Society', query: 'Society' },
+  { bn: 'পদার্থবিজ্ঞান', en: 'Physics', query: 'Physics' },
+  { bn: 'পরিবেশ ও প্রকৃতি', en: 'Environment & Nature', query: 'Nature' },
+  { bn: 'প্রশ্ন ব্যাংক ও পরীক্ষা', en: 'Question Bank & Exams', query: 'Exam guide' },
+  { bn: 'ফ্রিল্যান্সিং ও ব্যবসা', en: 'Freelancing & Business', query: 'Business' },
+  { bn: 'বাংলাদেশ ও বিশ্ব', en: 'Bangladesh & World', query: 'Bangladesh' },
+  { bn: 'ভাষা ও ব্যাকরণ', en: 'Language & Grammar', query: 'Grammar' },
+  { bn: 'মনোবিজ্ঞান', en: 'Psychology', query: 'Psychology' },
+  { bn: 'রসায়ন', en: 'Chemistry', query: 'Chemistry' },
+  { bn: 'লোকসাহিত্য ও সংস্কৃতি', en: 'Folklore & Culture', query: 'Folklore' },
+  { bn: 'শিল্প ও চিত্রকলা', en: 'Art & Painting', query: 'Art' },
+  { bn: 'সমাজবিজ্ঞান', en: 'Sociology', query: 'Sociology' },
+  { bn: 'সীরাত ও হাদিস', en: 'Seerah & Hadith', query: 'Hadith' },
+  { bn: 'হিসাববিজ্ঞান ও ফিন্যান্স', en: 'Accounting & Finance', query: 'Accounting' },
 ];
 
 export default function PopularCategoriesSection({
@@ -63,7 +90,7 @@ export default function PopularCategoriesSection({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {POPULAR_CATEGORIES.map((cat) => {
+          {POPULAR_CATEGORIES.slice(0, 30).map((cat) => {
             const label = isBn ? cat.bn : cat.en;
             if (onSelectCategory) {
               return (
