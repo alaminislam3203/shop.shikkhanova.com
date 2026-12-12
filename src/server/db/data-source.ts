@@ -164,6 +164,11 @@ export async function getDataSource(): Promise<DataSource> {
               ADD COLUMN IF NOT EXISTS "samplePdfUrl" text,
               ADD COLUMN IF NOT EXISTS "ebookUrl" text`,
           );
+          await initialized.query(
+            `ALTER TABLE "tbl_banners"
+              ADD COLUMN IF NOT EXISTS "placement" character varying DEFAULT 'hero',
+              ADD COLUMN IF NOT EXISTS "bgColor" character varying`,
+          );
         } catch (migrationErr) {
           console.warn('Could not auto-ensure location/book columns:', migrationErr);
         }

@@ -26,7 +26,8 @@ const routes: RouteDef[] = [
     handler: async (ctx) => {
       await authGuard(ctx);
       const companyId = await requireCompanyId(ctx);
-      const banners = await bannerService.findAllBanners(companyId);
+      const placement = ctx.query.get('placement') || undefined;
+      const banners = await bannerService.findAllBanners(companyId, placement);
       return {
         statusCode: 200,
         message: 'Banner list fetched successfully',
@@ -40,7 +41,8 @@ const routes: RouteDef[] = [
     handler: async (ctx) => {
       const companyId = ctx.query.get('companyId');
       if (!companyId) throw BadRequest('companyId is required');
-      const banners = await bannerService.findAllBanners(companyId);
+      const placement = ctx.query.get('placement') || undefined;
+      const banners = await bannerService.findAllBanners(companyId, placement);
       return {
         statusCode: 200,
         message: 'Banner list fetched successfully',

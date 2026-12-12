@@ -32,6 +32,12 @@ export class BannerEntity {
   @Column({ default: 0 })
   order!: number;
 
+  @Column({ type: 'varchar', default: 'hero', nullable: true })
+  placement?: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  bgColor?: string;
+
   @Column({ nullable: false })
   companyId!: string;
 
