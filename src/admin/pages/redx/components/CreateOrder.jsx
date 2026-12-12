@@ -46,6 +46,7 @@ const CreateOrder = () => {
   const [areaSearchType, setAreaSearchType] = useState("all");
   const [postCode, setPostCode] = useState("");
   const [districtName, setDistrictName] = useState("");
+  const [selectedDistrict, setSelectedDistrict] = useState("");
 
   const { data: areasByPostCode } = useGetAreasByPostCodeQuery(postCode, {
     skip: areaSearchType !== "postcode" || !postCode,
@@ -119,10 +120,18 @@ const CreateOrder = () => {
 
     if (!option || !option.orderData) {
       reset();
+      setSelectedDistrict("");
       return;
     }
 
     const order = option.orderData;
+    const addr = order.customerAddress || order.billingAddress || "";
+    const explicitDist = order.customer?.district || order.shippingDistrict || order.district || "";
+    const matchedDist = explicitDist || listAllDistricts().find((d) =>
+      addr.toLowerCase().includes(d.name.toLowerCase()) ||
+      (d.bn_name && addr.includes(d.bn_name))
+    )?.name || "";
+    setSelectedDistrict(matchedDist);
     // const items = order.items || order.orderItems || []; // Unused
 
     if (pickupStores.length > 0) {
@@ -319,9 +328,11 @@ const CreateOrder = () => {
           <div className="mb-5 p-4 rounded-xl bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
             <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-3 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-red-500" />
-              {t("courier.selectDeliveryLocation", "Select Delivery Location (Bangladesh GeoJSON)")}
+              {t("courier.selectDeliveryLocation", "Select Delivery Location")}
             </p>
             <BdLocationSelector
+              districtValue={selectedDistrict}
+              onDistrictChange={(dist) => setSelectedDistrict(dist)}
               onLocationChange={(loc) => {
                 if (loc.postcode) {
                   setAreaSearchType("postcode");

@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import TextField from "@/admin/components/input/TextField";
 import Dropdown from "@/admin/components/dropdown/dropdown";
 import BdLocationSelector from "@/admin/components/BdLocationSelector";
+import { listAllDistricts } from "@/lib/bd-locations";
 import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -28,6 +29,7 @@ const CreateOrder = () => {
   const [createOrder, { isLoading }] = useCreateOrderMutation();
   const [shipOrder, { isLoading: isShipping }] = useShipOrderMutation();
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [selectedDistrict, setSelectedDistrict] = useState("");
   
   // Fetch orders with status = "processing"
   const { data: allOrders = [], isLoading: isLoadingOrders } = useGetOrdersQuery({ companyId: authUser?.companyId });
@@ -78,10 +80,18 @@ const CreateOrder = () => {
     
     if (!option || !option.orderData) {
       reset();
+      setSelectedDistrict("");
       return;
     }
     
     const order = option.orderData;
+    const addr = order.customerAddress || order.billingAddress || "";
+    const explicitDist = order.customer?.district || order.shippingDistrict || order.district || "";
+    const matchedDist = explicitDist || listAllDistricts().find((d) =>
+      addr.toLowerCase().includes(d.name.toLowerCase()) ||
+      (d.bn_name && addr.includes(d.bn_name))
+    )?.name || "";
+    setSelectedDistrict(matchedDist);
     
     // Auto-fill form fields from selected order
     setValue("invoice", order.id?.toString() || "");
@@ -269,9 +279,11 @@ const CreateOrder = () => {
               <div className="mb-4 p-4 rounded-xl bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
                 <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-3 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-indigo-500" />
-                  {t("courier.selectDeliveryLocation", "Select Delivery Location (Bangladesh GeoJSON)")}
+                  {t("courier.selectDeliveryLocation", "Select Delivery Location")}
                 </p>
                 <BdLocationSelector
+                  districtValue={selectedDistrict}
+                  onDistrictChange={(dist) => setSelectedDistrict(dist)}
                   onLocationChange={(loc) => {
                     const parts = [
                       loc.dhakaArea,
@@ -280,7 +292,7 @@ const CreateOrder = () => {
                       loc.divisionName,
                       loc.postcode ? `(${loc.postcode})` : "",
                     ].filter(Boolean);
-                    if (parts.length > 0) {
+                    if (parts.length > 0 && (!watch("recipient_address") || loc.upazilaName || loc.dhakaArea || loc.postcode)) {
                       setValue("recipient_address", parts.join(", "), { shouldValidate: true });
                     }
                   }}

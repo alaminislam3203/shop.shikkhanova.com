@@ -15,6 +15,7 @@ import { Button } from "@/admin/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/admin/components/ui/card";
 import Dropdown from "@/admin/components/dropdown/dropdown";
 import BdLocationSelector from "@/admin/components/BdLocationSelector";
+import { listAllDistricts } from "@/lib/bd-locations";
 import { useSelector } from "react-redux";
 import { Loader2, AlertCircle, ChevronDown, Package, User, MapPin, Store, Truck, FileText, CheckCircle2, DollarSign, Scale, Layers } from "lucide-react";
 import { cn } from "@/admin/lib/utils";
@@ -27,6 +28,7 @@ const CreateOrder = () => {
   const { data: storesData } = useGetStoresQuery();
   const { data: citiesData } = useGetCitiesQuery();
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [selectedDistrict, setSelectedDistrict] = useState("");
   
   const [selectedCity, setSelectedCity] = useState("");
   const [selectedZone, setSelectedZone] = useState("");
@@ -111,10 +113,18 @@ const CreateOrder = () => {
       reset();
       setSelectedCity("");
       setSelectedZone("");
+      setSelectedDistrict("");
       return;
     }
     
     const order = option.orderData;
+    const addr = order.customerAddress || order.billingAddress || "";
+    const explicitDist = order.customer?.district || order.shippingDistrict || order.district || "";
+    const matchedDist = explicitDist || listAllDistricts().find((d) =>
+      addr.toLowerCase().includes(d.name.toLowerCase()) ||
+      (d.bn_name && addr.includes(d.bn_name))
+    )?.name || "";
+    setSelectedDistrict(matchedDist);
     
     // Auto-fill form fields from selected order
     // Store ID - use first available store as default
@@ -380,9 +390,11 @@ const CreateOrder = () => {
             <div className="mb-5 p-4 rounded-xl bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
               <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-3 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-violet-500" />
-                {t("courier.selectDeliveryLocation", "Select Delivery Location (Bangladesh GeoJSON)")}
+                {t("courier.selectDeliveryLocation", "Select Delivery Location")}
               </p>
               <BdLocationSelector
+                districtValue={selectedDistrict}
+                onDistrictChange={(dist) => setSelectedDistrict(dist)}
                 onLocationChange={(loc) => {
                   if (loc.districtName && cities.length > 0) {
                     const matchedCity = cities.find(
