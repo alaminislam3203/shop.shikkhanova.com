@@ -136,14 +136,25 @@ export default function TopCustomersTable({ paymentData = [] }) {
                 >
                   <td className="py-4 pl-4">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={item.avatar}
-                        alt={item.name}
-                        className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 object-cover"
-                        onError={(e) => {
-                          e.target.src = "https://i.pravatar.cc/150?u=default";
-                        }}
-                      />
+                      {item.avatar ? (
+                        <img
+                          src={item.avatar}
+                          alt={item.name}
+                          referrerPolicy="no-referrer"
+                          className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 object-cover shrink-0"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                            const fallback = e.currentTarget.nextElementSibling;
+                            if (fallback) fallback.style.display = "flex";
+                          }}
+                        />
+                      ) : null}
+                      <div
+                        style={{ display: item.avatar ? "none" : "flex" }}
+                        className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-bold text-sm items-center justify-center shrink-0"
+                      >
+                        {(item.name || "U").trim().charAt(0).toUpperCase()}
+                      </div>
                       <div>
                         <p className="font-bold text-[#1A1A1A] dark:text-white text-sm">
                           {item.name}

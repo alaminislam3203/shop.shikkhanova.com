@@ -807,6 +807,7 @@ export async function getStatistics(companyId: string) {
       name: string;
       email: string;
       phone: string;
+      avatar: string;
       totalAmount: number;
       orderCount: number;
       orders: typeof paidOrders;
@@ -822,11 +823,13 @@ export async function getStatistics(companyId: string) {
     const name = order.customer?.name || order.customerName || 'Guest';
     const email = order.customer?.email || order.customerEmail || '';
     const phone = order.customer?.phone || order.customerPhone || '';
+    const avatar = order.customer?.avatar || '';
 
     const existing = customerTotals.get(key);
     if (existing) {
       existing.totalAmount += Number(order.totalAmount || 0);
       existing.orderCount += 1;
+      if (!existing.avatar && avatar) existing.avatar = avatar;
       existing.orders.push(order);
     } else {
       customerTotals.set(key, {
@@ -834,6 +837,7 @@ export async function getStatistics(companyId: string) {
         name,
         email,
         phone,
+        avatar,
         totalAmount: Number(order.totalAmount || 0),
         orderCount: 1,
         orders: [order],
@@ -845,24 +849,35 @@ export async function getStatistics(companyId: string) {
     .sort((a, b) => b.totalAmount - a.totalAmount)
     .slice(0, 4);
 
-  const paymentData = topCustomers.map((customer, index) => {
-    const latestOrder = customer.orders.sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-    )[0];
-    const productName =
-      latestOrder?.items?.[0]?.product?.name || 'Payment Page';
+  const userRepo = await getRepo(User);
+  const paymentData = await Promise.all(
+    topCustomers.map(async (customer, index) => {
+      const latestOrder = customer.orders.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      )[0];
+      const productName =
+        latestOrder?.items?.[0]?.product?.name || 'Payment Page';
 
-    return {
-      id: index + 1,
-      name: customer.name,
-      email: customer.email || `customer${index + 1}@shikkhanova.com`,
-      contact: customer.phone || 'N/A',
-      product: productName,
-      amount: `৳ ${customer.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`,
-      avatar: `https://i.pravatar.cc/150?u=${encodeURIComponent(customer.email || String(index + 1))}`,
-    };
-  });
+      let resolvedAvatar = customer.avatar;
+      if (!resolvedAvatar && customer.email) {
+        const matchedUser = await userRepo.findOne({
+          where: { email: customer.email, companyId },
+        });
+        resolvedAvatar = matchedUser?.avatar || '';
+      }
+
+      return {
+        id: index + 1,
+        name: customer.name,
+        email: customer.email || `customer${index + 1}@shikkhanova.com`,
+        contact: customer.phone || 'N/A',
+        product: productName,
+        amount: `৳ ${customer.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`,
+        avatar: resolvedAvatar || '',
+      };
+    }),
+  );
 
   return {
     chartData,
