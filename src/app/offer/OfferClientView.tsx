@@ -159,7 +159,7 @@ export default function OfferClientView({
             <span>{isBn ? 'সকল অফার ও সুবিধাসমূহ' : 'All Offers & Benefits'}</span>
           </h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {offers.map((offer, idx) => {
               const hasImage = Boolean(offer.imageUrl && offer.imageUrl.trim());
               return (

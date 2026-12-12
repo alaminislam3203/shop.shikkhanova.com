@@ -99,7 +99,7 @@ export default function OfferCarouselClient({
               <Link
                 key={offer.id || idx}
                 href={href}
-                className="shrink-0 w-[47%] min-[480px]:w-[32%] sm:w-[24%] md:w-[19%] snap-start rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between aspect-[9/16] text-white"
+                className="shrink-0 w-[46%] min-[480px]:w-[31%] sm:w-[23.5%] md:w-[19%] lg:w-[calc((100%-80px)/6)] snap-start rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between aspect-[9/16] text-white"
                 style={{ backgroundColor: bg }}
               >
                 {hasImage ? (
@@ -121,12 +121,12 @@ export default function OfferCarouselClient({
                       }}
                     />
 
-                    <div className="relative z-10 space-y-2 text-center my-auto p-4 sm:p-5">
-                      <h3 className="text-base sm:text-lg font-black leading-snug text-[#facc15] drop-shadow-xs">
+                    <div className="relative z-10 space-y-1.5 text-center my-auto p-3 sm:p-3.5">
+                      <h3 className="text-sm sm:text-base font-black leading-snug text-[#facc15] drop-shadow-xs">
                         {offer.title}
                       </h3>
                       {offer.subtitle && (
-                        <p className="text-xs sm:text-[13px] font-bold text-white/95 leading-snug">
+                        <p className="text-[11px] sm:text-xs font-bold text-white/95 leading-snug">
                           {offer.subtitle}
                         </p>
                       )}
