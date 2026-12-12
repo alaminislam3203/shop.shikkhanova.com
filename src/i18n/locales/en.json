@@ -854,11 +854,11 @@
     "noApiData": "API connection unavailable, please try again later.",
     "noDeliveryHistory": "No delivery history found.",
     "howToUseTitle": "How to Use",
-    "howToUse1": "Enter a Bangladeshi mobile number (e.g. 01712345678)",
+    "howToUse1": "Enter a Bangladeshi mobile number (e.g. 01712592519)",
     "howToUse2": "Analyze delivery history from various courier system data.",
     "howToUse3": "View risk level and success rate before confirming an order.",
     "unknown": "Unknown",
-    "errorInvalidPhone": "Enter a valid Bangladeshi mobile number (e.g. 01712345678)",
+    "errorInvalidPhone": "Enter a valid Bangladeshi mobile number (e.g. 01712592519)",
     "errorSuccessMsg": "Fraud check completed successfully.",
     "errorNoData": "No data found.",
     "errorFetchFailed": "Could not check fraud status, please try again later."

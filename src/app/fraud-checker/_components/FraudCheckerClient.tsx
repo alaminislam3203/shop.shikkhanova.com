@@ -53,7 +53,7 @@ const FraudCheckerClient = () => {
     const isValid = /^01\d{9}$/.test(mobile.trim());
     if (!isValid) {
       setStatus("error");
-      setMessage(fc?.errorInvalidPhone ?? "সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন (যেমন: 01712345678)");
+      setMessage(fc?.errorInvalidPhone ?? "সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন (যেমন: 01712592519)");
       return;
     }
     setPhoneToCheck(mobile.trim());

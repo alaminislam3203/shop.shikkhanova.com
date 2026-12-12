@@ -42,7 +42,7 @@ const BulkCreateOrder = () => {
 
   // CSV Template
   const csvTemplate = `store_id,merchant_order_id,recipient_name,recipient_phone,recipient_address,recipient_city,recipient_zone,recipient_area,delivery_type,item_type,item_quantity,item_weight,amount_to_collect,item_description,special_instruction
-1,ORDER001,John Doe,01712345678,"House 10, Road 5, Block A",1,1,1,48,2,1,0.5,1000,T-Shirt,Handle with care
+1,ORDER001,John Doe,01712592519,"House 10, Road 5, Block A",1,1,1,48,2,1,0.5,1000,T-Shirt,Handle with care
 1,ORDER002,Jane Smith,01812345678,"Flat 3B, Building 7",1,2,5,48,2,2,1.0,2000,Books,Fragile items`;
 
   const downloadTemplate = () => {
