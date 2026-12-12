@@ -25,6 +25,7 @@ export interface CreateUserInput {
   division?: string;
   district?: string;
   upazila?: string;
+  thana?: string;
   postcode?: string;
   dhakaArea?: string;
   address?: string;
@@ -233,6 +234,7 @@ export async function updateUser(
   if (dto.division !== undefined) user.division = dto.division;
   if (dto.district !== undefined) user.district = dto.district;
   if (dto.upazila !== undefined) user.upazila = dto.upazila;
+  if (dto.thana !== undefined) user.thana = dto.thana;
   if (dto.postcode !== undefined) user.postcode = dto.postcode;
   if (dto.dhakaArea !== undefined) user.dhakaArea = dto.dhakaArea;
   if (dto.avatar !== undefined) user.avatar = dto.avatar;

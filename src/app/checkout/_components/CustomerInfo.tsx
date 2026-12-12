@@ -24,6 +24,7 @@ interface CustomerInfoProps {
   district?: string;
   setDistrict?: (v: string) => void;
   upazila?: string;
+  thana?: string;
   postcode?: string;
   dhakaArea?: string;
   onLocationChange?: (loc: BdLocationValue) => void;
@@ -49,6 +50,7 @@ const CustomerInfo = ({
   district,
   setDistrict,
   upazila,
+  thana,
   postcode,
   dhakaArea,
   onLocationChange,
@@ -99,6 +101,7 @@ const CustomerInfo = ({
               divisionValue={division}
               districtValue={district}
               upazilaValue={upazila}
+              thanaValue={thana}
               postcodeValue={postcode}
               dhakaAreaValue={dhakaArea}
               onDistrictChange={distName => {

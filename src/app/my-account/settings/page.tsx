@@ -33,6 +33,7 @@ interface UserProfile {
   division?: string;
   district?: string;
   upazila?: string;
+  thana?: string;
   postcode?: string;
   dhakaArea?: string;
   address?: string;
@@ -63,6 +64,7 @@ export default function AccountSettingsPage() {
     division: "",
     district: "",
     upazila: "",
+    thana: "",
     postcode: "",
     dhakaArea: "",
     address: "",
@@ -81,6 +83,7 @@ export default function AccountSettingsPage() {
         division: userData.division || "",
         district: userData.district || "",
         upazila: userData.upazila || "",
+        thana: userData.thana || "",
         postcode: userData.postcode || "",
         dhakaArea: userData.dhakaArea || "",
         address: userData.address || "",
@@ -355,6 +358,7 @@ export default function AccountSettingsPage() {
                 divisionValue={editData.division}
                 districtValue={editData.district}
                 upazilaValue={editData.upazila}
+                thanaValue={editData.thana}
                 postcodeValue={editData.postcode}
                 dhakaAreaValue={editData.dhakaArea}
                 onDistrictChange={(districtName) =>
@@ -380,6 +384,7 @@ export default function AccountSettingsPage() {
                       division: loc.divisionName || "",
                       district: loc.districtName || "",
                       upazila: loc.upazilaName || "",
+                      thana: loc.thanaName || "",
                       postcode: loc.postcode || "",
                       dhakaArea: loc.dhakaArea || "",
                       address: nextAddress,

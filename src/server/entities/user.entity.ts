@@ -35,6 +35,9 @@ export class User {
   upazila?: string;
 
   @Column({ nullable: true })
+  thana?: string;
+
+  @Column({ nullable: true })
   postcode?: string;
 
   @Column({ nullable: true })

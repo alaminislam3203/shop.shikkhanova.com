@@ -209,6 +209,7 @@ interface BdLocationSelectorProps {
   divisionValue?: string;
   districtValue?: string;
   upazilaValue?: string;
+  thanaValue?: string;
   postcodeValue?: string;
   dhakaAreaValue?: string;
   onDistrictChange?: (districtName: string) => void;
@@ -226,6 +227,7 @@ export default function BdLocationSelector({
   divisionValue = "",
   districtValue = "",
   upazilaValue = "",
+  thanaValue = "",
   postcodeValue = "",
   dhakaAreaValue = "",
   onDistrictChange,
@@ -271,6 +273,16 @@ export default function BdLocationSelector({
         )
       : undefined;
 
+    const matchedThana =
+      matchedDistrict?.name && thanaValue
+        ? listThanasByDistrict(matchedDistrict.name).find(
+            (t) =>
+              t.name.toLowerCase() === thanaValue.trim().toLowerCase() ||
+              t.bn_name === thanaValue.trim() ||
+              String(t.id) === thanaValue.trim(),
+          )
+        : undefined;
+
     const next: BdLocationValue = {
       divisionId: matchedDiv?.id || "",
       divisionName: matchedDiv?.name || "",
@@ -278,6 +290,8 @@ export default function BdLocationSelector({
       districtName: matchedDistrict?.name || "",
       upazilaId: matchedUpazila?.id || "",
       upazilaName: matchedUpazila?.name || upazilaValue || "",
+      thanaId: matchedThana ? String(matchedThana.id) : "",
+      thanaName: matchedThana?.name || thanaValue || "",
       postcode: postcodeValue || "",
       dhakaArea: dhakaAreaValue || "",
     };
@@ -287,6 +301,8 @@ export default function BdLocationSelector({
         prev.divisionId === next.divisionId &&
         prev.districtId === next.districtId &&
         prev.upazilaId === next.upazilaId &&
+        prev.thanaId === next.thanaId &&
+        prev.thanaName === next.thanaName &&
         prev.postcode === next.postcode &&
         prev.dhakaArea === next.dhakaArea
       ) {
@@ -295,7 +311,7 @@ export default function BdLocationSelector({
       return next;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [divisionValue, districtValue, upazilaValue, postcodeValue, dhakaAreaValue, divisions]);
+  }, [divisionValue, districtValue, upazilaValue, thanaValue, postcodeValue, dhakaAreaValue, divisions]);
 
   const allDistricts = useMemo(() => listAllDistricts(), []);
   const districts = useMemo(

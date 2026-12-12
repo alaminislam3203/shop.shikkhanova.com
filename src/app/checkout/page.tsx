@@ -39,6 +39,7 @@ const CheckoutContent = () => {
   const [division, setDivision] = useState("");
   const [district, setDistrict] = useState("");
   const [upazila, setUpazila] = useState("");
+  const [thana, setThana] = useState("");
   const [postcode, setPostcode] = useState("");
   const [dhakaArea, setDhakaArea] = useState("");
   const [bdLocation, setBdLocation] = useState<BdLocationValue | null>(null);
@@ -218,6 +219,7 @@ const CheckoutContent = () => {
           setDeliveryType(isDhakaDistrict(saved.district) ? "inside" : "outside");
         }
         if (saved.upazila) setUpazila((prev) => prev || saved.upazila);
+        if (saved.thana) setThana((prev) => prev || saved.thana);
         if (saved.postcode) setPostcode((prev) => prev || saved.postcode);
         if (saved.dhakaArea) setDhakaArea((prev) => prev || saved.dhakaArea);
       } catch {}
@@ -254,6 +256,7 @@ const CheckoutContent = () => {
             setDeliveryType(isDhakaDistrict(u.district) ? "inside" : "outside");
           }
           if (u.upazila) setUpazila(u.upazila);
+          if (u.thana) setThana(u.thana);
           if (u.postcode) setPostcode(u.postcode);
           if (u.dhakaArea) setDhakaArea(u.dhakaArea);
         })
@@ -284,12 +287,13 @@ const CheckoutContent = () => {
           division: bdLocation?.divisionName || division,
           district: bdLocation?.districtName || district,
           upazila: bdLocation?.upazilaName || upazila,
+          thana: bdLocation?.thanaName || thana,
           postcode: bdLocation?.postcode || postcode,
           dhakaArea: bdLocation?.dhakaArea || dhakaArea,
         }),
       );
     } catch {}
-  }, [name, email, phone, address, division, district, upazila, postcode, dhakaArea, bdLocation]);
+  }, [name, email, phone, address, division, district, upazila, thana, postcode, dhakaArea, bdLocation]);
 
   // Fetch product details for cart items
   useEffect(() => {
@@ -694,6 +698,7 @@ const CheckoutContent = () => {
               district={district}
               setDistrict={setDistrict}
               upazila={upazila}
+              thana={thana}
               postcode={postcode}
               dhakaArea={dhakaArea}
               onLocationChange={setBdLocation}
