@@ -1,34 +1,32 @@
 import localFont from "next/font/local";
 
 // Font paths relative to this file (src/app/) so next/font resolves them reliably
-export const hindSiliguriFonts = localFont({
+export const liAdorNoirritFonts = localFont({
   src: [
     {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Light.ttf",
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Light.ttf",
       weight: "300",
-      style: "light",
+      style: "normal",
     },
     {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Regular.ttf",
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Regular.ttf",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Medium.ttf",
-      weight: "500",
-      style: "medium",
-    },
-    {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-SemiBold.ttf",
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit SemiBold.ttf",
       weight: "600",
-      style: "semiBold",
+      style: "normal",
     },
     {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Bold.ttf",
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Bold.ttf",
       weight: "700",
-      style: "bold",
+      style: "normal",
     },
   ],
-  variable: "--font-hindSiliguri",
+  variable: "--font-liAdorNoirrit",
+  display: "swap",
 });
 
+// Backward-compatible alias
+export const hindSiliguriFonts = liAdorNoirritFonts;

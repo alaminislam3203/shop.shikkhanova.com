@@ -12,7 +12,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        hindSiliguri: ['var(--font-hindSiliguri)'],
+        sans: ['var(--font-liAdorNoirrit)', 'sans-serif'],
+        liAdorNoirrit: ['var(--font-liAdorNoirrit)', 'sans-serif'],
+        hindSiliguri: ['var(--font-liAdorNoirrit)', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

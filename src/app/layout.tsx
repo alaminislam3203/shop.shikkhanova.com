@@ -6,7 +6,7 @@ import { AuthProvider } from '@/context/AuthContext';
 import { CartProvider } from '@/context/CartContext';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { theme } from '@/theme/antd';
-import { hindSiliguriFonts } from '@/app/fonts';
+import { liAdorNoirritFonts } from '@/app/fonts';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { ConfigProvider } from 'antd';
 import type { Metadata } from 'next';
@@ -113,7 +113,7 @@ export default function RootLayout({
           />
         </head>
         <body
-          className={`${hindSiliguriFonts.variable} font-hindSiliguri antialiased bg-[#F4F6F9] text-[#1A202C] selection:bg-[#0F2C59] selection:text-white`}
+          className={`${liAdorNoirritFonts.variable} font-liAdorNoirrit antialiased bg-[#F4F6F9] text-[#1A202C] selection:bg-[#0F2C59] selection:text-white`}
         >
           <LanguageProvider>
             <AuthProvider>

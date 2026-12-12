@@ -5,7 +5,7 @@ const theme: ThemeConfig = {
     colorPrimary: "#0F2C59",
     colorLink: "#0d6efd",
     borderRadius: 3,
-    fontFamily: "var(--font-hindSiliguri)",
+    fontFamily: "var(--font-liAdorNoirrit), sans-serif",
   },
   components: {
     Collapse: {
