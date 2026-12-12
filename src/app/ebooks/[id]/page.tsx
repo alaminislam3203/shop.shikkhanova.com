@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import axios from 'axios';
+import { isBlockedBook } from '@/lib/ebookFilter';
 import { SHOP_SITE_NAME, SHOP_SITE_URL } from '@/lib/seoConfig';
 import { getServerProducts } from '@/server/storefront-queries';
 import { API_CONFIG } from '@/lib/api-config';
@@ -133,7 +134,7 @@ export default async function EbookDetailPage({
     getServerProducts(API_CONFIG.companyId).catch(() => []),
   ]);
 
-  if (!book) {
+  if (!book || isBlockedBook(book)) {
     notFound();
   }
 

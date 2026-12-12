@@ -1,6 +1,11 @@
 import axios from 'axios';
 import { HttpError } from '@/server/http/errors';
 import type { RouteDef } from '@/server/http/router';
+import {
+  isBengaliBook,
+  isBlockedBook,
+  isBlockedQuery,
+} from '@/lib/ebookFilter';
 
 const OPEN_LIBRARY_BASE = 'https://openlibrary.org';
 
@@ -27,6 +32,8 @@ export interface OpenLibraryBookItem {
   pdfUrl?: string;
   epubUrl?: string;
   subjects: string[];
+  languages?: string[];
+  isBengali?: boolean;
   editionCount?: number;
 }
 
@@ -37,11 +44,19 @@ function mapSearchDoc(doc: any): OpenLibraryBookItem | null {
   const ia = iaList[0] ? String(iaList[0]) : undefined;
   const isPublic =
     doc.ebook_access === 'public' || Boolean(doc.public_scan_b && ia);
+  const languages = Array.isArray(doc.language) ? doc.language : [];
+  const authors = Array.isArray(doc.author_name) ? doc.author_name.slice(0, 3) : [];
+  const subjects = Array.isArray(doc.subject) ? doc.subject.slice(0, 8) : [];
+  const title = doc.title || 'Untitled Book';
+
+  if (isBlockedBook({ title, subjects })) {
+    return null;
+  }
 
   return {
     workId,
-    title: doc.title || 'Untitled Book',
-    authors: Array.isArray(doc.author_name) ? doc.author_name.slice(0, 3) : [],
+    title,
+    authors,
     firstPublishYear: doc.first_publish_year,
     coverUrl: coverUrlFromId(doc.cover_i, 'L'),
     ia,
@@ -50,7 +65,9 @@ function mapSearchDoc(doc: any): OpenLibraryBookItem | null {
     readUrl: ia ? `https://archive.org/details/${encodeURIComponent(ia)}` : `${OPEN_LIBRARY_BASE}/works/${workId}`,
     pdfUrl: isPublic && ia ? `https://archive.org/download/${encodeURIComponent(ia)}/${encodeURIComponent(ia)}.pdf` : undefined,
     epubUrl: isPublic && ia ? `https://archive.org/download/${encodeURIComponent(ia)}/${encodeURIComponent(ia)}.epub` : undefined,
-    subjects: Array.isArray(doc.subject) ? doc.subject.slice(0, 5) : [],
+    subjects: subjects.slice(0, 5),
+    languages,
+    isBengali: isBengaliBook({ title, authors, languages }),
     editionCount: doc.edition_count,
   };
 }
@@ -60,13 +77,20 @@ function mapSubjectWork(work: any): OpenLibraryBookItem | null {
   if (!workId) return null;
   const ia = work.ia ? String(work.ia) : undefined;
   const isPublic = work.availability?.status === 'open' || Boolean(work.has_fulltext && ia);
+  const authors = Array.isArray(work.authors)
+    ? work.authors.map((a: any) => a?.name).filter(Boolean).slice(0, 3)
+    : [];
+  const subjects = Array.isArray(work.subject) ? work.subject.slice(0, 8) : [];
+  const title = work.title || 'Untitled Book';
+
+  if (isBlockedBook({ title, subjects })) {
+    return null;
+  }
 
   return {
     workId,
-    title: work.title || 'Untitled Book',
-    authors: Array.isArray(work.authors)
-      ? work.authors.map((a: any) => a?.name).filter(Boolean).slice(0, 3)
-      : [],
+    title,
+    authors,
     firstPublishYear: work.first_publish_year,
     coverUrl: coverUrlFromId(work.cover_id, 'L'),
     ia,
@@ -75,9 +99,14 @@ function mapSubjectWork(work: any): OpenLibraryBookItem | null {
     readUrl: ia ? `https://archive.org/details/${encodeURIComponent(ia)}` : `${OPEN_LIBRARY_BASE}/works/${workId}`,
     pdfUrl: isPublic && ia ? `https://archive.org/download/${encodeURIComponent(ia)}/${encodeURIComponent(ia)}.pdf` : undefined,
     epubUrl: isPublic && ia ? `https://archive.org/download/${encodeURIComponent(ia)}/${encodeURIComponent(ia)}.epub` : undefined,
-    subjects: Array.isArray(work.subject) ? work.subject.slice(0, 5) : [],
+    subjects: subjects.slice(0, 5),
+    isBengali: isBengaliBook({ title, authors }),
     editionCount: work.edition_count,
   };
+}
+
+function sortBengaliFirst(books: OpenLibraryBookItem[]): OpenLibraryBookItem[] {
+  return [...books].sort((a, b) => Number(Boolean(b.isBengali)) - Number(Boolean(a.isBengali)));
 }
 
 const routes: RouteDef[] = [
@@ -86,25 +115,32 @@ const routes: RouteDef[] = [
     path: '/ebooks/openlibrary/search',
     handler: async (ctx) => {
       const q = ctx.query.get('q')?.trim() || '';
-      const subject = ctx.query.get('subject')?.trim() || 'science';
+      const subject = ctx.query.get('subject')?.trim() || 'bengali';
       const page = Math.max(1, Number(ctx.query.get('page') || 1));
       const limit = Math.min(40, Math.max(6, Number(ctx.query.get('limit') || 24)));
       const offset = (page - 1) * limit;
 
+      if (isBlockedQuery(q) || isBlockedQuery(subject)) {
+        return { total: 0, page, limit, books: [], blocked: true };
+      }
+
       try {
-        if (q) {
+        if (q || subject.toLowerCase() === 'bengali') {
+          const searchQuery = q || 'language:ben';
           const res = await axios.get(`${OPEN_LIBRARY_BASE}/search.json`, {
             params: {
-              q,
+              q: searchQuery,
               page,
               limit,
               fields:
-                'key,title,author_name,first_publish_year,cover_i,ia,has_fulltext,ebook_access,public_scan_b,subject,edition_count',
+                'key,title,author_name,first_publish_year,cover_i,ia,has_fulltext,ebook_access,public_scan_b,subject,language,edition_count',
             },
             timeout: 15000,
           });
           const docs = Array.isArray(res.data?.docs) ? res.data.docs : [];
-          const books = docs.map(mapSearchDoc).filter(Boolean);
+          const books = sortBengaliFirst(
+            docs.map(mapSearchDoc).filter((b): b is OpenLibraryBookItem => Boolean(b)),
+          );
           return {
             total: Number(res.data?.numFound || books.length),
             page,
@@ -119,7 +155,9 @@ const routes: RouteDef[] = [
           timeout: 15000,
         });
         const works = Array.isArray(res.data?.works) ? res.data.works : [];
-        const books = works.map(mapSubjectWork).filter(Boolean);
+        const books = sortBengaliFirst(
+          works.map(mapSubjectWork).filter((b): b is OpenLibraryBookItem => Boolean(b)),
+        );
         return {
           total: Number(res.data?.work_count || books.length),
           page,
@@ -184,6 +222,18 @@ const routes: RouteDef[] = [
           typeof work.description === 'string'
             ? work.description
             : work.description?.value || '';
+
+        const subjects = Array.isArray(work.subjects) ? work.subjects.slice(0, 12) : [];
+        if (
+          isBlockedBook({
+            title: work.title,
+            subtitle: work.subtitle,
+            description: rawDesc,
+            subjects,
+          })
+        ) {
+          throw new HttpError(404, 'Book not available');
+        }
 
         return {
           workId,

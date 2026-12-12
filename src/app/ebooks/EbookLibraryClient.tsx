@@ -37,6 +37,7 @@ interface OpenLibraryBook {
 }
 
 const SUBJECTS = [
+  { id: 'bengali', bn: 'বাংলা বই', en: 'Bengali Books' },
   { id: 'science', bn: 'বিজ্ঞান', en: 'Science' },
   { id: 'mathematics', bn: 'গণিত', en: 'Mathematics' },
   { id: 'physics', bn: 'পদার্থবিজ্ঞান', en: 'Physics' },
@@ -59,7 +60,7 @@ export default function EbookLibraryClient({
   const { lang } = useLanguage();
   const isBn = lang === 'bn';
 
-  const [subject, setSubject] = useState('science');
+  const [subject, setSubject] = useState('bengali');
   const [searchInput, setSearchInput] = useState('');
   const [activeQuery, setActiveQuery] = useState('');
   const [page, setPage] = useState(1);

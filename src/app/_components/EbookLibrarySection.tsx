@@ -21,7 +21,7 @@ export default function EbookLibrarySection() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/backend/ebooks/openlibrary/search?subject=science&limit=6')
+    fetch('/api/backend/ebooks/openlibrary/search?subject=bengali&limit=6')
       .then((res) => res.json())
       .then((data) => {
         if (active && Array.isArray(data?.books)) {
