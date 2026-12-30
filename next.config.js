@@ -18,15 +18,7 @@ const nextConfig = {
       'date-fns',
     ],
   },
-  serverExternalPackages: [
-    'typeorm',
-    'reflect-metadata',
-    'pg',
-    'nodemailer',
-    'bcryptjs',
-    'jsonwebtoken',
-    'cloudinary',
-  ],
+  serverExternalPackages: [],
 
   // Backend is now built-in (src/app/api/backend/[...path]/route.ts).
   // Uploaded files are stored in ./uploads and served through the backend route.

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import formatteeNumber from '../../utils/formatteNumber';
@@ -58,7 +58,6 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
   const { userSession } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const [isBuyHovered, setIsBuyHovered] = useState(false);
 
   const getNumericProductId = () => {
     if (typeof product?.id === 'number') return product.id;
@@ -265,12 +264,8 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
         <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-2 min-h-[2rem]">
           {productDescription || ''}
         </p>
-        <div className="mt-auto flex items-end justify-between gap-2">
-          <div
-            className={`flex items-center gap-1 text-[#0F2C59] overflow-hidden transition-all duration-200 ${
-              isBuyHovered ? 'w-0 opacity-0' : 'w-auto opacity-100'
-            }`}
-          >
+        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
+          <div className="flex items-center gap-1 text-[#0F2C59]">
             <span className="text-[22px] sm:text-[26px] leading-none">
               <TbCurrencyTaka />
             </span>
@@ -289,23 +284,9 @@ const ProductCard = ({ product }: { product: ProductProps }) => {
 
           <button
             onClick={handleBuyNow}
-            onMouseEnter={() => setIsBuyHovered(true)}
-            onMouseLeave={() => setIsBuyHovered(false)}
-            className={`inline-flex items-center justify-center rounded-xs border py-1.5 text-[10px] sm:text-xs font-medium transition-all duration-200 uppercase whitespace-nowrap cursor-pointer ${
-              isBuyHovered
-                ? 'w-full bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-sm'
-                : 'px-3 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white'
-            }`}
+            className="inline-flex items-center justify-center rounded-md border border-[#0F2C59] bg-white px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-[#0F2C59] uppercase whitespace-nowrap cursor-pointer transition-all duration-300 ease-out hover:bg-[#C8102E] hover:border-[#C8102E] hover:text-white hover:shadow-md hover:-translate-y-0.5 active:scale-95"
           >
-            <span>
-              {isBuyHovered
-                ? lang === 'en'
-                  ? 'Order It Now'
-                  : 'এখনই অর্ডার করুন'
-                : lang === 'en'
-                  ? 'Order Now'
-                  : 'অর্ডার করুন'}
-            </span>
+            <span>{lang === 'en' ? 'Order Now' : 'অর্ডার করুন'}</span>
           </button>
         </div>
       </div>

@@ -105,6 +105,10 @@ const globalForDb = globalThis as unknown as {
   __shikkhaNovaDataSourcePromise?: Promise<DataSource>;
 };
 
+const isCloudflareWorker =
+  typeof navigator !== 'undefined' &&
+  navigator.userAgent === 'Cloudflare-Workers';
+
 function createDataSource(): DataSource {
   const url = process.env.DATABASE_URL;
   if (!url) {
@@ -119,11 +123,19 @@ function createDataSource(): DataSource {
     synchronize: process.env.DB_SYNCHRONIZE === 'true',
     logging: process.env.DB_LOGGING === 'true',
     ssl: useSsl ? { rejectUnauthorized: false } : false,
-    extra: {
-      max: 10,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 10000,
-    },
+    extra: isCloudflareWorker
+      ? {
+          // Cloudflare Workers forbids reusing a TCP socket across different requests
+          max: 5,
+          maxUses: 1,
+          idleTimeoutMillis: 100,
+          connectionTimeoutMillis: 10000,
+        }
+      : {
+          max: 10,
+          idleTimeoutMillis: 30000,
+          connectionTimeoutMillis: 10000,
+        },
     entities,
   });
 }
@@ -149,33 +161,35 @@ export async function getDataSource(): Promise<DataSource> {
     globalForDb.__shikkhaNovaDataSourcePromise = ds
       .initialize()
       .then(async (initialized) => {
-        try {
-          await initialized.query(
-            `ALTER TABLE "tbl_users"
-              ADD COLUMN IF NOT EXISTS "division" character varying,
-              ADD COLUMN IF NOT EXISTS "upazila" character varying,
-              ADD COLUMN IF NOT EXISTS "thana" character varying,
-              ADD COLUMN IF NOT EXISTS "postcode" character varying,
-              ADD COLUMN IF NOT EXISTS "dhakaArea" character varying`,
-          );
-          await initialized.query(
-            `ALTER TABLE "tbl_products"
-              ADD COLUMN IF NOT EXISTS "productType" character varying DEFAULT 'physical',
-              ADD COLUMN IF NOT EXISTS "bookMeta" jsonb,
-              ADD COLUMN IF NOT EXISTS "samplePdfUrl" text,
-              ADD COLUMN IF NOT EXISTS "ebookUrl" text`,
-          );
-          await initialized.query(
-            `ALTER TABLE "tbl_banners"
-              ADD COLUMN IF NOT EXISTS "placement" character varying DEFAULT 'hero',
-              ADD COLUMN IF NOT EXISTS "bgColor" character varying`,
-          );
-          await initialized.query(
-            `ALTER TABLE "orders"
-              ADD COLUMN IF NOT EXISTS "processingStartedAt" timestamp`,
-          );
-        } catch (migrationErr) {
-          console.warn('Could not auto-ensure location/book columns:', migrationErr);
+        if (!isCloudflareWorker) {
+          try {
+            await initialized.query(
+              `ALTER TABLE "tbl_users"
+                ADD COLUMN IF NOT EXISTS "division" character varying,
+                ADD COLUMN IF NOT EXISTS "upazila" character varying,
+                ADD COLUMN IF NOT EXISTS "thana" character varying,
+                ADD COLUMN IF NOT EXISTS "postcode" character varying,
+                ADD COLUMN IF NOT EXISTS "dhakaArea" character varying`,
+            );
+            await initialized.query(
+              `ALTER TABLE "tbl_products"
+                ADD COLUMN IF NOT EXISTS "productType" character varying DEFAULT 'physical',
+                ADD COLUMN IF NOT EXISTS "bookMeta" jsonb,
+                ADD COLUMN IF NOT EXISTS "samplePdfUrl" text,
+                ADD COLUMN IF NOT EXISTS "ebookUrl" text`,
+            );
+            await initialized.query(
+              `ALTER TABLE "tbl_banners"
+                ADD COLUMN IF NOT EXISTS "placement" character varying DEFAULT 'hero',
+                ADD COLUMN IF NOT EXISTS "bgColor" character varying`,
+            );
+            await initialized.query(
+              `ALTER TABLE "orders"
+                ADD COLUMN IF NOT EXISTS "processingStartedAt" timestamp`,
+            );
+          } catch (migrationErr) {
+            console.warn('Could not auto-ensure location/book columns:', migrationErr);
+          }
         }
         globalForDb.__shikkhaNovaDataSource = initialized;
         return initialized;
