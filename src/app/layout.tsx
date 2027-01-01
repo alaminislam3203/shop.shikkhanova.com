@@ -89,10 +89,8 @@ export default function RootLayout({
     <ConfigProvider theme={theme}>
       <html lang="en">
         <head>
-          <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-          />
+          <link rel="preconnect" href="https://res.cloudinary.com" />
+          <link rel="dns-prefetch" href="https://res.cloudinary.com" />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

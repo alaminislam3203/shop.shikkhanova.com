@@ -15,11 +15,41 @@ const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Expose-Headers': 'Authorization',
 };
 
-function withCors(req: NextRequest, res: Response): Response {
+function getPublicCacheControl(req: NextRequest, path: string[]): string | null {
+  if (req.method !== 'GET') return null;
+  if (req.headers.get('authorization') || req.headers.get('Authorization')) return null;
+
+  const joined = path.join('/').toLowerCase();
+  // External OpenLibrary / ebook catalog data rarely changes — cache 5 min browser, 30 min edge
+  if (joined.startsWith('ebooks/')) {
+    return 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600';
+  }
+  // Public storefront catalog & config endpoints — cache 30s browser, 2 min edge, 10 min SWR
+  if (
+    joined.startsWith('products/all') ||
+    joined.startsWith('products/public') ||
+    joined.startsWith('products/trending') ||
+    joined.startsWith('categories/public') ||
+    joined.startsWith('banners') ||
+    joined.startsWith('top-products') ||
+    joined.startsWith('promocode/public') ||
+    joined.startsWith('policies') ||
+    joined === 'systemuser'
+  ) {
+    return 'public, max-age=30, s-maxage=120, stale-while-revalidate=600';
+  }
+  return null;
+}
+
+function withCors(req: NextRequest, res: Response, path: string[] = []): Response {
   const origin = req.headers.get('origin');
   const headers = new Headers(res.headers);
   if (origin) headers.set('Access-Control-Allow-Origin', origin);
   for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
+  if (res.status === 200 && !headers.has('Cache-Control')) {
+    const cc = getPublicCacheControl(req, path);
+    if (cc) headers.set('Cache-Control', cc);
+  }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
@@ -32,7 +62,7 @@ async function handle(req: NextRequest, ctx: Ctx) {
   }
 
   const res = await getRouter().handle(req, path);
-  return withCors(req, res);
+  return withCors(req, res, path);
 }
 
 export const GET = handle;

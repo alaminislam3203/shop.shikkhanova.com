@@ -21,7 +21,7 @@ const HeroCarousel: React.FC = async () => {
   return (
     <section className="max-w-7xl lg:mt-3 mt-0 mx-auto">
       <EmblaCarousel dotButtons autoplay>
-        {activeBanners?.map((banner: Banner) => {
+        {activeBanners?.map((banner: Banner, index: number) => {
           const hasContent =
             Boolean(banner.title) ||
             Boolean(banner.subtitle) ||
@@ -34,6 +34,8 @@ const HeroCarousel: React.FC = async () => {
                 alt={banner.title || 'Banner Image'}
                 width={1280}
                 height={500}
+                priority={index === 0}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
                 className="sm:aspect-[16/5] aspect-[16/7]"
               />
               {/* Overlay content - only render if there's title/subtitle/buttonText */}
