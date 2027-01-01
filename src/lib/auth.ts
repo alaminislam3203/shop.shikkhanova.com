@@ -1,6 +1,7 @@
 import { NextAuthOptions } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import { loginOrCreateGoogleUser } from '@/server/modules/users/service';
+import { verifyJwt } from '@/server/auth/jwt';
 
 const companyId = process.env.NEXT_PUBLIC_COMPANY_ID || 'COMP-000001';
 
@@ -64,12 +65,29 @@ export const authOptions: NextAuthOptions = {
       }
     },
     async jwt({ token, user, account }) {
-      if (account?.provider === 'google' && user?.email) {
+      let needsRefresh = account?.provider === 'google' && Boolean(user?.email);
+
+      // If existing backendAccessToken is missing, expired, or signed with an old secret, re-mint it
+      if (!needsRefresh && token?.email) {
+        const existingToken = (token as any).backendAccessToken as string | undefined;
+        if (!existingToken) {
+          needsRefresh = true;
+        } else {
+          try {
+            verifyJwt(existingToken);
+          } catch {
+            needsRefresh = true;
+          }
+        }
+      }
+
+      const emailToSync = user?.email || (token?.email as string | undefined);
+      if (needsRefresh && emailToSync) {
         try {
           const result = await loginOrCreateGoogleUser({
-            email: user.email,
-            name: user.name || undefined,
-            avatar: user.image || undefined,
+            email: emailToSync,
+            name: user?.name || (token?.name as string | undefined) || undefined,
+            avatar: user?.image || (token?.picture as string | undefined) || undefined,
             companyId,
           });
           (token as any).backendAccessToken = result.accessToken;

@@ -25,7 +25,7 @@ const formatAvatarUrl = (url: any): string | StaticImageData => {
 };
 
 const UserInfo = () => {
-  const { userSession } = useAuth();
+  const { userSession, logout } = useAuth();
   const { dict } = useLanguage();
   const ui = dict?.userInfo;
   const [avatar, setAvatar] = useState<StaticImageData | string>(Man_Avatar);
@@ -50,11 +50,15 @@ const UserInfo = () => {
         setAvatar(formatAvatarUrl(userPhoto));
       }
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        logout();
+        return;
+      }
       console.error('Error fetching user profile:', error);
       if (userSession?.name) setUserName(userSession.name);
       if (userSession?.email) setUserEmail(userSession.email);
     }
-  }, [userSession?.accessToken, userSession?.name, userSession?.email]);
+  }, [userSession?.accessToken, userSession?.name, userSession?.email, logout]);
 
   useEffect(() => {
     if (userSession?.accessToken) {

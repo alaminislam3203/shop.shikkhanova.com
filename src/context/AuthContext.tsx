@@ -73,6 +73,21 @@ const setStoredAuth = (token: string, user: UserSession) => {
   document.cookie = `auth_token=${token}; path=/; max-age=${60 * 60 * 24 * 7}`;
 };
 
+const isJwtExpired = (token: string): boolean => {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return true;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(base64));
+    if (typeof payload?.exp === 'number') {
+      return payload.exp * 1000 <= Date.now();
+    }
+    return false;
+  } catch {
+    return true;
+  }
+};
+
 const clearStoredAuth = () => {
   if (typeof window === 'undefined') return;
   localStorage.removeItem(TOKEN_KEY);
@@ -91,10 +106,13 @@ const AuthProviderInner = ({ children }: { children: ReactNode }) => {
     const token = getStoredToken();
     const user = getStoredUser();
 
-    if (token && user) {
+    if (token && user && !isJwtExpired(token)) {
       setUserSession(user);
       // refresh auth cookie if missing
       document.cookie = `auth_token=${token}; path=/; max-age=${60 * 60 * 24 * 7}`;
+    } else if (token || user) {
+      // Clear expired or malformed stored session so protected API calls don't fail with 401
+      clearStoredAuth();
     }
     setStorageChecked(true);
   }, []);

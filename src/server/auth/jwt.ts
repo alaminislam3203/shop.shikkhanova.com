@@ -130,16 +130,35 @@ export async function getAuthContext(
 
   const sysRepo = await getRepo(SystemUser);
   const sysUser = await sysRepo.findOne({ where: { id: Number(userId) } });
-  if (!sysUser || !sysUser.isActive) return null;
+  if (sysUser && sysUser.isActive) {
+    return {
+      userId: sysUser.id,
+      companyId: sysUser.companyId,
+      email: sysUser.email,
+      name: sysUser.name,
+      role: sysUser.role,
+      permissions: sysUser.permissions || [],
+    };
+  }
 
-  return {
-    userId: sysUser.id,
-    companyId: sysUser.companyId,
-    email: sysUser.email,
-    name: sysUser.name,
-    role: sysUser.role,
-    permissions: sysUser.permissions || [],
-  };
+  // Fallback for User accounts with non-customer roles (e.g. role === 'admin')
+  if (companyId) {
+    const userRepo = await getRepo(User);
+    const fallbackUser = await userRepo.findOne({
+      where: { id: Number(userId), companyId },
+    });
+    if (fallbackUser && fallbackUser.isActive && !fallbackUser.isBanned) {
+      return {
+        userId: fallbackUser.id,
+        companyId: fallbackUser.companyId,
+        email: fallbackUser.email,
+        name: fallbackUser.name,
+        role: fallbackUser.role ?? 'customer',
+      };
+    }
+  }
+
+  return null;
 }
 
 export async function requireAuth(req: NextRequest): Promise<AuthUser> {

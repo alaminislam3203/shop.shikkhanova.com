@@ -80,7 +80,7 @@ type MyOrderSummary = {
 };
 
 export default function Dashboard() {
-  const { userSession } = useAuth();
+  const { userSession, logout } = useAuth();
   const { dict, lang } = useLanguage();
   const isBn = lang === "bn";
   const d = dict.dashboard;
@@ -124,11 +124,16 @@ export default function Dashboard() {
         address: userData.address || "",
       });
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        logout();
+        window.location.href = "/login?callbackUrl=/my-account/dashboard";
+        return;
+      }
       console.error("Error fetching profile:", error);
     } finally {
       setLoading(false);
     }
-  }, [userSession?.accessToken]);
+  }, [userSession?.accessToken, logout]);
 
   const fetchOrdersCount = useCallback(async () => {
     try {
@@ -164,9 +169,13 @@ export default function Dashboard() {
         inProgress,
       });
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        logout();
+        return;
+      }
       console.error("Error fetching orders count:", error);
     }
-  }, [userSession?.accessToken]);
+  }, [userSession?.accessToken, logout]);
 
   useEffect(() => {
     if (userSession?.accessToken) {
