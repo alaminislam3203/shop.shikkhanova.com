@@ -61,11 +61,26 @@ const UserInfo = () => {
   }, [userSession?.accessToken, userSession?.name, userSession?.email, logout]);
 
   useEffect(() => {
+    // Hydrate immediately from cached userSession so sidebar never flashes "লোড হচ্ছে..."
+    if (userSession) {
+      const cachedUser = userSession.user as Record<string, any> | undefined;
+      if (cachedUser?.name || userSession.name) {
+        setUserName(String(cachedUser?.name || userSession.name));
+      }
+      if (cachedUser?.email || userSession.email) {
+        setUserEmail(String(cachedUser?.email || userSession.email));
+      }
+      const cachedPhoto =
+        cachedUser?.avatar ||
+        cachedUser?.image ||
+        cachedUser?.photo ||
+        cachedUser?.profileImage;
+      if (cachedPhoto) {
+        setAvatar(formatAvatarUrl(cachedPhoto));
+      }
+    }
     if (userSession?.accessToken) {
       fetchUserProfile();
-    } else if (userSession?.name && userSession?.email) {
-      setUserName(userSession.name);
-      setUserEmail(userSession.email);
     }
   }, [userSession, fetchUserProfile]);
 

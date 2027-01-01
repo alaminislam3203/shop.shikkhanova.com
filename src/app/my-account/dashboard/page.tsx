@@ -178,6 +178,25 @@ export default function Dashboard() {
   }, [userSession?.accessToken, logout]);
 
   useEffect(() => {
+    if (userSession?.user && !profile) {
+      const u = userSession.user as unknown as UserProfile;
+      setProfile({
+        id: Number(u.id || userSession.userId || 0),
+        name: u.name || userSession.name || "",
+        email: u.email || userSession.email || "",
+        phone: u.phone,
+        address: u.address,
+        district: u.district,
+        division: u.division,
+        avatar: u.avatar,
+      });
+      setEditData({
+        name: u.name || userSession.name || "",
+        phone: u.phone || "",
+        address: u.address || "",
+      });
+      setLoading(false);
+    }
     if (userSession?.accessToken) {
       fetchProfile();
       fetchOrdersCount();

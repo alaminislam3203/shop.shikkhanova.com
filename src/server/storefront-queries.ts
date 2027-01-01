@@ -18,10 +18,11 @@ import type { Review } from '@/types/review';
 
 const DEFAULT_COMPANY_ID = process.env.NEXT_PUBLIC_COMPANY_ID || 'COMP-000001';
 
-// Fast in-memory TTL cache + in-flight request deduplication for SSR queries.
-// Dramatically reduces Neon Postgres round-trips on Cloudflare Workers & Node.js.
-const CACHE_TTL_MS = 60_000; // 60s for storefront catalog/banners/categories
-const REVIEW_CACHE_TTL_MS = 30_000; // 30s for product reviews
+// L1 in-memory TTL cache + L2 Cloudflare Workers Edge Cache (caches.default) + in-flight deduplication.
+// Shared across all Worker isolates in the same Cloudflare POP (e.g. Dhaka/Singapore) so cold isolates
+// return storefront data in ~5ms without waiting on a cross-region Neon Postgres TCP+TLS handshake.
+const CACHE_TTL_MS = 120_000; // 120s for storefront catalog/banners/categories
+const REVIEW_CACHE_TTL_MS = 45_000; // 45s for product reviews
 
 const globalForStorefrontCache = globalThis as unknown as {
   __snShopQueryCache?: Map<string, { data: unknown; expiresAt: number }>;
@@ -34,6 +35,19 @@ const queryCache =
 const queryInflight =
   globalForStorefrontCache.__snShopQueryInflight ??
   (globalForStorefrontCache.__snShopQueryInflight = new Map());
+
+function getEdgeCache(): Cache | null {
+  try {
+    const c = (globalThis as any)?.caches?.default;
+    return c && typeof c.match === 'function' ? (c as Cache) : null;
+  } catch {
+    return null;
+  }
+}
+
+function edgeCacheRequest(key: string): Request {
+  return new Request(`https://storefront-cache.shikkhanova.internal/${encodeURIComponent(key)}`);
+}
 
 async function cachedServerQuery<T>(
   key: string,
@@ -51,19 +65,55 @@ async function cachedServerQuery<T>(
     return inflight as Promise<T>;
   }
 
-  const promise = fetcher()
-    .then((data) => {
-      const isEmpty =
-        data == null || (Array.isArray(data) && data.length === 0);
-      queryCache.set(key, {
-        data,
-        expiresAt: Date.now() + (isEmpty ? Math.min(ttlMs, 10_000) : ttlMs),
-      });
-      return data;
-    })
-    .finally(() => {
-      queryInflight.delete(key);
+  const promise = (async () => {
+    // Check L2 Cloudflare Edge Cache (shared across isolates in the POP)
+    const edgeCache = getEdgeCache();
+    if (edgeCache) {
+      try {
+        const cachedResp = await edgeCache.match(edgeCacheRequest(key));
+        if (cachedResp) {
+          const parsed = (await cachedResp.json()) as T;
+          queryCache.set(key, {
+            data: parsed,
+            expiresAt: Date.now() + ttlMs,
+          });
+          return parsed;
+        }
+      } catch {
+        // ignore edge cache read errors
+      }
+    }
+
+    const data = await fetcher();
+    const isEmpty =
+      data == null || (Array.isArray(data) && data.length === 0);
+    const effectiveTtlMs = isEmpty ? Math.min(ttlMs, 10_000) : ttlMs;
+    queryCache.set(key, {
+      data,
+      expiresAt: Date.now() + effectiveTtlMs,
     });
+
+    if (edgeCache && !isEmpty) {
+      try {
+        const ttlSec = Math.max(10, Math.floor(effectiveTtlMs / 1000));
+        await edgeCache.put(
+          edgeCacheRequest(key),
+          new Response(JSON.stringify(data), {
+            headers: {
+              'Content-Type': 'application/json',
+              'Cache-Control': `public, max-age=${ttlSec}`,
+            },
+          }),
+        );
+      } catch {
+        // ignore edge cache write errors
+      }
+    }
+
+    return data;
+  })().finally(() => {
+    queryInflight.delete(key);
+  });
 
   queryInflight.set(key, promise);
   return promise;

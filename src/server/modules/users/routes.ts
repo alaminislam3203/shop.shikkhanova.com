@@ -230,7 +230,10 @@ const routes: RouteDef[] = [
     handler: async (ctx) => {
       const auth = await authGuard(ctx);
       const companyId = await requireCompanyId(ctx);
-      const user = await usersService.findOneUser(auth.userId, companyId);
+      const user =
+        auth.userEntity && auth.userEntity.companyId === companyId
+          ? auth.userEntity
+          : await usersService.findOneUser(auth.userId, companyId);
       return {
         statusCode: 200,
         message: 'Current user fetched',

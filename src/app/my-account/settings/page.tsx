@@ -44,7 +44,7 @@ interface UserProfile {
 }
 
 export default function AccountSettingsPage() {
-  const { userSession } = useAuth();
+  const { userSession, logout } = useAuth();
   const { data: nextAuthSession } = useSession();
   const { dict, lang } = useLanguage();
   const d = dict.dashboard;
@@ -89,13 +89,47 @@ export default function AccountSettingsPage() {
         address: userData.address || "",
       });
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        logout();
+        window.location.href = "/login?callbackUrl=/my-account/settings";
+        return;
+      }
       console.error("Error fetching profile:", error);
     } finally {
       setLoading(false);
     }
-  }, [userSession?.accessToken]);
+  }, [userSession?.accessToken, logout]);
 
   useEffect(() => {
+    if (userSession?.user && !profile) {
+      const u = userSession.user as unknown as UserProfile;
+      setProfile({
+        id: Number(u.id || userSession.userId || 0),
+        name: u.name || userSession.name || "",
+        email: u.email || userSession.email || "",
+        phone: u.phone,
+        division: u.division,
+        district: u.district,
+        upazila: u.upazila,
+        thana: u.thana,
+        postcode: u.postcode,
+        dhakaArea: u.dhakaArea,
+        address: u.address,
+        avatar: u.avatar,
+      });
+      setEditData({
+        name: u.name || userSession.name || "",
+        phone: u.phone || "",
+        division: u.division || "",
+        district: u.district || "",
+        upazila: u.upazila || "",
+        thana: u.thana || "",
+        postcode: u.postcode || "",
+        dhakaArea: u.dhakaArea || "",
+        address: u.address || "",
+      });
+      setLoading(false);
+    }
     if (userSession?.accessToken) {
       fetchProfile();
     }

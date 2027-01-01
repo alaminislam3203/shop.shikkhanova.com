@@ -53,6 +53,15 @@ function withCors(req: NextRequest, res: Response, path: string[] = []): Respons
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
+function getEdgeCache(): Cache | null {
+  try {
+    const c = (globalThis as any)?.caches?.default;
+    return c && typeof c.match === 'function' ? (c as Cache) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function handle(req: NextRequest, ctx: Ctx) {
   const { path = [] } = await ctx.params;
 
@@ -61,8 +70,34 @@ async function handle(req: NextRequest, ctx: Ctx) {
     return serveUpload(path.slice(1).join('/'));
   }
 
+  // Serve public GET endpoints from Cloudflare Edge Cache (caches.default) when warm
+  const cacheControl = getPublicCacheControl(req, path);
+  const edgeCache = cacheControl ? getEdgeCache() : null;
+  const cacheKey = edgeCache ? new Request(req.url, { method: 'GET' }) : null;
+
+  if (edgeCache && cacheKey) {
+    try {
+      const cached = await edgeCache.match(cacheKey);
+      if (cached) {
+        return withCors(req, cached.clone(), path);
+      }
+    } catch {
+      // ignore edge cache read error
+    }
+  }
+
   const res = await getRouter().handle(req, path);
-  return withCors(req, res, path);
+  const finalRes = withCors(req, res, path);
+
+  if (edgeCache && cacheKey && finalRes.status === 200) {
+    try {
+      await edgeCache.put(cacheKey, finalRes.clone());
+    } catch {
+      // ignore edge cache write error
+    }
+  }
+
+  return finalRes;
 }
 
 export const GET = handle;

@@ -14,6 +14,8 @@ export interface AuthUser {
   role: string;
   permissions?: string[];
   isSuperAdmin?: boolean;
+  /** Already-loaded User entity (avoids duplicate DB roundtrip on /users/me) */
+  userEntity?: User;
 }
 
 function getJwtSecret(): string {
@@ -109,6 +111,7 @@ export async function getAuthContext(
       email: customer.email,
       name: customer.name,
       role: customer.role ?? 'customer',
+      userEntity: customer,
     };
   }
 
@@ -154,6 +157,7 @@ export async function getAuthContext(
         email: fallbackUser.email,
         name: fallbackUser.name,
         role: fallbackUser.role ?? 'customer',
+        userEntity: fallbackUser,
       };
     }
   }
