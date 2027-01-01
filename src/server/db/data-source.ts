@@ -109,13 +109,31 @@ const isCloudflareWorker =
   typeof navigator !== 'undefined' &&
   navigator.userAgent === 'Cloudflare-Workers';
 
-function createDataSource(): DataSource {
-  const url = process.env.DATABASE_URL;
+async function resolveHyperdriveConnectionString(): Promise<string | null> {
+  if (!isCloudflareWorker) return null;
+  try {
+    const mod = await import('@opennextjs/cloudflare');
+    const ctx = await mod.getCloudflareContext({ async: true });
+    const hd = (ctx?.env as any)?.HYPERDRIVE;
+    if (hd && typeof hd.connectionString === 'string' && hd.connectionString) {
+      return hd.connectionString;
+    }
+  } catch {
+    // Hyperdrive binding not configured — fall back to DATABASE_URL
+  }
+  return null;
+}
+
+async function createDataSource(): Promise<DataSource> {
+  const hyperdriveUrl = await resolveHyperdriveConnectionString();
+  const url = hyperdriveUrl || process.env.DATABASE_URL;
   if (!url) {
     throw new Error('DATABASE_URL environment variable is not configured');
   }
   const useSsl =
-    !url.includes('localhost') && !url.includes('127.0.0.1');
+    !hyperdriveUrl &&
+    !url.includes('localhost') &&
+    !url.includes('127.0.0.1');
 
   return new DataSource({
     type: 'postgres',
@@ -125,7 +143,8 @@ function createDataSource(): DataSource {
     ssl: useSsl ? { rejectUnauthorized: false } : false,
     extra: isCloudflareWorker
       ? {
-          // Cloudflare Workers forbids reusing a TCP socket across different requests
+          // Cloudflare Workers forbids reusing a TCP socket across different requests.
+          // When Hyperdrive is bound, each connect hits the local edge pool (~1ms) instead of Ohio.
           max: 5,
           maxUses: 1,
           idleTimeoutMillis: 100,
@@ -161,9 +180,8 @@ export async function getDataSource(): Promise<DataSource> {
   }
 
   if (!globalForDb.__shikkhaNovaDataSourcePromise) {
-    const ds = createDataSource();
-    globalForDb.__shikkhaNovaDataSourcePromise = ds
-      .initialize()
+    globalForDb.__shikkhaNovaDataSourcePromise = createDataSource()
+      .then((ds) => ds.initialize())
       .then(async (initialized) => {
         // Only run DDL column checks when explicitly opted in via AUTO_MIGRATE=true.
         // Running ALTER TABLE on every dev HMR reload acquires ACCESS EXCLUSIVE locks
