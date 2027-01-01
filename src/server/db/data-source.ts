@@ -130,11 +130,15 @@ function createDataSource(): DataSource {
           maxUses: 1,
           idleTimeoutMillis: 100,
           connectionTimeoutMillis: 10000,
+          query_timeout: 15000,
+          statement_timeout: 15000,
         }
       : {
           max: 10,
           idleTimeoutMillis: 30000,
           connectionTimeoutMillis: 10000,
+          query_timeout: 15000,
+          statement_timeout: 15000,
         },
     entities,
   });
@@ -161,7 +165,10 @@ export async function getDataSource(): Promise<DataSource> {
     globalForDb.__shikkhaNovaDataSourcePromise = ds
       .initialize()
       .then(async (initialized) => {
-        if (!isCloudflareWorker) {
+        // Only run DDL column checks when explicitly opted in via AUTO_MIGRATE=true.
+        // Running ALTER TABLE on every dev HMR reload acquires ACCESS EXCLUSIVE locks
+        // on Neon Postgres and can cause 60s request timeouts.
+        if (!isCloudflareWorker && process.env.AUTO_MIGRATE === 'true') {
           try {
             await initialized.query(
               `ALTER TABLE "tbl_users"

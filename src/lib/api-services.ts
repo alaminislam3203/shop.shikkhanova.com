@@ -257,7 +257,6 @@ export async function getSystemUserByCompanyId(
 
     return matchedOwner ?? matchedAny ?? users[0] ?? null;
   } catch (error: unknown) {
-    console.error('Error fetching system user:', error);
     const err = error as {
       code?: string;
       message?: string;
@@ -266,19 +265,23 @@ export async function getSystemUserByCompanyId(
     if (
       err.code === 'ECONNREFUSED' ||
       err.code === 'ETIMEDOUT' ||
+      err.code === 'ECONNABORTED' ||
       err.code === 'ENOTFOUND' ||
       err.message?.includes('ECONNREFUSED') ||
       err.message?.includes('ETIMEDOUT') ||
+      err.message?.includes('timeout') ||
       err.message?.includes('ENOTFOUND') ||
       err.message?.includes('Network Error') ||
       err.message?.includes('fetch failed') ||
       (err.cause && err.cause.code === 'ECONNREFUSED')
     ) {
       console.warn(
-        'Backend server is not running or not accessible. Please start the backend server.',
+        'System user request timed out or backend is unreachable:',
+        err.message || err.code,
       );
       return null;
     }
+    console.warn('Error fetching system user:', err.message || error);
     return null;
   }
   });
