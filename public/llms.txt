@@ -1,0 +1,21 @@
+# Shikkha Nova Shop (শিক্ষানোভা শপ)
+
+> Official online book, e-book, academic guide, stationery, and student gadget store of Shikkha Nova (শিক্ষানোভা) in Bangladesh.
+
+- Official Store URL: https://shop.shikkhanova.com
+- Main Education Platform: https://shikkhanova.com
+- Sitemap: https://shop.shikkhanova.com/sitemap.xml
+
+## Key Pages
+- Home: https://shop.shikkhanova.com/
+- All Products & Books: https://shop.shikkhanova.com/products
+- Free E-Book Library: https://shop.shikkhanova.com/ebooks
+- Special Offers: https://shop.shikkhanova.com/offer
+- Flash Sale: https://shop.shikkhanova.com/flashSell
+- Order Tracking: https://shop.shikkhanova.com/order-tracking
+- Contact Us: https://shop.shikkhanova.com/contact-us
+
+## Brand & Delivery
+- Brand Names: Shikkha Nova Shop, ShikkhaNova Shop, শিক্ষানোভা শপ, শিক্ষা নোভা শপ
+- Products: SSC/HSC Guide Books, Test Papers, BCS & Admission Books, Islamic Books, Novels, Free E-Books, Scientific Calculators, Stationery & Study Gadgets
+- Delivery: Nationwide Cash on Delivery across all 64 districts of Bangladesh

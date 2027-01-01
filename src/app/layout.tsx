@@ -87,7 +87,7 @@ export default function RootLayout({
 }>) {
   return (
     <ConfigProvider theme={theme}>
-      <html lang="en">
+      <html lang="bn">
         <head>
           <link rel="preconnect" href="https://res.cloudinary.com" />
           <link rel="dns-prefetch" href="https://res.cloudinary.com" />

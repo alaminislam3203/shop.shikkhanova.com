@@ -32,7 +32,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.92,
     },
     {
+      url: `${baseUrl}/ebooks/authors`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/ebooks/categories`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/offer`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/flashSell`,
       lastModified: now,
       changeFrequency: 'daily',
       priority: 0.9,
@@ -62,13 +80,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.4,
     },
     {
-      url: `${baseUrl}/terms-conditions`,
+      url: `${baseUrl}/terms`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.4,
     },
     {
-      url: `${baseUrl}/refund-policy`,
+      url: `${baseUrl}/refund-and-return-policy`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.4,

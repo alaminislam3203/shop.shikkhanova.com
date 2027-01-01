@@ -753,13 +753,17 @@ export const ALL_SHOP_KEYWORDS: string[] = Array.from(
 export function buildShopOrganizationJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Store', 'BookStore'],
+    '@type': ['OnlineStore', 'BookStore', 'Organization'],
+    '@id': `${SHOP_SITE_URL}/#organization`,
     name: SHOP_SITE_NAME,
     alternateName: [
       'Shikkha Nova Shop',
-      'Shikkhanova Shop',
+      'ShikkhaNova Shop',
+      'shikkha nova shop',
       'Shikkha Nova Products',
+      'Shikkha Nova Book Store',
       'শিক্ষানোভা শপ',
+      'শিক্ষা নোভা শপ',
       'শিক্ষানোভা বুক স্টোর',
     ],
     url: SHOP_SITE_URL,
@@ -767,9 +771,10 @@ export function buildShopOrganizationJsonLd() {
     image: DEFAULT_SHOP_OG_IMAGE,
     priceRange: '৳50 - ৳15000',
     description:
-      'সবচেয়ে কম দামে বাংলাদেশের সকল ধরনের একাডেমিক বই, SSC/HSC গাইড ও টেস্ট পেপার, BCS ও ভর্তি পরীক্ষার বই, ইসলামিক বই, গল্প-উপন্যাস, ই-বুক, স্টেশনারি ও স্টাডি গ্যাজেটের বিশ্বস্ত অনলাইন শপ।',
+      'Shikkha Nova Shop (শিক্ষানোভা শপ) — সবচেয়ে কম দামে বাংলাদেশের সকল ধরনের একাডেমিক বই, SSC/HSC গাইড ও টেস্ট পেপার, BCS ও ভর্তি পরীক্ষার বই, ইসলামিক বই, গল্প-উপন্যাস, ই-বুক, স্টেশনারি ও স্টাডি গ্যাজেটের অফিসিয়াল অনলাইন শপ।',
     parentOrganization: {
       '@type': 'EducationalOrganization',
+      '@id': `${MAIN_PLATFORM_URL}/#organization`,
       name: 'Shikkha Nova (শিক্ষানোভা)',
       url: MAIN_PLATFORM_URL,
     },
@@ -791,10 +796,20 @@ export function buildShopWebsiteSearchJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SHOP_SITE_URL}/#website`,
     name: SHOP_SITE_NAME,
-    alternateName: ['Shikkha Nova Shop', 'Shikkhanova Products', 'শিক্ষানোভা শপ'],
+    alternateName: [
+      'Shikkha Nova Shop',
+      'ShikkhaNova Shop',
+      'Shikkhanova Products',
+      'শিক্ষানোভা শপ',
+      'শিক্ষা নোভা শপ',
+    ],
     url: SHOP_SITE_URL,
     inLanguage: ['bn-BD', 'en-US'],
+    publisher: {
+      '@id': `${SHOP_SITE_URL}/#organization`,
+    },
     potentialAction: {
       '@type': 'SearchAction',
       target: {

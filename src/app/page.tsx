@@ -21,6 +21,9 @@ const Skeleton = ({ height = 'h-48' }: { height?: string }) => (
 export default function Home() {
   return (
     <main className="space-y-8 overflow-hidden">
+      <h1 className="sr-only">
+        Shikkha Nova Shop (শিক্ষানোভা শপ) — অনলাইন বই, গাইড, ই-বুক, স্টেশনারি ও স্টুডেন্ট শপ বাংলাদেশ
+      </h1>
       <Suspense fallback={<Skeleton height="h-64" />}>
         <HeroCarousel />
       </Suspense>
