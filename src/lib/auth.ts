@@ -5,44 +5,48 @@ import { verifyJwt } from '@/server/auth/jwt';
 
 const companyId = process.env.NEXT_PUBLIC_COMPANY_ID || 'COMP-000001';
 
-export const authOptions: NextAuthOptions = {
-  secret: process.env.NEXTAUTH_SECRET || process.env.JWT_SECRET,
-  session: {
-    strategy: 'jwt',
-    maxAge: 7 * 24 * 60 * 60, // 7 days session lifetime
-    updateAge: 24 * 60 * 60, // refresh every 24 hours
-  },
-  jwt: {
-    maxAge: 7 * 24 * 60 * 60,
-  },
-  cookies: {
-    sessionToken: {
-      name:
-        process.env.NODE_ENV === 'production'
-          ? '__Secure-next-auth.session-token'
-          : 'next-auth.session-token',
-      options: {
-        httpOnly: true,
-        sameSite: 'lax',
-        path: '/',
-        secure: process.env.NODE_ENV === 'production',
+export function getAuthOptions(): NextAuthOptions {
+  const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
+  const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+
+  return {
+    secret: process.env.NEXTAUTH_SECRET || process.env.JWT_SECRET,
+    session: {
+      strategy: 'jwt',
+      maxAge: 7 * 24 * 60 * 60, // 7 days session lifetime
+      updateAge: 24 * 60 * 60, // refresh every 24 hours
+    },
+    jwt: {
+      maxAge: 7 * 24 * 60 * 60,
+    },
+    cookies: {
+      sessionToken: {
+        name:
+          process.env.NODE_ENV === 'production'
+            ? '__Secure-next-auth.session-token'
+            : 'next-auth.session-token',
+        options: {
+          httpOnly: true,
+          sameSite: 'lax',
+          path: '/',
+          secure: process.env.NODE_ENV === 'production',
+        },
       },
     },
-  },
-  pages: {
-    signIn: '/login',
-  },
-  providers: [
-    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
-      ? [
-          GoogleProvider({
-            clientId: process.env.GOOGLE_CLIENT_ID,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-          }),
-        ]
-      : []),
-  ],
-  callbacks: {
+    pages: {
+      signIn: '/login',
+    },
+    providers: [
+      ...(googleClientId && googleClientSecret
+        ? [
+            GoogleProvider({
+              clientId: googleClientId,
+              clientSecret: googleClientSecret,
+            }),
+          ]
+        : []),
+    ],
+    callbacks: {
     async signIn({ user, account }) {
       if (account?.provider !== 'google') return true;
       const email = user?.email?.trim().toLowerCase();
@@ -104,4 +108,7 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
   },
-};
+  };
+}
+
+export const authOptions: NextAuthOptions = getAuthOptions();
