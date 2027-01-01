@@ -17,6 +17,12 @@
       "service": "shikkhanova-shop"
     }
   ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "46cf309bf6a74b71a8f885703e89557f"
+    }
+  ],
   "observability": {
     "enabled": true
   }
